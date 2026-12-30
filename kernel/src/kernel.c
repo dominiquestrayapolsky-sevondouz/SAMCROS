@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include "multiboot2.h"
 #include "pmm.h"
+#include "heap.h"
 
 #define VGA_COLS 80u
 #define VGA_ROWS 25u
@@ -14,6 +15,8 @@ static uint32_t vga_cursor;
 static enum boot_profile active_profile = PROFILE_UNKNOWN;
 static const struct multiboot_info *boot_info;
 static pmm_t g_pmm;
+static heap_t g_heap;
+static int g_heap_ready;
 extern uint8_t _kernel_start[];
 extern uint8_t _kernel_end[];
 
@@ -173,7 +176,20 @@ static void pmm_report(void) {
     serial_dec((uint32_t)((g_pmm.free_frames * PMM_FRAME_SIZE) / (1024u * 1024u)));
     serial_write(" MiB)\n");
 }
+static void heap_report(void) {
+    if (!g_heap_ready) {
+        serial_write("HEAP: not initialized\n");
+        return;
+    }
+    serial_write("HEAP: ");
+    serial_dec(heap_free_bytes(&g_heap));
+    serial_write(" free / ");
+    serial_dec(heap_total_bytes(&g_heap));
+    serial_write(" bytes\n");
+}
 static void pmm_boot_init(const struct multiboot_info *mbi) {
+    uint32_t heap_top = 0;
+
     if (pmm_init(&g_pmm, PMM_MAX_FRAMES) != 0) {
         serial_write("PMM init failed.\n");
         return;
@@ -193,8 +209,13 @@ static void pmm_boot_init(const struct multiboot_info *mbi) {
                     while (pos + mmap->entry_size <= tag->size) {
                         const struct multiboot_mmap_entry *entry =
                             (const struct multiboot_mmap_entry *)((const uint8_t *)mmap + pos);
-                        if (entry->type != MULTIBOOT_MEMORY_AVAILABLE)
+                        if (entry->type == MULTIBOOT_MEMORY_AVAILABLE) {
+                            uint64_t end = entry->addr + entry->len;
+                            if (end > heap_top)
+                                heap_top = end > 0x10000000u ? 0x10000000u : (uint32_t)end;
+                        } else {
                             pmm_reserve_range(&g_pmm, entry->addr, entry->len);
+                        }
                         pos += mmap->entry_size;
                     }
                 }
@@ -208,6 +229,16 @@ static void pmm_boot_init(const struct multiboot_info *mbi) {
     uint64_t kernel_start = (uint64_t)(uintptr_t)_kernel_start;
     uint64_t kernel_end = (uint64_t)(uintptr_t)_kernel_end;
     pmm_reserve_range(&g_pmm, kernel_start, kernel_end - kernel_start);
+
+    uint64_t heap_base = (uint64_t)(uintptr_t)_kernel_end;
+    if (heap_top > heap_base && heap_top - heap_base >= 64u) {
+        uint32_t heap_size = (uint32_t)(heap_top - heap_base);
+        pmm_reserve_range(&g_pmm, heap_base, heap_size);
+        if (heap_init(&g_heap, (void *)(uintptr_t)heap_base, heap_size) == 0)
+            g_heap_ready = 1;
+        else
+            serial_write("HEAP init failed.\n");
+    }
 
     pmm_report();
 }
@@ -361,7 +392,7 @@ static void crow_shell(void) {
         shell_prompt();
         (void)serial_readline(line, sizeof(line));
         if (str_eq(line, "help")) {
-            serial_write("help  about  profile  cpu  mem  pmm  clear  monc  halt\n");
+            serial_write("help  about  profile  cpu  mem  pmm  heap  clear  monc  halt\n");
             serial_write("monc is the native language bootstrap; type 'monc help'.\n");
         } else if (str_eq(line, "about")) {
             serial_write("CROW shell bootstrap for SAMCROS Genesis v0.5.\n");
@@ -373,6 +404,8 @@ static void crow_shell(void) {
             memory_report();
         } else if (str_eq(line, "pmm")) {
             pmm_report();
+        } else if (str_eq(line, "heap")) {
+            heap_report();
         } else if (str_eq(line, "clear")) {
             vga_clear();
             serial_write("\033[2J\033[H");

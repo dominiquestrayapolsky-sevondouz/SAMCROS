@@ -16,11 +16,12 @@
 - Rust monC core unit tests (10) and a C ABI smoke test (5 assertions).
 - Version consistency check across `profiles.json`, `CHANGELOG.md`, and the README badge.
 - Physical frame allocator (PMM) wired to the Multiboot2 memory map: 256 MiB window, with the first MiB, kernel image, and non-available regions reserved. C unit tests pass.
+- Kernel heap (boundary tags, split and coalesce) on top of the PMM, with C tests covering splitting, coalescing, exhaustion, and double-free rejection.
 - GitHub Actions workflow: Python tests, version check, i686 kernel build/validation, and Rust tests/ABI smoke.
 
 ## Not implemented
 
-- Paging, kernel heap allocator, GDT/IDT, exception/IRQ handlers, timer and scheduler.
+- Paging, GDT/IDT, exception/IRQ handlers, timer and scheduler.
 - General keyboard/mouse input, USB stack, PCI enumeration, storage drivers, and filesystems.
 - Framebuffer mode setting, GPU acceleration, compositor, window manager, and graphical terminal.
 - Kernel-resident verified CROW VM, native assembler, process model, and sandboxing.
@@ -49,9 +50,9 @@
 | Python suite | `make test` | 14 tests, OK |
 | Rust suite | `make monc-rust-test` | 10 passed, 0 failed |
 | ABI smoke | `make monc-abi-test` | 5/5 assertions, exit 0 |
-| Kernel and ISO | `make iso` | `build/samcros-genesis-v0.5.iso`, sha256 starts `8a23111c59c17db7` |
+| Kernel and ISO | `make iso` | `build/samcros-genesis-v0.5.iso`, sha256 starts `d8997781edfa58ec` |
 | QEMU boot (CROW) | `timeout 30 qemu-system-i386 -nographic ...` | Banner, CPU, 255 MiB usable, `crow>` prompt, no FATAL |
-| PMM wiring | boot plus interactive `pmm` command | 65536 frames total, 65235 free (254 MiB), no FATAL |
+| PMM + heap wiring | boot plus interactive `pmm` / `heap` commands | PMM 65536 total, 0 free (heap owns the region); HEAP 267,202,560 free / total, no FATAL |
 
 Boot was verified with QEMU 10.0.13 on the CROW profile. Physical hardware remains unverified.
 

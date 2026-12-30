@@ -22,6 +22,8 @@ jobs:
         run: make version-check
       - name: Build and run PMM tests
         run: make pmm-test
+      - name: Build and run heap tests
+        run: make heap-test
 
   kernel-build:
     name: i686 kernel build and validation

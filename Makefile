@@ -14,7 +14,7 @@ CFLAGS := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
 ASFLAGS := --32
 LDFLAGS := -m elf_i386 -T kernel/linker.ld -nostdlib
 
-.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check pmm-test
+.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check pmm-test heap-test
 all: iso
 
 $(BUILD):
@@ -29,9 +29,12 @@ $(BUILD)/kernel.o: kernel/src/kernel.c kernel/include/multiboot2.h | $(BUILD)
 $(BUILD)/pmm.o: kernel/src/pmm.c kernel/include/pmm.h | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(BUILD)/heap.o: kernel/src/heap.c kernel/include/heap.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 kernel: $(KERNEL)
 
-$(KERNEL): $(BUILD)/boot.o $(BUILD)/kernel.o $(BUILD)/pmm.o
+$(KERNEL): $(BUILD)/boot.o $(BUILD)/kernel.o $(BUILD)/pmm.o $(BUILD)/heap.o
 	$(LD) $(LDFLAGS) -o $@ $^
 
 validate: $(KERNEL)
@@ -58,7 +61,7 @@ monc-test:
 native-monc-test:
 	$(PYTHON) -m unittest discover -s tests -p 'test_native_monc.py' -v
 
-test: version-check pmm-test
+test: version-check pmm-test heap-test
 	$(PYTHON) -m unittest discover -s tests -v
 
 version-check:
@@ -90,3 +93,11 @@ pmm-test: $(BUILD)/test_pmm
 
 $(BUILD)/test_pmm: tests/test_pmm.c kernel/src/pmm.c kernel/include/pmm.h | $(BUILD)
 	$(CC) -std=c11 -Wall -Wextra -Werror -Ikernel/include tests/test_pmm.c kernel/src/pmm.c -o $@
+
+.PHONY: heap-test
+
+heap-test: $(BUILD)/test_heap
+	$(BUILD)/test_heap
+
+$(BUILD)/test_heap: tests/test_heap.c kernel/src/heap.c kernel/include/heap.h | $(BUILD)
+	$(CC) -std=c11 -Wall -Wextra -Werror -Ikernel/include tests/test_heap.c kernel/src/heap.c -o $@
