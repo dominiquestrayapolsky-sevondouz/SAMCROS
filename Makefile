@@ -60,3 +60,20 @@ test:
 
 clean:
 	rm -rf $(BUILD)
+
+.PHONY: monc-rust-test
+
+monc-rust-test:
+	cargo test --manifest-path crates/monc-core/Cargo.toml --locked
+
+.PHONY: monc-abi-test
+
+monc-abi-test:
+	cargo build --manifest-path crates/monc-core/Cargo.toml
+	gcc -std=c11 -Wall -Wextra -Werror \
+		-Icrates/monc-core/include \
+		tests/abi/monc_abi_smoke.c \
+		crates/monc-core/target/debug/libmonc_core.a \
+		-ldl -lpthread -lm \
+		-o crates/monc-core/target/monc-abi-smoke
+	crates/monc-core/target/monc-abi-smoke

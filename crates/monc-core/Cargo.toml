@@ -1,0 +1,13 @@
+[package]
+name = "monc-core"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic monC semantic core for SAMCROS"
+license = "AGPL-3.0"
+
+[lib]
+name = "monc_core"
+path = "src/lib.rs"
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
