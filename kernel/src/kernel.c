@@ -187,6 +187,39 @@ static void heap_report(void) {
     serial_dec(heap_total_bytes(&g_heap));
     serial_write(" bytes\n");
 }
+static void heap_test_command(void) {
+    enum { N = 8 };
+    void *ptrs[N];
+    uint32_t sizes[N] = {32, 64, 100, 200, 300, 400, 512, 700};
+    uint32_t ok = 0;
+
+    serial_write("HEAP TEST:\n");
+    for (uint32_t i = 0; i < N; ++i) {
+        ptrs[i] = heap_alloc(&g_heap, sizes[i]);
+        if (ptrs[i]) ++ok;
+    }
+    serial_write("  allocated ");
+    serial_dec(ok);
+    serial_write("/8\n");
+
+    for (uint32_t i = 0; i < N; ++i) heap_free(&g_heap, ptrs[i]);
+    serial_write("  after free all: ");
+    serial_dec(heap_free_bytes(&g_heap));
+    serial_write(" free / ");
+    serial_dec(heap_total_bytes(&g_heap));
+    serial_write(" bytes\n");
+
+    void *again = heap_alloc(&g_heap, 128);
+    serial_write("  realloc 128: ");
+    serial_dec(again != NULL);
+    serial_write(" ok\n");
+    heap_free(&g_heap, again);
+    serial_write("  after realloc free: ");
+    serial_dec(heap_free_bytes(&g_heap));
+    serial_write(" free / ");
+    serial_dec(heap_total_bytes(&g_heap));
+    serial_write(" bytes\n");
+}
 static void pmm_boot_init(const struct multiboot_info *mbi) {
     uint32_t heap_top = 0;
 
@@ -392,7 +425,7 @@ static void crow_shell(void) {
         shell_prompt();
         (void)serial_readline(line, sizeof(line));
         if (str_eq(line, "help")) {
-            serial_write("help  about  profile  cpu  mem  pmm  heap  clear  monc  halt\n");
+            serial_write("help  about  profile  cpu  mem  pmm  heap  heaptest  clear  monc  halt\n");
             serial_write("monc is the native language bootstrap; type 'monc help'.\n");
         } else if (str_eq(line, "about")) {
             serial_write("CROW shell bootstrap for SAMCROS Genesis v0.5.\n");
@@ -406,6 +439,8 @@ static void crow_shell(void) {
             pmm_report();
         } else if (str_eq(line, "heap")) {
             heap_report();
+        } else if (str_eq(line, "heaptest")) {
+            heap_test_command();
         } else if (str_eq(line, "clear")) {
             vga_clear();
             serial_write("\033[2J\033[H");
