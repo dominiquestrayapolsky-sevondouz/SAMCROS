@@ -1,0 +1,62 @@
+BUILD := build
+ISO_ROOT := $(BUILD)/iso
+KERNEL := $(BUILD)/samcros-kernel.elf
+ISO := $(BUILD)/samcros-genesis-v0.5.iso
+
+CC ?= gcc
+AS ?= as
+LD ?= ld
+PYTHON ?= python3
+
+CFLAGS := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
+          -fno-builtin -fno-asynchronous-unwind-tables -fno-unwind-tables \
+          -Wall -Wextra -Werror -O2 -Ikernel/include
+ASFLAGS := --32
+LDFLAGS := -m elf_i386 -T kernel/linker.ld -nostdlib
+
+.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools
+all: iso
+
+$(BUILD):
+	mkdir -p $(BUILD)
+
+$(BUILD)/boot.o: kernel/src/boot.S | $(BUILD)
+	$(AS) $(ASFLAGS) $< -o $@
+
+$(BUILD)/kernel.o: kernel/src/kernel.c kernel/include/multiboot2.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+kernel: $(KERNEL)
+
+$(KERNEL): $(BUILD)/boot.o $(BUILD)/kernel.o
+	$(LD) $(LDFLAGS) -o $@ $^
+
+validate: $(KERNEL)
+	$(PYTHON) scripts/validate-kernel.py $(KERNEL)
+
+check-tools:
+	@command -v grub-mkrescue >/dev/null || (echo "missing grub-mkrescue"; exit 1)
+	@command -v xorriso >/dev/null || (echo "missing xorriso"; exit 1)
+
+iso: check-tools validate
+	rm -rf $(ISO_ROOT)
+	mkdir -p $(ISO_ROOT)/boot/grub
+	cp $(KERNEL) $(ISO_ROOT)/boot/samcros-kernel.elf
+	cp boot/grub/grub.cfg $(ISO_ROOT)/boot/grub/grub.cfg
+	grub-mkrescue -o $(ISO) $(ISO_ROOT)
+	@echo "ISO created: $(ISO)"
+
+crow-test:
+	$(PYTHON) -m unittest discover -s tests -p 'test_crowasm.py' -v
+
+monc-test:
+	$(PYTHON) -m unittest discover -s tests -p 'test_monc.py' -v
+
+native-monc-test:
+	$(PYTHON) -m unittest discover -s tests -p 'test_native_monc.py' -v
+
+test:
+	$(PYTHON) -m unittest discover -s tests -v
+
+clean:
+	rm -rf $(BUILD)

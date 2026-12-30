@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Build outputs
+build/
+*.o
+*.a
+*.so
+*.elf
+*.iso
+*.img
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

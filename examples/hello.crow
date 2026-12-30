@@ -1,0 +1,5 @@
+; CROW bytecode bootstrap example
+; Push ASCII 'A', output it, then halt.
+PUSHI 65
+OUT
+HALT

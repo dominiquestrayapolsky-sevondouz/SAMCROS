@@ -1,0 +1,6 @@
+# monC v0.3 bootstrap example
+# Structural syntax is an integration envelope, not a replacement for monC v1.0.
+
+Point("hello from SAMCROS")
+Anchor(">1")
+Caps("emit-message", target="console", capability="console.write")

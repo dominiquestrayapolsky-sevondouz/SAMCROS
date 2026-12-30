@@ -1,0 +1,17 @@
+{
+  "version": "0.5.0",
+  "profiles": {
+    "desktop": {
+      "description": "VGA text bring-up; framebuffer compositor is not yet implemented",
+      "kernel_argument": "profile=desktop"
+    },
+    "crow": {
+      "description": "CROW serial shell bootstrap",
+      "kernel_argument": "profile=crow"
+    },
+    "headless": {
+      "description": "Serial diagnostics and safe halt; agent runtime is not yet implemented",
+      "kernel_argument": "profile=headless"
+    }
+  }
+}
