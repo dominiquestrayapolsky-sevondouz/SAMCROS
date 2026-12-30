@@ -4,8 +4,12 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   host-tests:
+    name: Python regression tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,3 +18,19 @@ jobs:
           python-version: "3.x"
       - name: Run regression tests
         run: python -m unittest discover -s tests -v
+
+  kernel-build:
+    name: i686 kernel build and validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install i686 cross-toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-i686-linux-gnu binutils-i686-linux-gnu
+      - name: Build kernel
+        run: |
+          make clean
+          make kernel CC=i686-linux-gnu-gcc AS=i686-linux-gnu-as LD=i686-linux-gnu-ld
+      - name: Validate ELF and Multiboot2 header
+        run: make validate CC=i686-linux-gnu-gcc AS=i686-linux-gnu-as LD=i686-linux-gnu-ld
