@@ -12,8 +12,10 @@
 - Multiboot2 memory-map scan and usable-memory summary.
 - CROW serial shell bootstrap and Python host assembler prototype.
 - monC A–Z root catalogue, reference tooling, examples, and limited native structural checker.
-- Python regression tests and kernel ELF/Multiboot2 validation script.
-- GitHub Actions workflow for Python regression tests.
+- Python regression tests (14) and kernel ELF/Multiboot2 validation script.
+- Rust monC core unit tests (10) and a C ABI smoke test (5 assertions).
+- Version consistency check across `profiles.json`, `CHANGELOG.md`, and the README badge.
+- GitHub Actions workflow: Python tests, version check, i686 kernel build/validation, and Rust tests/ABI smoke.
 
 ## Not implemented
 
@@ -31,18 +33,30 @@
 | Level | Meaning | Current status |
 |---|---|---|
 | Source present | Code or documentation exists in repository | Yes, for items listed above |
-| Host tests | Python regression suite | Previously observed passing in the audit environment |
-| Kernel compile | Freestanding ELF32 kernel compiles | Previously observed passing in the audit environment |
-| ELF/Multiboot2 validation | Kernel image passes repository validator | Previously observed passing in the audit environment |
-| ISO assembly | GRUB rescue tooling creates ISO | Not rerun in the audit environment |
-| QEMU boot | Actual boot observed in emulator with captured output | Not independently verified in the audit environment |
+| Host tests | Python regression suite | Verified: 14/14 pass (2026-12-30) |
+| Kernel compile | Freestanding ELF32 kernel compiles | Verified: builds with i686 cross-toolchain (2026-12-30) |
+| ELF/Multiboot2 validation | Kernel image passes repository validator | Verified: validator passes (2026-12-30) |
+| ISO assembly | GRUB rescue tooling creates ISO | Verified: ISO created, 10,379,264 bytes (2026-12-30) |
+| QEMU boot | Actual boot observed in emulator with captured output | Not independently verified |
 | Physical hardware | Boot and feature tests on declared hardware | Not established |
+
+## Verification run — 2026-12-30
+
+| Check | Command | Observed result |
+|---|---|---|
+| Version gate | `make version-check` | `version ok: 0.5.0` |
+| Python suite | `make test` | 14 tests, OK |
+| Rust suite | `make monc-rust-test` | 10 passed, 0 failed |
+| ABI smoke | `make monc-abi-test` | 5/5 assertions, exit 0 |
+| Kernel and ISO | `make iso` | `build/samcros-genesis-v0.5.iso`, sha256 starts `a2ac4547d579b29d4f267d26` |
+
+QEMU boot was not run, so successful booting remains unverified.
 
 A successful compile or valid Multiboot2 header is not proof of successful boot. A boot profile named `desktop` is not a completed graphical desktop. The `headless` profile is not a completed agent runtime.
 
 ## Next verification improvements
 
-- Add a CI kernel compile and ELF/Multiboot2 validation job using the i686 cross-toolchain.
-- Keep Python regression tests as a separate job.
-- Add ISO creation and QEMU smoke boot only when CI dependencies and reliable serial-output assertions are established.
-- Record tool versions, source commit, artifact digests, and test output for each release candidate.
+- Add ISO creation and a QEMU serial-output smoke test to CI, with recorded artifact digests.
+- Add a release record per tag: tool versions, source commit, artifact digests, and test output.
+- Verify boot on the declared Raspberry Pi / physical hardware target.
+- Keep Python, Rust, and kernel jobs separate so failures point at one layer.

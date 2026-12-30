@@ -74,7 +74,7 @@ SAMCROS is an experimental, local-first operating-system foundation exploring ho
 | 🔍 Hardware diagnostics | Basic CPUID and Multiboot2 memory-map reporting |
 | 🐦 CROW | Python assembler prototype and example program |
 | 🔣 monC | Python reference tooling, native structural checks, and command catalogue |
-| 🧪 Quality | Regression tests, kernel validation script, and GitHub Actions workflow |
+| 🧪 Quality | 14 Python tests, 10 Rust tests, ABI smoke, kernel validation, version gate, and GitHub Actions (Python, kernel, Rust) |
 | 🤖 Agent services | Early design scaffolding; not a finished runtime |
 
 ### 🛠️ Current implementation boundaries
@@ -82,6 +82,8 @@ SAMCROS is an experimental, local-first operating-system foundation exploring ho
 Genesis v0.5.0 is a **kernel and language-tooling foundation**, not a daily-driver operating system. It does not yet provide a production desktop, general-purpose driver stack, complete memory management, process isolation, a hardened security model, or a finished agent runtime.
 
 Paging, heap allocation, interrupt handling, scheduling, storage, and broad device support remain future work. Hardware diagnostics are informational and do not imply broad hardware compatibility. A monC validation result is not authorization to execute a privileged operation.
+
+> 🧪 **Verified on 2026-12-30:** `make version-check` reports `0.5.0`, `make test` passes 14/14, `make monc-rust-test` passes 10/10, `make monc-abi-test` passes 5/5, and `make iso` produces `build/samcros-genesis-v0.5.iso` (10,379,264 bytes). QEMU boot has not been run yet, so booting is still unverified. The chosen next milestone is in [ADR-0002](docs/decisions/ADR-0002-kernel-memory-foundation.md).
 
 ## ⚡ Quick start
 
@@ -96,10 +98,12 @@ cd SAMCROS
 
 ### 2️⃣ Run the test suite
 
-Requires Python 3.10 or newer:
+Requires Python 3.10 or newer, plus Cargo for the Rust checks:
 
 ```bash
-python3 -m unittest discover -s tests -v
+make test              # version gate + Python suite (14 tests)
+make monc-rust-test    # Rust monC core (10 tests)
+make monc-abi-test     # C ABI smoke test (5 assertions)
 ```
 
 ### 3️⃣ Build the kernel
@@ -155,6 +159,8 @@ The guide covers the cross-compiler, GRUB BIOS module files, ISO utilities, copy
 | `boot/` | GRUB boot configuration |
 | `crow/` and `tools/crowasm.py` | CROW documentation and assembler prototype |
 | `monc/`, `interfaces/monc/`, `tools/monc.py` | monC language and reference tooling |
+| `crates/monc-core` | Rust monC semantic core and host C ABI |
+| `scripts/` | Version consistency check |
 | `services/` | Early service design |
 | `system/` | System profiles and configuration |
 | `examples/` | CROW and monC examples |
@@ -170,6 +176,8 @@ The guide covers the cross-compiler, GRUB BIOS module files, ISO utilities, copy
 - 🐦 [CROW ISA notes](docs/CROW_ISA.md)
 - 🔣 [monC language reference](docs/MONC_LANGUAGE_REFERENCE.md)
 - 🧩 [Native monC notes](docs/NATIVE_MONC.md)
+- 🤖 [Discord bot and notifications](docs/DISCORD_BOTS.md)
+- 🧠 [Decision records](docs/decisions/)
 - 🛡️ [Security policy](SECURITY.md)
 - 🤝 [Contributing guide](CONTRIBUTING.md)
 
