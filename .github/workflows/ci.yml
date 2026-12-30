@@ -20,6 +20,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check version consistency
         run: make version-check
+      - name: Build and run PMM tests
+        run: make pmm-test
 
   kernel-build:
     name: i686 kernel build and validation

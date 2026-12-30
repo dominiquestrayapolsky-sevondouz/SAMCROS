@@ -15,6 +15,7 @@
 - Python regression tests (14) and kernel ELF/Multiboot2 validation script.
 - Rust monC core unit tests (10) and a C ABI smoke test (5 assertions).
 - Version consistency check across `profiles.json`, `CHANGELOG.md`, and the README badge.
+- Host-testable physical frame allocator (PMM) module with C unit tests; not yet wired into the kernel.
 - GitHub Actions workflow: Python tests, version check, i686 kernel build/validation, and Rust tests/ABI smoke.
 
 ## Not implemented

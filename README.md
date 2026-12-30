@@ -104,6 +104,7 @@ Requires Python 3.10 or newer, plus Cargo for the Rust checks:
 make test              # version gate + Python suite (14 tests)
 make monc-rust-test    # Rust monC core (10 tests)
 make monc-abi-test     # C ABI smoke test (5 assertions)
+make pmm-test          # frame allocator unit tests (C)
 ```
 
 ### 3️⃣ Build the kernel

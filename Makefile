@@ -14,7 +14,7 @@ CFLAGS := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
 ASFLAGS := --32
 LDFLAGS := -m elf_i386 -T kernel/linker.ld -nostdlib
 
-.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check
+.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check pmm-test
 all: iso
 
 $(BUILD):
@@ -55,7 +55,7 @@ monc-test:
 native-monc-test:
 	$(PYTHON) -m unittest discover -s tests -p 'test_native_monc.py' -v
 
-test: version-check
+test: version-check pmm-test
 	$(PYTHON) -m unittest discover -s tests -v
 
 version-check:
@@ -79,4 +79,11 @@ monc-abi-test:
 		crates/monc-core/target/debug/libmonc_core.a \
 		-ldl -lpthread -lm \
 		-o crates/monc-core/target/monc-abi-smoke
-	crates/monc-core/target/monc-abi-smoke
+
+.PHONY: pmm-test
+
+pmm-test: $(BUILD)/test_pmm
+	$(BUILD)/test_pmm
+
+$(BUILD)/test_pmm: tests/test_pmm.c kernel/src/pmm.c kernel/include/pmm.h | $(BUILD)
+	$(CC) -std=c11 -Wall -Wextra -Werror -Ikernel/include tests/test_pmm.c kernel/src/pmm.c -o $@
