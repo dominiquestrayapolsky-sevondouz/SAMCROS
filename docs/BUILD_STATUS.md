@@ -37,8 +37,8 @@
 | Host tests | Python regression suite | Verified: 14/14 pass (2026-12-30) |
 | Kernel compile | Freestanding ELF32 kernel compiles | Verified: builds with i686 cross-toolchain (2026-12-30) |
 | ELF/Multiboot2 validation | Kernel image passes repository validator | Verified: validator passes (2026-12-30) |
-| ISO assembly | GRUB rescue tooling creates ISO | Verified: ISO created, 10,379,264 bytes (2026-12-30) |
-| QEMU boot | Actual boot observed in emulator with captured output | Not independently verified |
+| ISO assembly | GRUB rescue tooling creates ISO | Verified: ISO created, 10,379,264 bytes, boots in QEMU (2026-12-30) |
+| QEMU boot | Actual boot observed in emulator with captured output | Verified: boots to CROW shell, serial capture shows banner, memory map, and prompt (2026-12-30) |
 | Physical hardware | Boot and feature tests on declared hardware | Not established |
 
 ## Verification run — 2026-12-30
@@ -49,9 +49,10 @@
 | Python suite | `make test` | 14 tests, OK |
 | Rust suite | `make monc-rust-test` | 10 passed, 0 failed |
 | ABI smoke | `make monc-abi-test` | 5/5 assertions, exit 0 |
-| Kernel and ISO | `make iso` | `build/samcros-genesis-v0.5.iso`, sha256 starts `a2ac4547d579b29d4f267d26` |
+| Kernel and ISO | `make iso` | `build/samcros-genesis-v0.5.iso`, sha256 starts `58d5d3627ebdddf8` |
+| QEMU boot (CROW) | `timeout 30 qemu-system-i386 -nographic ...` | Banner, CPU, 255 MiB usable, `crow>` prompt, no FATAL |
 
-QEMU boot was not run, so successful booting remains unverified.
+Boot was verified with QEMU 10.0.13 on the CROW profile. Physical hardware remains unverified.
 
 A successful compile or valid Multiboot2 header is not proof of successful boot. A boot profile named `desktop` is not a completed graphical desktop. The `headless` profile is not a completed agent runtime.
 
