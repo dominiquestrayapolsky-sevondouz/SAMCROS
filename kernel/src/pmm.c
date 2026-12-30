@@ -46,6 +46,24 @@ int pmm_free_frame(pmm_t *pmm, uint64_t frame_index) {
     return 0;
 }
 
+int pmm_reserve_range(pmm_t *pmm, uint64_t addr, uint64_t len) {
+    if (!pmm || len == 0u) return 0;
+    if (addr > UINT64_MAX - len) len = UINT64_MAX - addr;
+
+    uint64_t first = addr >> PMM_FRAME_SHIFT;
+    uint64_t last = (addr + len - 1u) >> PMM_FRAME_SHIFT;
+    if (first >= pmm->frame_count) return 0;
+    if (last >= pmm->frame_count) last = pmm->frame_count - 1u;
+
+    for (uint64_t i = first; i <= last; ++i) {
+        if (!bit_get(pmm, i)) {
+            bit_set(pmm, i);
+            --pmm->free_frames;
+        }
+    }
+    return 0;
+}
+
 int pmm_alloc_contiguous(pmm_t *pmm, uint64_t count, uint64_t *first_index) {
     if (!pmm || !first_index || count == 0u || count > pmm->frame_count) return -1;
 

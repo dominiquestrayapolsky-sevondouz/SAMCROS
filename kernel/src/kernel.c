@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "multiboot2.h"
+#include "pmm.h"
 
 #define VGA_COLS 80u
 #define VGA_ROWS 25u
@@ -12,6 +13,9 @@ static volatile uint16_t *const vga = (volatile uint16_t *)0xB8000;
 static uint32_t vga_cursor;
 static enum boot_profile active_profile = PROFILE_UNKNOWN;
 static const struct multiboot_info *boot_info;
+static pmm_t g_pmm;
+extern uint8_t _kernel_start[];
+extern uint8_t _kernel_end[];
 
 static inline void outb(uint16_t port, uint8_t value) {
     __asm__ volatile ("outb %0, %1" : : "a"(value), "Nd"(port));
@@ -159,6 +163,53 @@ static void memory_report(void) {
     serial_write("Total usable memory (MiB): ");
     serial_dec((uint32_t)(usable / (1024u * 1024u)));
     serial_write("\n");
+}
+static void pmm_report(void) {
+    serial_write("PMM frames: ");
+    serial_dec(g_pmm.frame_count);
+    serial_write(" total, ");
+    serial_dec(g_pmm.free_frames);
+    serial_write(" free (");
+    serial_dec((uint32_t)((g_pmm.free_frames * PMM_FRAME_SIZE) / (1024u * 1024u)));
+    serial_write(" MiB)\n");
+}
+static void pmm_boot_init(const struct multiboot_info *mbi) {
+    if (pmm_init(&g_pmm, PMM_MAX_FRAMES) != 0) {
+        serial_write("PMM init failed.\n");
+        return;
+    }
+
+    if (mbi && mbi->total_size >= 16u) {
+        const uint8_t *base = (const uint8_t *)mbi;
+        uint32_t offset = 8u;
+        while (offset + sizeof(struct multiboot_tag) <= mbi->total_size) {
+            const struct multiboot_tag *tag = (const struct multiboot_tag *)(base + offset);
+            if (tag->size < 8u || offset + tag->size > mbi->total_size) break;
+            if (tag->type == MULTIBOOT_TAG_TYPE_END) break;
+            if (tag->type == MULTIBOOT_TAG_TYPE_MMAP && tag->size >= 16u) {
+                const struct multiboot_tag_mmap *mmap = (const struct multiboot_tag_mmap *)tag;
+                if (mmap->entry_size >= sizeof(struct multiboot_mmap_entry)) {
+                    uint32_t pos = 16u;
+                    while (pos + mmap->entry_size <= tag->size) {
+                        const struct multiboot_mmap_entry *entry =
+                            (const struct multiboot_mmap_entry *)((const uint8_t *)mmap + pos);
+                        if (entry->type != MULTIBOOT_MEMORY_AVAILABLE)
+                            pmm_reserve_range(&g_pmm, entry->addr, entry->len);
+                        pos += mmap->entry_size;
+                    }
+                }
+            }
+            offset = (offset + tag->size + 7u) & ~7u;
+        }
+    }
+
+    /* Real-mode area, boot parameters, and the running image are not free. */
+    pmm_reserve_range(&g_pmm, 0, 1024u * 1024u);
+    uint64_t kernel_start = (uint64_t)(uintptr_t)_kernel_start;
+    uint64_t kernel_end = (uint64_t)(uintptr_t)_kernel_end;
+    pmm_reserve_range(&g_pmm, kernel_start, kernel_end - kernel_start);
+
+    pmm_report();
 }
 static void shell_prompt(void) {
     serial_write("crow> ");
@@ -310,7 +361,7 @@ static void crow_shell(void) {
         shell_prompt();
         (void)serial_readline(line, sizeof(line));
         if (str_eq(line, "help")) {
-            serial_write("help  about  profile  cpu  mem  clear  monc  halt\n");
+            serial_write("help  about  profile  cpu  mem  pmm  clear  monc  halt\n");
             serial_write("monc is the native language bootstrap; type 'monc help'.\n");
         } else if (str_eq(line, "about")) {
             serial_write("CROW shell bootstrap for SAMCROS Genesis v0.5.\n");
@@ -320,6 +371,8 @@ static void crow_shell(void) {
             cpu_report();
         } else if (str_eq(line, "mem")) {
             memory_report();
+        } else if (str_eq(line, "pmm")) {
+            pmm_report();
         } else if (str_eq(line, "clear")) {
             vga_clear();
             serial_write("\033[2J\033[H");
@@ -363,6 +416,7 @@ void kernel_main(uint32_t magic, const struct multiboot_info *mbi) {
 
     cpu_report();
     memory_report();
+    (void)pmm_boot_init(boot_info);
 
     switch (active_profile) {
         case PROFILE_CROW:

@@ -26,9 +26,12 @@ $(BUILD)/boot.o: kernel/src/boot.S | $(BUILD)
 $(BUILD)/kernel.o: kernel/src/kernel.c kernel/include/multiboot2.h | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(BUILD)/pmm.o: kernel/src/pmm.c kernel/include/pmm.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 kernel: $(KERNEL)
 
-$(KERNEL): $(BUILD)/boot.o $(BUILD)/kernel.o
+$(KERNEL): $(BUILD)/boot.o $(BUILD)/kernel.o $(BUILD)/pmm.o
 	$(LD) $(LDFLAGS) -o $@ $^
 
 validate: $(KERNEL)
