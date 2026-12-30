@@ -14,7 +14,7 @@ CFLAGS := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
 ASFLAGS := --32
 LDFLAGS := -m elf_i386 -T kernel/linker.ld -nostdlib
 
-.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools
+.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check
 all: iso
 
 $(BUILD):
@@ -55,8 +55,11 @@ monc-test:
 native-monc-test:
 	$(PYTHON) -m unittest discover -s tests -p 'test_native_monc.py' -v
 
-test:
+test: version-check
 	$(PYTHON) -m unittest discover -s tests -v
+
+version-check:
+	$(PYTHON) scripts/check_version.py
 
 clean:
 	rm -rf $(BUILD)

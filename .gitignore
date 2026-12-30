@@ -19,4 +19,10 @@ build/
 Thumbs.db
 *.swp
 *.swo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
 /crates/*/target/
