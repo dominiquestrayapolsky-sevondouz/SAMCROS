@@ -19,13 +19,21 @@ class ArchitectAgent(Agent):
     role = "Plans task decomposition, acceptance criteria, and agent assignment."
     allowed_commands: tuple[str, ...] = ()
 
+    def _opts(self, task: Any) -> dict[str, Any]:
+        opts = dict((task.input or {}).get("options", {}) or {})
+        for key in ("apply_commit", "paths", "boot", "rebuild_iso"):
+            if key in (task.input or {}):
+                opts[key] = task.input[key]
+        return opts
+
     def plan(self, task: Any, budget: RunBudget, repo: Repository) -> Plan:
+        opts = self._opts(task)
         text = f"{task.goal} {task.input.get('why', '')}".lower()
         if any(word in text for word in ("verify", "build", "test", "boot", "audit", "ci", "status", "evidence")):
-            return self._verification_plan(task, budget, repo)
+            return self._verification_plan(task, budget, repo, opts)
         if any(word in text for word in ("implement", "add", "fix", "create", "change", "document", "update")):
-            return self._implementation_plan(task, budget, repo)
-        return self._generic_plan(task, budget, repo)
+            return self._implementation_plan(task, budget, repo, opts)
+        return self._generic_plan(task, budget, repo, opts)
 
     def run(self, task: Any, context: Any) -> AgentResult:
         budget = context.budget
