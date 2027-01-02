@@ -1,819 +1,819 @@
 {
   "description": "P1 first-attempt CROW boot stress evidence: baseline, intermediate, and final runs. Logs are QEMU serial captures; report.json is the stress harness output.",
   "files": {
-    "after-fix-27of30/report.json": {
+    "boot-stress/after-fix-27of30/report.json": {
       "bytes": 56028,
       "sha256": "14cac92358046a4351dac41b18993163e5e9b280caaa8bb10be5a50ff15ac1b6"
     },
-    "after-fix-27of30/run-01/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-01/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4406,
       "sha256": "2bf81be36eb0ec9cd4c8d7d8cf972ab7ff601a38eec24eeb2bfaa941f4dd0311"
     },
-    "after-fix-27of30/run-01/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-01/evidence/evidence.jsonl": {
       "bytes": 5515,
       "sha256": "f6741b9523a4eafac2c95d696e766098770981347c4b8b4c7832eee9701db672"
     },
-    "after-fix-27of30/run-02/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-02/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4350,
       "sha256": "17c6421c03cb5faa38c2d9ebc21b83423ef6d0a5f84e984272180175f867edf2"
     },
-    "after-fix-27of30/run-02/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-02/evidence/evidence.jsonl": {
       "bytes": 5422,
       "sha256": "0265c53331779d7d3b71da887ccde0788d13e5f50eb6300b5fb12b7e252a93bb"
     },
-    "after-fix-27of30/run-03/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-03/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4328,
       "sha256": "9fe191a8ac0aba003de823772589354664da92609fd66fa99dc7b075f114d048"
     },
-    "after-fix-27of30/run-03/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-03/evidence/evidence.jsonl": {
       "bytes": 5392,
       "sha256": "7b2d969bc209abf1a94c98fe590399b8d8eafc399488f2d81e2fde9b9f38b68a"
     },
-    "after-fix-27of30/run-04/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-04/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4716,
       "sha256": "f029f249b56c1ae9572017ba1e2ce9cbbf1a739e3a75031073bb08309b0c5bb7"
     },
-    "after-fix-27of30/run-04/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-04/evidence/evidence.jsonl": {
       "bytes": 7712,
       "sha256": "7f13731974c805e1a2a40b0c43dc0f66681c011387d96a1f17b3d8b230d547d2"
     },
-    "after-fix-27of30/run-05/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-05/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4384,
       "sha256": "95b9051f15f3b503941d14a2de7911bc54b2d7a4d903ccd33bc53b10d4c1e699"
     },
-    "after-fix-27of30/run-05/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-05/evidence/evidence.jsonl": {
       "bytes": 5483,
       "sha256": "023c55b33841221fb4db321be2111271bede079ec7510631f479e18cfaee916e"
     },
-    "after-fix-27of30/run-06/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-06/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4350,
       "sha256": "70b326cef034ed46b19b81804ec84a68f6dc9ea76d59907f26a39a2bc66c8798"
     },
-    "after-fix-27of30/run-06/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-06/evidence/evidence.jsonl": {
       "bytes": 5423,
       "sha256": "e24956fb077d50c2578e7b4759b4a66497e69d9a02c6d84ed11b14179675eebf"
     },
-    "after-fix-27of30/run-07/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-07/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4320,
       "sha256": "cb96a0ab28f3a57fee55c8328f16bbb1cb7c45b1a6dc22e36077b129a3070916"
     },
-    "after-fix-27of30/run-07/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-07/evidence/evidence.jsonl": {
       "bytes": 5379,
       "sha256": "359196ba5262fa82806261bb8a3aff2fcd39025af08210ee08a701dced16e349"
     },
-    "after-fix-27of30/run-08/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-08/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4360,
       "sha256": "3c7ef8bd17db60a253b00cba40f6ff4f05cbabc3d8c2deed2230459928787ccf"
     },
-    "after-fix-27of30/run-08/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-08/evidence/evidence.jsonl": {
       "bytes": 5443,
       "sha256": "7722956d4941eeebb64f80ec15a514f465bfc25bf3c7efa8da898a54080fdaea"
     },
-    "after-fix-27of30/run-09/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-09/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4302,
       "sha256": "45edc20c12ddf735031f03d9d9bfd04fa2174839c6f8d5df8c4a4b2cb4eb6e32"
     },
-    "after-fix-27of30/run-09/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-09/evidence/evidence.jsonl": {
       "bytes": 5345,
       "sha256": "226ebf84fa8b6b86c6d599f3d17799277dccf905cb784cdd505b57114c35f312"
     },
-    "after-fix-27of30/run-10/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-10/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4334,
       "sha256": "7bd8f1aa0e028b77aa94b09ae184f228b87391d87d19356c1e7493e28e74cd1f"
     },
-    "after-fix-27of30/run-10/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-10/evidence/evidence.jsonl": {
       "bytes": 5398,
       "sha256": "947b5274821c9a5238e8569a8ed6c4a2df6557848e861bd209ec422a888fe411"
     },
-    "after-fix-27of30/run-11/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-11/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4367,
       "sha256": "4a59df187b9e0ece4434925efceff876888863b7239f43fd0b6ac27ed79baf73"
     },
-    "after-fix-27of30/run-11/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-11/evidence/evidence.jsonl": {
       "bytes": 5457,
       "sha256": "df74fc102cd2e45d152b3d688e1a838c6185d95ddfec25874966210a60164728"
     },
-    "after-fix-27of30/run-12/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-12/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4376,
       "sha256": "3c5c5a467f5fc756769c386fea7fa4f10ae06d33df04e8a56c0f8b89058e696f"
     },
-    "after-fix-27of30/run-12/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-12/evidence/evidence.jsonl": {
       "bytes": 5471,
       "sha256": "23f2f83fa2ed4264aac4982c9a1a78ea28470d6eb4a679e64732ddded616c28c"
     },
-    "after-fix-27of30/run-13/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-13/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4296,
       "sha256": "d638ad6cd9336b0d1984a9a131be8c36df5e4a28313afa1724add377c78b56b7"
     },
-    "after-fix-27of30/run-13/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-13/evidence/evidence.jsonl": {
       "bytes": 5341,
       "sha256": "8ee65403449a257b8b20a89e823e90b770778ac907f161d062ef24f5d38e5774"
     },
-    "after-fix-27of30/run-14/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-14/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4323,
       "sha256": "f95b36f4ee5213590c97c15deebedaf634e6f361860376e9de50918268abed27"
     },
-    "after-fix-27of30/run-14/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-14/evidence/evidence.jsonl": {
       "bytes": 5384,
       "sha256": "eb508c8a7f7fcc35fe2d70abbe39276b9633b40d58cf59821062fa8af134f693"
     },
-    "after-fix-27of30/run-15/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-15/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4884,
       "sha256": "8d37cec6067af024b1290477f16b089175563772ed4531b9fdf8482583e07431"
     },
-    "after-fix-27of30/run-15/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-15/evidence/evidence.jsonl": {
       "bytes": 7992,
       "sha256": "726846391eb4594893d0bd776ef3df630e1ffa35c22bc3fef76d4b7dfd10324a"
     },
-    "after-fix-27of30/run-16/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-16/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4350,
       "sha256": "e38ad9f84ef527ce7a372f29b1a72ca5a0a847bf0364aab0d273ef667baba847"
     },
-    "after-fix-27of30/run-16/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-16/evidence/evidence.jsonl": {
       "bytes": 5424,
       "sha256": "9eee3ea7c1e030466b4811cda193581eb7de0beb54c4000e2e08431ba7e7ae76"
     },
-    "after-fix-27of30/run-17/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-17/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4448,
       "sha256": "badacf2bec069460c37949a0534d814cd6c174ecb52271810c3dd650f46e995e"
     },
-    "after-fix-27of30/run-17/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-17/evidence/evidence.jsonl": {
       "bytes": 5588,
       "sha256": "c8d23ee3ee4831d5134b93ecd9b30e38e9b7808637ffe6e25523e6d6b67a844b"
     },
-    "after-fix-27of30/run-18/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-18/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4424,
       "sha256": "8a23092dd740c068493b997e1092c0d1a6fd0b1ed1a423ac0916417f803e3c26"
     },
-    "after-fix-27of30/run-18/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-18/evidence/evidence.jsonl": {
       "bytes": 5549,
       "sha256": "171335d8b30d052734dfba533b6fab973884b5f38ccb9470ec5fdca6f6a57655"
     },
-    "after-fix-27of30/run-19/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-19/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4360,
       "sha256": "6e9a80f36788a9117655e3b46763e2a68e9aaabca00f0dd55f0ed913b2927f20"
     },
-    "after-fix-27of30/run-19/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-19/evidence/evidence.jsonl": {
       "bytes": 5445,
       "sha256": "bc82501d0236bb961ea24fb2cfce514b2305da4e9da29eef73043f99536f6bf9"
     },
-    "after-fix-27of30/run-20/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-20/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4375,
       "sha256": "c4beeecbe440c122822f6213f3ac16d4dbf72da096cb59d6560f6d7135a29490"
     },
-    "after-fix-27of30/run-20/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-20/evidence/evidence.jsonl": {
       "bytes": 5465,
       "sha256": "5141fe4d74d4ae28ff9e92daa64f648426457bb72e3cc473e9e026dd510ccd36"
     },
-    "after-fix-27of30/run-21/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-21/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4350,
       "sha256": "3cb3c5988951a070f3e9a9c666360fc9fdc8805f1f90e274b582f3cdd31989fd"
     },
-    "after-fix-27of30/run-21/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-21/evidence/evidence.jsonl": {
       "bytes": 5424,
       "sha256": "19c505bc31b681bcde79629de6e8632f6fe44dc1e6ea5590378788a605d59229"
     },
-    "after-fix-27of30/run-22/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-22/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4364,
       "sha256": "1c045e175e597bb5061e32519eee93f15c1187c7ae3ba25b278224ea74abee89"
     },
-    "after-fix-27of30/run-22/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-22/evidence/evidence.jsonl": {
       "bytes": 5456,
       "sha256": "7cd8e3487c274586993fd2d39953ac08ce5a30be22df1570ff1899c54288febd"
     },
-    "after-fix-27of30/run-23/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-23/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4335,
       "sha256": "a676b1fc65962093d51c9807af72959d1b51f429c569364f76638b57b1cee1ba"
     },
-    "after-fix-27of30/run-23/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-23/evidence/evidence.jsonl": {
       "bytes": 5405,
       "sha256": "efe2495a0156350af3fba6cd9e77fd781ce09663afed0edf837cac404b663b25"
     },
-    "after-fix-27of30/run-24/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-24/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4367,
       "sha256": "3ea32709d3837938c582df209709ef1c0b618a166fc10da1fc9bafe50036f68e"
     },
-    "after-fix-27of30/run-24/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-24/evidence/evidence.jsonl": {
       "bytes": 5457,
       "sha256": "ac99f1a1e2c51c397942650fa8a07be31fcf17153f57a65c03eaa38743841caf"
     },
-    "after-fix-27of30/run-25/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-25/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4288,
       "sha256": "69f98899b06f0e52f6946768edd1ef4da4aff51224051f7fd84d33b9620f9401"
     },
-    "after-fix-27of30/run-25/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-25/evidence/evidence.jsonl": {
       "bytes": 5328,
       "sha256": "8f6717ef88fa585a0d3091443d1b51b5d3d388138c38668c872037a691869dc6"
     },
-    "after-fix-27of30/run-26/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-26/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4376,
       "sha256": "8b61b000361caed0f4381ac58635ec81d42349858957ab4ad63288ab7646cd8b"
     },
-    "after-fix-27of30/run-26/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-26/evidence/evidence.jsonl": {
       "bytes": 5471,
       "sha256": "7ec30d18e4084ca85748feb7066ccc6a3d335237aa4694dee93329e16c7f1978"
     },
-    "after-fix-27of30/run-27/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-27/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4312,
       "sha256": "d4c15bdf128110b0900c7dd8cc14ce8329d7c19fd08568af03a4a0bbf3f57b9f"
     },
-    "after-fix-27of30/run-27/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-27/evidence/evidence.jsonl": {
       "bytes": 5367,
       "sha256": "8551684542ebf8307d71c33e64ed1cf27ff467ba08d5e477529dee2d8923d290"
     },
-    "after-fix-27of30/run-28/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-28/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4375,
       "sha256": "2a7d87410e24f489b4e2a772018e7a37d7bc432aea9db786e1a14ff5cb55303d"
     },
-    "after-fix-27of30/run-28/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-28/evidence/evidence.jsonl": {
       "bytes": 5471,
       "sha256": "b816a22f53923b6949e4b6a745d6abfc843405606a275e8d0a0f5202465f3bdb"
     },
-    "after-fix-27of30/run-29/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-29/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4812,
       "sha256": "796815abcec7091a7a204787cce8f4983a8f848ecebe399531350118c22747ea"
     },
-    "after-fix-27of30/run-29/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-29/evidence/evidence.jsonl": {
       "bytes": 7875,
       "sha256": "24e6936a23a234c616f852345f128db9751c6507d5c0cb23cbabc26fee61a384"
     },
-    "after-fix-27of30/run-30/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/after-fix-27of30/run-30/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4326,
       "sha256": "6c3b821b3d5f83a4fe7a821d49e61b35fbdf2705ef707d7612deb3c0443fd1cf"
     },
-    "after-fix-27of30/run-30/evidence/evidence.jsonl": {
+    "boot-stress/after-fix-27of30/run-30/evidence/evidence.jsonl": {
       "bytes": 5384,
       "sha256": "d237155a37f7f333ffb7f7cb95c4118e5bb51025982aec41e31a7f1fb20222a7"
     },
-    "baseline-18of20/report.json": {
+    "boot-stress/baseline-18of20/report.json": {
       "bytes": 37393,
       "sha256": "51297903598fedcad36cd2bfbf5a015674fb9e063b93dc049061907ec281b6a7"
     },
-    "baseline-18of20/run-01/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-01/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4466,
       "sha256": "f0597ae6037a4ffcb7e3da2f049f2b79163ce3f30155e2b55a8a6edec458551f"
     },
-    "baseline-18of20/run-01/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-01/evidence/evidence.jsonl": {
       "bytes": 5573,
       "sha256": "046aefccb69383e166f32e3d46a77af6a154ab65b9e5c919b94256c4a8ce21a9"
     },
-    "baseline-18of20/run-02/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-02/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4540,
       "sha256": "a43bef2fb0a98273a817e5eb2917c183e62ac4396f5e2582b17de3a718676ec4"
     },
-    "baseline-18of20/run-02/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-02/evidence/evidence.jsonl": {
       "bytes": 5649,
       "sha256": "fd2cd27f3d11a4d8bad791deb5b235e76254960b668036ee305bf95bec91b144"
     },
-    "baseline-18of20/run-03/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-03/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4564,
       "sha256": "d2293629215e0c1890437de7e8241cf4ced2f784c242665ba7ef4e9ae2d2a249"
     },
-    "baseline-18of20/run-03/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-03/evidence/evidence.jsonl": {
       "bytes": 5688,
       "sha256": "b611ba095b1e6170d682b62a519c5cfafa41f556be0c832b5236e2fabb165b8f"
     },
-    "baseline-18of20/run-04/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-04/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4489,
       "sha256": "37dcac302d1fa7de4f8465133af4e0e85f488a46db4229e8c2bfedd7c83e155f"
     },
-    "baseline-18of20/run-04/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-04/evidence/evidence.jsonl": {
       "bytes": 5611,
       "sha256": "3b80c8f287d588caf649f02a25f58090e3564bd16b3e9fd08c36af9654d77205"
     },
-    "baseline-18of20/run-05/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-05/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4555,
       "sha256": "69ef669c2dc0f38bb09fb445a769c8b1ec11863261f2dd170ad09f8af8b8664b"
     },
-    "baseline-18of20/run-05/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-05/evidence/evidence.jsonl": {
       "bytes": 5674,
       "sha256": "8ae65d083cd30a3c24b0cb90496716c2b17abcdfe6802e9967cb98534add1e45"
     },
-    "baseline-18of20/run-06/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-06/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4540,
       "sha256": "d8cb8ead1a33d3bbcbeb13a5f13cef4572a6be4c71ef87ee353e05e04d88bb82"
     },
-    "baseline-18of20/run-06/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-06/evidence/evidence.jsonl": {
       "bytes": 5649,
       "sha256": "ea7dbe6a19ff73e58c3da4fd4c6f3456702f4b6829a2c0d9c52ab44279e05bb0"
     },
-    "baseline-18of20/run-07/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-07/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4580,
       "sha256": "b86c6f519ad5de6306461643842785a7d1fcb430e73b96319e37fb53749620ed"
     },
-    "baseline-18of20/run-07/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-07/evidence/evidence.jsonl": {
       "bytes": 5714,
       "sha256": "3d8b198867043051ff052f7bb872d6a7d55802d22ca5e520fb8c0d893ea6dc1b"
     },
-    "baseline-18of20/run-08/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-08/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4836,
       "sha256": "65a0f2fdd02038b6a34415b8e1e701d31f944c7420b8181d4329bd7eb02846d9"
     },
-    "baseline-18of20/run-08/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-08/evidence/evidence.jsonl": {
       "bytes": 7907,
       "sha256": "4b822fd024c0d32404cd23edf736fbd1781c7a96697461099a84e55ef738b64b"
     },
-    "baseline-18of20/run-09/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-09/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4553,
       "sha256": "f55620c3165cc92dc9b30bf3c17d5778080c2849e95d68cf83602a1ffb81a5aa"
     },
-    "baseline-18of20/run-09/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-09/evidence/evidence.jsonl": {
       "bytes": 5666,
       "sha256": "e97f7f93636575bf9404a67846fd8089403590d38e9dc09fc7af766d6c7c9ce7"
     },
-    "baseline-18of20/run-10/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-10/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4595,
       "sha256": "9ebe15927c9a4589d0afea2b1e5a26acd8fe3e530cd03d42addef09f4cf0dd67"
     },
-    "baseline-18of20/run-10/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-10/evidence/evidence.jsonl": {
       "bytes": 5740,
       "sha256": "d43a11ebf8415c6eda61d70b89ae417e46ea984fbd85e7d97a7ec343e3f182be"
     },
-    "baseline-18of20/run-11/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-11/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4579,
       "sha256": "27c62c94b4d67c7c62d10c528113019a4d0191dac04d165dc5cec0688aead48f"
     },
-    "baseline-18of20/run-11/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-11/evidence/evidence.jsonl": {
       "bytes": 5714,
       "sha256": "223aa8dc0c797af1b0fd7c947da1de0ab9015a6b79aea55415e2c2dc75ca2d8e"
     },
-    "baseline-18of20/run-12/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-12/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4564,
       "sha256": "ca4d7de628e522db109fbb69bb4881c730cd698bfcd3384e2e2b8089905b4792"
     },
-    "baseline-18of20/run-12/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-12/evidence/evidence.jsonl": {
       "bytes": 5689,
       "sha256": "541f9baab8c6b163e37906feef54aaaaefe5584e6fddf9c494765bc4181d5f2a"
     },
-    "baseline-18of20/run-13/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-13/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4612,
       "sha256": "03158f8d123718c0943388ac9f75441d8fae530fefb0cfe011113232be922ec4"
     },
-    "baseline-18of20/run-13/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-13/evidence/evidence.jsonl": {
       "bytes": 5767,
       "sha256": "17995b3eca85dabfe60264a7691e59b20366609d5ee5f28310af596a181a2d6b"
     },
-    "baseline-18of20/run-14/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-14/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4587,
       "sha256": "48d0fee0f56bfb3d414b2ee895ae268b146ba590063529b95eaba52a59076935"
     },
-    "baseline-18of20/run-14/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-14/evidence/evidence.jsonl": {
       "bytes": 5727,
       "sha256": "08a37305eb47fb3f55321fffc88324798acdf932b4a14e3757b5b3352f89dfcf"
     },
-    "baseline-18of20/run-15/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-15/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4708,
       "sha256": "bc3570861c09591ecf0b271a71dc17a780f7b9d906a4d555c95b2cc00a544b8f"
     },
-    "baseline-18of20/run-15/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-15/evidence/evidence.jsonl": {
       "bytes": 7706,
       "sha256": "652d1936f2d3ef5a1d97b6b7444ed3927ab7bc95a5d61f4bfcf2d030130674b1"
     },
-    "baseline-18of20/run-16/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-16/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4588,
       "sha256": "aa652b65e685f4286f1d8b59f923eaa953a5e6000a788ca2f6b71fb928772fc2"
     },
-    "baseline-18of20/run-16/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-16/evidence/evidence.jsonl": {
       "bytes": 5728,
       "sha256": "62fe06faffa3291d83f5e0eb281249ee1d1bd1eea4881ca25ffbf10c5d682b82"
     },
-    "baseline-18of20/run-17/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-17/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4644,
       "sha256": "afe6674fb7c66d4423ac0024f34f141a3cfd7b8b581120cff5b8eef696458f9f"
     },
-    "baseline-18of20/run-17/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-17/evidence/evidence.jsonl": {
       "bytes": 5819,
       "sha256": "17ead1131c1db121a0223ccfbc5702b7dd473f6e8cbf7d0ba1ad24f44d2b4dac"
     },
-    "baseline-18of20/run-18/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-18/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4534,
       "sha256": "afef9e81a6a76c15adad6fd0fd77e9afc7d7c912ded44c84903ed46f34a11034"
     },
-    "baseline-18of20/run-18/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-18/evidence/evidence.jsonl": {
       "bytes": 5639,
       "sha256": "afcd5a146a40cd06126bb810c5fb83ebdfd54c86321b77a649fc1ae67e7a84d1"
     },
-    "baseline-18of20/run-19/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-19/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4557,
       "sha256": "bf3868f3482f5aa84c43dd0caa751a500a0a4062aed677058534b24d83777a88"
     },
-    "baseline-18of20/run-19/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-19/evidence/evidence.jsonl": {
       "bytes": 5678,
       "sha256": "a15f95f39e7060565043742b9bfd839dac521bc369d2422f251b73e9f4712fdb"
     },
-    "baseline-18of20/run-20/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/baseline-18of20/run-20/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4627,
       "sha256": "b05f155051f7ccd1f05827a68b6b87d325b56634e526ccd226d1d33c787c8597"
     },
-    "baseline-18of20/run-20/evidence/evidence.jsonl": {
+    "boot-stress/baseline-18of20/run-20/evidence/evidence.jsonl": {
       "bytes": 5786,
       "sha256": "23b1b6d5d5849c614d95a9be61dbd17c4fad15271eda27adf4082b16411391cc"
     },
-    "final-30of30/report.json": {
+    "boot-stress/final-30of30/report.json": {
       "bytes": 52230,
       "sha256": "bb505c364c95982dadafdb0b4b4095425228b3701e96c3962370cb3264fe6a90"
     },
-    "final-30of30/run-01/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-01/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4374,
       "sha256": "e737ded0129456fc41d560b31228eebe585108e67d2edd2749d5c874b9d9f428"
     },
-    "final-30of30/run-01/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-01/evidence/evidence.jsonl": {
       "bytes": 5468,
       "sha256": "056db7cbbb55a2929e78e96b038d72d660677b412fa79c14c709c5cab9c9ca96"
     },
-    "final-30of30/run-02/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-02/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4252,
       "sha256": "1b4276286bacf82b9c465f16c62fbf8955d099845b418e0283a72576f5e2ac19"
     },
-    "final-30of30/run-02/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-02/evidence/evidence.jsonl": {
       "bytes": 5265,
       "sha256": "1d805de65f5e4ba1fbad20c24214a8d964f731a8c3952d8a3f135b3ebdd4bc68"
     },
-    "final-30of30/run-03/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-03/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4310,
       "sha256": "d2282dcbfe50860814670595b1ba4f3d2ee3a9c65d296fed4c7071cbcb497b07"
     },
-    "final-30of30/run-03/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-03/evidence/evidence.jsonl": {
       "bytes": 5364,
       "sha256": "e159a11c559a9d56f84276097876aa13c8182be118d756ac3fcc336083446906"
     },
-    "final-30of30/run-04/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-04/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4334,
       "sha256": "95eb4a08ffd7ba09221bdaa0050a16641eff724e4ffd7b63ae3ce983e05aa0a3"
     },
-    "final-30of30/run-04/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-04/evidence/evidence.jsonl": {
       "bytes": 5403,
       "sha256": "92a8e79fa9fdd2cd24fde35efcd3033d8a2c101e8fb73d12ba1b7f39b6843120"
     },
-    "final-30of30/run-05/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-05/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4342,
       "sha256": "3ff0b90c15b5e08f0c0c54a8bdf9fc5c3daf0fb8ce972f6a0b66a46c6169ac9e"
     },
-    "final-30of30/run-05/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-05/evidence/evidence.jsonl": {
       "bytes": 5416,
       "sha256": "d03ba3a4b62331a07c6d0a29576ef70d1f271a51f4eafbf3c668a81dafd5ce75"
     },
-    "final-30of30/run-06/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-06/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4319,
       "sha256": "a3c78c3a839c9be03a67c895f45f4dc04f30c5ba233561f0242031b98bf06de5"
     },
-    "final-30of30/run-06/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-06/evidence/evidence.jsonl": {
       "bytes": 5378,
       "sha256": "247de9af9a380b061c751c91929d7f01699ef1110e9317c82b9da10277354720"
     },
-    "final-30of30/run-07/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-07/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4285,
       "sha256": "aa6000b85367a762ee8c9f255b3ae5f397119c7eb4fe6505d3d5ef52e292ff22"
     },
-    "final-30of30/run-07/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-07/evidence/evidence.jsonl": {
       "bytes": 5318,
       "sha256": "9ef665c97340089a9d65d00cb21d5186b261cf1dbfbeb77549cc71817500585d"
     },
-    "final-30of30/run-08/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-08/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4333,
       "sha256": "49ba13b21317f614f961608939f6161f815601dda4e97d9b9d88ae471e3ac084"
     },
-    "final-30of30/run-08/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-08/evidence/evidence.jsonl": {
       "bytes": 5396,
       "sha256": "4d1b290422b4b6540f8f7041a28104c7c4051174b19b525d14f017011068ca77"
     },
-    "final-30of30/run-09/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-09/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4263,
       "sha256": "a7af2597b6c5dd6df7999cccf72a97486acebdf9512af21c14995c6ff7fde3cb"
     },
-    "final-30of30/run-09/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-09/evidence/evidence.jsonl": {
       "bytes": 5286,
       "sha256": "ff9594ede9c441686634cdae873b116acb2d216a2a4de337e1cb9df94603bbfe"
     },
-    "final-30of30/run-10/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-10/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4303,
       "sha256": "0c4d99a0fcbf05140d76ccbafcf0ed50ba45efd5d3dfbd5d02a380f93dc8c72b"
     },
-    "final-30of30/run-10/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-10/evidence/evidence.jsonl": {
       "bytes": 5353,
       "sha256": "f3c2af9bf85f5962573532f7fc80790f7628cd249014642793c6f7de5566b6b6"
     },
-    "final-30of30/run-11/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-11/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4335,
       "sha256": "1ae72b1aa95d9cf6b69a5d09f68cc7bf18d52339992e3003950d3c98e522018d"
     },
-    "final-30of30/run-11/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-11/evidence/evidence.jsonl": {
       "bytes": 5405,
       "sha256": "940314fb61330ef8034d2f7234a7d652110e7c82f2a2ebdf4572b9104a7f1ff8"
     },
-    "final-30of30/run-12/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-12/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4301,
       "sha256": "28715bd469f75716d8b452978b00c4c7cefd4f7beeb2a4527ba914a2e1562a9d"
     },
-    "final-30of30/run-12/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-12/evidence/evidence.jsonl": {
       "bytes": 5345,
       "sha256": "f6b7e5760ee9a5a3ff2e6165ef3686c2ff8c3298e71291b28f4f5eed019df85c"
     },
-    "final-30of30/run-13/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-13/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4326,
       "sha256": "4319a4eee79a5f6a5270726f145a20fecf7115b21c4854db0e21cbc679fbbbf6"
     },
-    "final-30of30/run-13/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-13/evidence/evidence.jsonl": {
       "bytes": 5391,
       "sha256": "b45b7b15dc52d79418894544725f53540cdfd4b61df9d6c3fb4407b564b23a8f"
     },
-    "final-30of30/run-14/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-14/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4333,
       "sha256": "4f64b48e47000b82b29178f70e7a6e7b73076ac9de97090b4aff5faa6147254d"
     },
-    "final-30of30/run-14/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-14/evidence/evidence.jsonl": {
       "bytes": 5396,
       "sha256": "3f68332e05158b4d8e9e03afc8c3760cd8e4217e232e2941cca4f1e7d29f4518"
     },
-    "final-30of30/run-15/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-15/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4343,
       "sha256": "0ff1b2a0dd42a45e703ccdd27ba3559e5697791fb888faf363f7e4c1ef6da6be"
     },
-    "final-30of30/run-15/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-15/evidence/evidence.jsonl": {
       "bytes": 5418,
       "sha256": "6afc723b116a012cff392f7c040de1c4f3412d2e61cb5f3fd670408723de718b"
     },
-    "final-30of30/run-16/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-16/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4291,
       "sha256": "abda271a0e142f8951764c9fa7f5263501fd02f101d0a027cbf7d363b85738f8"
     },
-    "final-30of30/run-16/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-16/evidence/evidence.jsonl": {
       "bytes": 5337,
       "sha256": "fe4a2f5efffc09d2c4c46cb0a127d750f793a4496ad70038a02339c9d1a8f208"
     },
-    "final-30of30/run-17/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-17/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4285,
       "sha256": "c9e54b29e46d4b526ae3e7b51d05aeafb29fae1bb907924bcce2ad7e99582504"
     },
-    "final-30of30/run-17/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-17/evidence/evidence.jsonl": {
       "bytes": 5319,
       "sha256": "c3235dd62e6d5725d0b295666da3f05c36718c42ae37a29a1b3952ff30ba0be5"
     },
-    "final-30of30/run-18/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-18/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4335,
       "sha256": "415835b131562a4c7a07800c012b42caea36eeb9bf9fdacf0fa1f100b9899a40"
     },
-    "final-30of30/run-18/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-18/evidence/evidence.jsonl": {
       "bytes": 5405,
       "sha256": "ca6e33533bd409b94911067f692b4f2ac52aa47361e8e446fdfbe2f8a4b6e814"
     },
-    "final-30of30/run-19/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-19/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4300,
       "sha256": "0d15b4f9d71ebcfd33fab78db02a1a9646dc16892331bdaadd2e8495c2ddbdda"
     },
-    "final-30of30/run-19/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-19/evidence/evidence.jsonl": {
       "bytes": 5344,
       "sha256": "14bd8485765f6bfaa3ed0d662922893750240b8ab417f6be0f8d39e3749b2baa"
     },
-    "final-30of30/run-20/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-20/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4383,
       "sha256": "2e0b0517e85f69a656a32cb5cef09506e6869507afae880ba0e7dcce7f012ac6"
     },
-    "final-30of30/run-20/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-20/evidence/evidence.jsonl": {
       "bytes": 5483,
       "sha256": "dafd03bfab8af81e36fffcb046df0eaed436f0d5557ec2f99393f5c3412022b8"
     },
-    "final-30of30/run-21/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-21/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4309,
       "sha256": "f9bd9efa3e4a48bd42e0ffdbfba6cf52422ff6e1ec6f08042abf47df9b1d6b02"
     },
-    "final-30of30/run-21/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-21/evidence/evidence.jsonl": {
       "bytes": 5358,
       "sha256": "3e3f548dba7b6c38f037b149a670103b673035b69b3765b6b07b070d47fb80f1"
     },
-    "final-30of30/run-22/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-22/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4358,
       "sha256": "73952ce2f3fb57582689703dffe64b6ebec396834d64f1b148151d3ad8ad4b4f"
     },
-    "final-30of30/run-22/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-22/evidence/evidence.jsonl": {
       "bytes": 5443,
       "sha256": "be79e244c838c25eba528a63a7c6bd264adb5f24870e80e8c05ef2d547a64ea3"
     },
-    "final-30of30/run-23/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-23/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4327,
       "sha256": "d7decc2923d3f5cd4de26bb7049fc2288e5bde065087551ce9c21148f9f91c63"
     },
-    "final-30of30/run-23/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-23/evidence/evidence.jsonl": {
       "bytes": 5392,
       "sha256": "fb893800105ad0b752c99e4eb735b9775104ceb7c9cf6d674fe962b274736a29"
     },
-    "final-30of30/run-24/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-24/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4368,
       "sha256": "53ab9c0904ba3aa5434a7ace72eea75d8fd9a7f550db00accee7145d25dbfc55"
     },
-    "final-30of30/run-24/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-24/evidence/evidence.jsonl": {
       "bytes": 5459,
       "sha256": "8e500c3a23f66b5f23034ac90229e09cf8c6b23cfdef088acfbb06bacd55653b"
     },
-    "final-30of30/run-25/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-25/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4307,
       "sha256": "01871c9368c545bd714eced0295ff6f699d28d1654c3e15683e4e892ba9af467"
     },
-    "final-30of30/run-25/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-25/evidence/evidence.jsonl": {
       "bytes": 5357,
       "sha256": "87e62ab30eaf195bf6040861528535b9a8cc6913a86c5fd1962d5e5b7e31966a"
     },
-    "final-30of30/run-26/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-26/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4358,
       "sha256": "715a7d15719452d3c79406f937fde484b1d5dcbb1b154008f2b2f180aaedc2e7"
     },
-    "final-30of30/run-26/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-26/evidence/evidence.jsonl": {
       "bytes": 5443,
       "sha256": "68cf66556f13b8706169d1b2958404965ac11b7e9662dd83e6ce637e1e86fd7e"
     },
-    "final-30of30/run-27/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-27/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4358,
       "sha256": "0ebabd14f9f5bd538c534da282b2a6d6011bf27c3a2d3bc5f4d88c99d2ffd34d"
     },
-    "final-30of30/run-27/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-27/evidence/evidence.jsonl": {
       "bytes": 5443,
       "sha256": "383d2701b9980560fa09ae00f288b5e5a3a6e067a560ee012461590ab496e1b8"
     },
-    "final-30of30/run-28/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-28/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4340,
       "sha256": "f2946ea52610e2016db11a54defab25ebeb53cf9adfd23ecb9c399494071f350"
     },
-    "final-30of30/run-28/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-28/evidence/evidence.jsonl": {
       "bytes": 5408,
       "sha256": "8a964ffaf7d81a1dccea95b9ee7eb01b86b5504818bc3d7124a434bbc185436b"
     },
-    "final-30of30/run-29/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-29/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4284,
       "sha256": "98ad96416a699082c0b5e92ab039f13b51435996be3d3ec3f890b4344a55a4cf"
     },
-    "final-30of30/run-29/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-29/evidence/evidence.jsonl": {
       "bytes": 5318,
       "sha256": "79a6feab1a276d4495947222f484eac138ee83c57db8b699dc84a30854e2396e"
     },
-    "final-30of30/run-30/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/final-30of30/run-30/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4285,
       "sha256": "f19f61ca2266734be1e02880c3809ec5b6dab47847e2e0731b389c02b44bda6d"
     },
-    "final-30of30/run-30/evidence/evidence.jsonl": {
+    "boot-stress/final-30of30/run-30/evidence/evidence.jsonl": {
       "bytes": 5319,
       "sha256": "e4cbe326dec64e819754567b6ab14d53f98cc0c5e9fda4d3a5993fe909645f1f"
     },
-    "stable-marker-19of20/report.json": {
+    "boot-stress/stable-marker-19of20/report.json": {
       "bytes": 36127,
       "sha256": "10bc15a132c8dc7dca4737f853b312564c4d4d2940f2dc615ef41921f61e291d"
     },
-    "stable-marker-19of20/run-01/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-01/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4327,
       "sha256": "6d752338ac2fb3d082fd1f2ce229de5704cf0876b82c486c1e8d88b194f22166"
     },
-    "stable-marker-19of20/run-01/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-01/evidence/evidence.jsonl": {
       "bytes": 5390,
       "sha256": "d56cf603a6cd6b9b82ac9aff8d5fe57386f90cb36c5024921dc772cc7eda5202"
     },
-    "stable-marker-19of20/run-02/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-02/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4360,
       "sha256": "eaf7b00aefd399c36093d5440de9d2edfa0d1a9c00ee04093eee45db99fe5505"
     },
-    "stable-marker-19of20/run-02/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-02/evidence/evidence.jsonl": {
       "bytes": 5444,
       "sha256": "6173070189d7d860b1b832134715e335be5687b7b80c53e4ec8319a64d091f7d"
     },
-    "stable-marker-19of20/run-03/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-03/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4326,
       "sha256": "0b559018a8ac1c688a4e0065f01195e509212c62b48937aa6aa01b1919ad0c5b"
     },
-    "stable-marker-19of20/run-03/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-03/evidence/evidence.jsonl": {
       "bytes": 5384,
       "sha256": "50ae45e630b8b0d7222b4fe152a0156a94e91c1e14d36579d1b6dc26f9349240"
     },
-    "stable-marker-19of20/run-04/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-04/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4390,
       "sha256": "aaa91022ada1b0dfc4832e1c089a71ec8cc1156828048f1f4f897840d4e6dace"
     },
-    "stable-marker-19of20/run-04/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-04/evidence/evidence.jsonl": {
       "bytes": 5488,
       "sha256": "b2c5e4ecd524f4debb2f84756626a8e5acabba0e2f99e9ae0a6607778d0b84d8"
     },
-    "stable-marker-19of20/run-05/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-05/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4317,
       "sha256": "15d6a98ad819a037169f98a19922a8da8fa6a3707ad8c54cf1205789176fc29f"
     },
-    "stable-marker-19of20/run-05/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-05/evidence/evidence.jsonl": {
       "bytes": 5371,
       "sha256": "47f1d08ae6f7ff9218d9bbc6edef3ce418b1da4c0cf9720ec9e6ee1bb7fba108"
     },
-    "stable-marker-19of20/run-06/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-06/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4310,
       "sha256": "ae5f7350da3acd30829dcbe40017ab8f80c8d48e513bb366a012e9df435397ac"
     },
-    "stable-marker-19of20/run-06/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-06/evidence/evidence.jsonl": {
       "bytes": 5359,
       "sha256": "f9d1fefdec9d08b0be7ccc128cbc14872063d263b236ab323497675f5eeec254"
     },
-    "stable-marker-19of20/run-07/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-07/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4303,
       "sha256": "4b0eddd8887e8ca29246da1ce93d91fa687711fa487034d249c5fb11b43eb93d"
     },
-    "stable-marker-19of20/run-07/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-07/evidence/evidence.jsonl": {
       "bytes": 5352,
       "sha256": "81d0ed8c580f353c22365378467dc7559f802400e75634ca7031cb78ab4bb6e2"
     },
-    "stable-marker-19of20/run-08/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-08/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4366,
       "sha256": "4307358a7a6fc6ad4c187811463c91eb33f8cf508a0c7b15ac9fbe596b45d8ca"
     },
-    "stable-marker-19of20/run-08/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-08/evidence/evidence.jsonl": {
       "bytes": 5449,
       "sha256": "c6b509db16146a0f2677292f819a357c1249ea6e6c38159e88ea1906528e0f56"
     },
-    "stable-marker-19of20/run-09/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-09/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4262,
       "sha256": "184797ce88d4d92e1c249ac61cf5c1df985aa38ba96dcbf4cdc22c68ed4a968c"
     },
-    "stable-marker-19of20/run-09/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-09/evidence/evidence.jsonl": {
       "bytes": 5278,
       "sha256": "3cf062b30b1db7e7a4aa24fdc85fe6b3c5b11071754b092ee4dddb8674667e4b"
     },
-    "stable-marker-19of20/run-10/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-10/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4383,
       "sha256": "36a78fdf47868ae5a743cf07096af41a6f91ad56f32e69e9eb792ab1da992f0f"
     },
-    "stable-marker-19of20/run-10/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-10/evidence/evidence.jsonl": {
       "bytes": 5483,
       "sha256": "ede755e3b13baa860270984c8a70ec7089bb32141979f41cb766e27a116f551a"
     },
-    "stable-marker-19of20/run-11/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-11/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4287,
       "sha256": "52b40748f7c3bd253f7ca09df5c7f6c8922c223e22774dc90729d2395a76abb4"
     },
-    "stable-marker-19of20/run-11/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-11/evidence/evidence.jsonl": {
       "bytes": 5327,
       "sha256": "c55f5ad5edeaae9cbe0efe63c65201a6b1b0363d6a1193dc35aabce0d0708344"
     },
-    "stable-marker-19of20/run-12/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-12/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4357,
       "sha256": "ba33fed4a503eac80f5b68a1321ca9af12d75e164cc2dc73e90ca7b4d8318b07"
     },
-    "stable-marker-19of20/run-12/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-12/evidence/evidence.jsonl": {
       "bytes": 5435,
       "sha256": "45b7d9791bfef3f4342bbb0a784471044416d727cacb6ab3c4498f8a09d6d803"
     },
-    "stable-marker-19of20/run-13/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-13/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4336,
       "sha256": "0f7878b46665801ca6fb64f1193c51ed207900c7235ef6065f18c6f13b1ffb3d"
     },
-    "stable-marker-19of20/run-13/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-13/evidence/evidence.jsonl": {
       "bytes": 5401,
       "sha256": "3124a854ff58318560b2a25519626008a8acf1bfc8cbd55afa2518fabf6a8cf9"
     },
-    "stable-marker-19of20/run-14/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-14/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4398,
       "sha256": "07ebc98ad82d69260b41e77905c7c1c9ce079f8955049a13d9d15ea26363b68f"
     },
-    "stable-marker-19of20/run-14/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-14/evidence/evidence.jsonl": {
       "bytes": 5502,
       "sha256": "fc4079224bfda66573b38ff29e433ca82da16a25b1a8246713f5d2b7bab3517c"
     },
-    "stable-marker-19of20/run-15/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-15/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4366,
       "sha256": "1d0f343432ce6fbf10ca4c189b68af71b41581d9673bbb21829e999f4f4029c3"
     },
-    "stable-marker-19of20/run-15/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-15/evidence/evidence.jsonl": {
       "bytes": 5450,
       "sha256": "472a496677cf99ce3dba614deb1a19c30d47a5407c5b3ee20910a9688eb5701a"
     },
-    "stable-marker-19of20/run-16/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-16/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 5205,
       "sha256": "057bfc4d9902210d3fff02173f289b25500a20e99893732ee3a8e6745663f64e"
     },
-    "stable-marker-19of20/run-16/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-16/evidence/evidence.jsonl": {
       "bytes": 6510,
       "sha256": "cf42319efe92d8da28101dcd19ec5d13a492f8e49f5ba63d229f16995d3354d7"
     },
-    "stable-marker-19of20/run-17/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-17/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4334,
       "sha256": "585cb75031a9de6fbcbdb839c61fa25c5b94956e4efc1aa390c1762c531b9d56"
     },
-    "stable-marker-19of20/run-17/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-17/evidence/evidence.jsonl": {
       "bytes": 5398,
       "sha256": "a3d98650a99ebb1e2f6a9b98aa4ec09cd3d9b77ff6555845ddffa88f10d6b8de"
     },
-    "stable-marker-19of20/run-18/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-18/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4780,
       "sha256": "4966b152f52e8ecc899ac7b661593716a8dfc5111fe77dc2bf81d988105a99d6"
     },
-    "stable-marker-19of20/run-18/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-18/evidence/evidence.jsonl": {
       "bytes": 7823,
       "sha256": "017f4266edc02aaae56c700804da932722fb9d4f0f428cbf2d0de96cabf8ae35"
     },
-    "stable-marker-19of20/run-19/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-19/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4392,
       "sha256": "888dc951864a6876a2d659d34d7e8393aac53d4f49823ba5aff032b4f51d5caa"
     },
-    "stable-marker-19of20/run-19/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-19/evidence/evidence.jsonl": {
       "bytes": 5497,
       "sha256": "e35021cc01452a6b8fa2a54cd13925e9f323e0b78331d761d74f2e4d6097077d"
     },
-    "stable-marker-19of20/run-20/artifacts/boot/qemu-crow-serial-attempt-1.log": {
+    "boot-stress/stable-marker-19of20/run-20/artifacts/boot/qemu-crow-serial-attempt-1.log": {
       "bytes": 4317,
       "sha256": "23ae1d5e5e2734873650a7b115ecae707cadaf7d9fbc613befbf8da33e734561"
     },
-    "stable-marker-19of20/run-20/evidence/evidence.jsonl": {
+    "boot-stress/stable-marker-19of20/run-20/evidence/evidence.jsonl": {
       "bytes": 5371,
       "sha256": "a3588464aa3249c8857b2e5f628e17ac9dd2e3ac6b0dd0d72047b869a5556e02"
     }
