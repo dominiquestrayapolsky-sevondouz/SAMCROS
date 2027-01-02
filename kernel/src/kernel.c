@@ -3,6 +3,12 @@
 #include "multiboot2.h"
 #include "pmm.h"
 #include "heap.h"
+#include "kernel_state.h"
+#include "serial.h"
+#include "gfx.h"
+#include "desktop.h"
+#include "moncrt.h"
+#include "interrupts.h"
 
 #define VGA_COLS 80u
 #define VGA_ROWS 25u
@@ -14,9 +20,9 @@ static volatile uint16_t *const vga = (volatile uint16_t *)0xB8000;
 static uint32_t vga_cursor;
 static enum boot_profile active_profile = PROFILE_UNKNOWN;
 static const struct multiboot_info *boot_info;
-static pmm_t g_pmm;
-static heap_t g_heap;
-static int g_heap_ready;
+pmm_t g_pmm;
+heap_t g_heap;
+int g_heap_ready;
 extern uint8_t _kernel_start[];
 extern uint8_t _kernel_end[];
 
@@ -27,38 +33,6 @@ static inline uint8_t inb(uint16_t port) {
     uint8_t value;
     __asm__ volatile ("inb %1, %0" : "=a"(value) : "Nd"(port));
     return value;
-}
-static void serial_init(void) {
-    outb(COM1 + 1, 0x00);
-    outb(COM1 + 3, 0x80);
-    outb(COM1 + 0, 0x03);
-    outb(COM1 + 1, 0x00);
-    outb(COM1 + 3, 0x03);
-    outb(COM1 + 2, 0xC7);
-    outb(COM1 + 4, 0x0B);
-}
-static void serial_putc(char c) {
-    uint32_t timeout = 100000u;
-    while ((inb(COM1 + 5) & 0x20u) == 0u && --timeout) { }
-    if (timeout) outb(COM1, (uint8_t)c);
-}
-static void serial_write(const char *s) {
-    while (*s) {
-        if (*s == '\n') serial_putc('\r');
-        serial_putc(*s++);
-    }
-}
-static void serial_hex(uint32_t value) {
-    static const char digits[] = "0123456789ABCDEF";
-    serial_write("0x");
-    for (int shift = 28; shift >= 0; shift -= 4) serial_putc(digits[(value >> shift) & 0xF]);
-}
-static void serial_dec(uint32_t value) {
-    char buf[11];
-    unsigned n = 0;
-    if (value == 0) { serial_putc('0'); return; }
-    while (value && n < sizeof(buf)) { buf[n++] = (char)('0' + value % 10u); value /= 10u; }
-    while (n) serial_putc(buf[--n]);
 }
 static void vga_clear(void) {
     for (uint32_t i = 0; i < VGA_COLS * VGA_ROWS; ++i)
@@ -264,8 +238,13 @@ static void pmm_boot_init(const struct multiboot_info *mbi) {
     pmm_reserve_range(&g_pmm, kernel_start, kernel_end - kernel_start);
 
     uint64_t heap_base = (uint64_t)(uintptr_t)_kernel_end;
-    if (heap_top > heap_base && heap_top - heap_base >= 64u) {
-        uint32_t heap_size = (uint32_t)(heap_top - heap_base);
+    /* Keep 8 MiB of physical frames outside the heap so later drivers and
+     * kernel allocations have a PMM pool to draw from. */
+    const uint64_t pmm_headroom = 8u * 1024u * 1024u;
+    uint64_t heap_end = heap_top;
+    if (heap_end > heap_base + pmm_headroom) heap_end -= pmm_headroom;
+    if (heap_end > heap_base && heap_end - heap_base >= 64u) {
+        uint32_t heap_size = (uint32_t)(heap_end - heap_base);
         pmm_reserve_range(&g_pmm, heap_base, heap_size);
         if (heap_init(&g_heap, (void *)(uintptr_t)heap_base, heap_size) == 0)
             g_heap_ready = 1;
@@ -278,24 +257,8 @@ static void pmm_boot_init(const struct multiboot_info *mbi) {
 static void shell_prompt(void) {
     serial_write("crow> ");
 }
-static char serial_readline(char *buf, size_t cap) {
-    size_t n = 0;
-    for (;;) {
-        if ((inb(COM1 + 5) & 1u) == 0u) continue;
-        char c = (char)inb(COM1);
-        if (c == '\r' || c == '\n') {
-            serial_write("\n");
-            buf[n] = '\0';
-            return (char)n;
-        }
-        if ((c == '\b' || c == 127) && n > 0) {
-            --n; serial_write("\b \b"); continue;
-        }
-        if (c >= 32 && c <= 126 && n + 1 < cap) {
-            buf[n++] = c; serial_putc(c);
-        }
-    }
-}
+
+
 
 
 /* monC native command catalogue and safe inspection interface.
@@ -395,6 +358,7 @@ static void monc_roots_compact(void) {
     serial_write("Y York    Z Zap\n");
 }
 static void monc_command(const char *line) {
+    if (moncrt_dispatch(line)) return;
     if (str_eq(line, "monc") || str_eq(line, "monc help")) {
         monc_help();
     } else if (str_eq(line, "monc list")) {
@@ -423,10 +387,14 @@ static void crow_shell(void) {
     serial_write("Type 'help' for commands. Input: COM1 serial console.\n");
     for (;;) {
         shell_prompt();
-        (void)serial_readline(line, sizeof(line));
+        int n = serial_readline(line, sizeof(line));
+        if (n <= 0) continue;
+        serial_write("\n");
+        serial_write(line);
+        serial_write("\n");
         if (str_eq(line, "help")) {
-            serial_write("help  about  profile  cpu  mem  pmm  heap  heaptest  clear  monc  halt\n");
-            serial_write("monc is the native language bootstrap; type 'monc help'.\n");
+            serial_write("help  about  profile  cpu  mem  pmm  heap  heaptest  ticks  int3  clear  monc  hermes  halt\n");
+            serial_write("monc is the native language bootstrap; type 'monc help' or 'hermes help'.\n");
         } else if (str_eq(line, "about")) {
             serial_write("CROW shell bootstrap for SAMCROS Genesis v0.5.\n");
         } else if (str_eq(line, "profile")) {
@@ -441,10 +409,18 @@ static void crow_shell(void) {
             heap_report();
         } else if (str_eq(line, "heaptest")) {
             heap_test_command();
+        } else if (str_eq(line, "ticks")) {
+            serial_write("ticks: ");
+            serial_dec(ticks_get());
+            serial_write(" (PIT 100 Hz)\n");
+        } else if (str_eq(line, "int3")) {
+            serial_write("triggering breakpoint (#BP)...\n");
+            trigger_breakpoint();
+            serial_write("int3 returned; kernel still running.\n");
         } else if (str_eq(line, "clear")) {
             vga_clear();
             serial_write("\033[2J\033[H");
-        } else if (starts_with(line, "monc")) {
+        } else if (starts_with(line, "monc") || starts_with(line, "hermes")) {
             monc_command(line);
         } else if (str_eq(line, "halt")) {
             serial_write("CROW: halting CPU.\n");
@@ -486,17 +462,38 @@ void kernel_main(uint32_t magic, const struct multiboot_info *mbi) {
     memory_report();
     (void)pmm_boot_init(boot_info);
 
+    serial_write("GDT init...\n");
+    gdt_init();
+    serial_write("GDT ok\n");
+    serial_write("IDT init...\n");
+    interrupts_init();
+    serial_write("IDT ok\n");
+    __asm__ volatile ("sti");
+    serial_write("interrupts enabled\n");
+
     switch (active_profile) {
         case PROFILE_CROW:
             console_write("\nCROW serial shell ready. Connect to COM1.\n", 0x0A);
             crow_shell();
             break;
-        case PROFILE_DESKTOP:
-            console_write("\nDesktop profile: VGA text console active.\n", 0x0E);
-            console_write("Framebuffer/GPU/window manager are future milestones.\n", 0x07);
-            serial_write("DESKTOP: text console initialized; graphical compositor pending.\n");
+        case PROFILE_DESKTOP: {
+        if (fb_init(boot_info) == 0) {
+            serial_write("DESKTOP: framebuffer ready (");
+            serial_dec(g_fb.width);
+            serial_write("x");
+            serial_dec(g_fb.height);
+            serial_write("x");
+            serial_dec(g_fb.bpp);
+            serial_write(")\n");
+            console_write("\nGraphical desktop: window manager and terminal active.\n", 0x0E);
+            desktop_run();
+        } else {
+            serial_write("FATAL: bootloader did not provide a framebuffer.\n");
+            console_write("FATAL: no framebuffer for the graphical desktop.\n", 0x0C);
             halt_forever();
-            break;
+        }
+        break;
+    }
         case PROFILE_HEADLESS:
             serial_write("HEADLESS: serial diagnostics active; agent runtime not yet present.\n");
             console_write("\nHeadless profile active. See serial diagnostics.\n", 0x0A);

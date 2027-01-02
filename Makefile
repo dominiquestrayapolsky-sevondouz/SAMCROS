@@ -32,9 +32,29 @@ $(BUILD)/pmm.o: kernel/src/pmm.c kernel/include/pmm.h | $(BUILD)
 $(BUILD)/heap.o: kernel/src/heap.c kernel/include/heap.h | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(BUILD)/serial.o: kernel/src/serial.c kernel/include/serial.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD)/gfx.o: kernel/src/gfx.c kernel/include/gfx.h kernel/include/font8x8.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD)/moncrt.o: kernel/src/moncrt.c kernel/include/moncrt.h kernel/include/kernel_state.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD)/desktop.o: kernel/src/desktop.c kernel/include/desktop.h kernel/include/moncrt.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD)/interrupts_asm.o: kernel/src/interrupts.S kernel/include/interrupts.h | $(BUILD)
+	$(AS) $(ASFLAGS) $< -o $@
+
+$(BUILD)/interrupts_c.o: kernel/src/interrupts.c kernel/include/interrupts.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+
 kernel: $(KERNEL)
 
-$(KERNEL): $(BUILD)/boot.o $(BUILD)/kernel.o $(BUILD)/pmm.o $(BUILD)/heap.o
+$(KERNEL): $(BUILD)/boot.o $(BUILD)/kernel.o $(BUILD)/pmm.o $(BUILD)/heap.o \
+           $(BUILD)/serial.o $(BUILD)/gfx.o $(BUILD)/moncrt.o $(BUILD)/desktop.o \
+           $(BUILD)/interrupts_asm.o $(BUILD)/interrupts_c.o
 	$(LD) $(LDFLAGS) -o $@ $^
 
 validate: $(KERNEL)
