@@ -3,46 +3,40 @@
   "budget": {
     "children": {
       "root": 5,
-      "root-qa-142dc6": 1
+      "root-qa-f54990": 1
     },
     "max_children": 5,
     "max_depth": 3,
     "max_depth_seen": 2,
     "max_retries": 2,
     "max_tasks": 20,
-    "retries": {
-      "root-qa-142dc6-integrator-4b8c3b": 2
-    },
+    "retries": {},
     "tasks": 7
   },
   "changed_files": [
-    ".gitignore",
-    "agents/agents/monc.py",
-    "agents/cli.py",
-    "agents/orchestrator.py"
+    "agents/cli.py"
   ],
   "commit": null,
-  "created_at": "2027-01-02T15:28:02Z",
+  "created_at": "2027-01-02T15:30:08Z",
   "evidence_files": [
     "evidence.jsonl",
     "report.json",
     "report.md",
     "artifacts/changed-files.txt",
     "artifacts/integrator.patch",
-    "artifacts/root-crow-50b4ce/1798903677-crow-root-crow-50b4ce-make.log",
-    "artifacts/root-crow-50b4ce/1798903677-crow-root-crow-50b4ce-python3.log",
-    "artifacts/root-kernel-234c89/1798903673-kernel-root-kernel-234c89-make.log",
-    "artifacts/root-monc-ef6e90/1798903673-monc-root-monc-ef6e90-make.log",
-    "artifacts/root-monc-ef6e90/1798903674-monc-root-monc-ef6e90-make.log",
-    "artifacts/root-monc-ef6e90/1798903676-monc-root-monc-ef6e90-python3.log",
-    "artifacts/root-qa-142dc6/1798903677-qa-root-qa-142dc6-make.log",
-    "artifacts/root-qa-142dc6/1798903678-qa-root-qa-142dc6-make.log",
-    "artifacts/root-qa-142dc6/1798903679-qa-root-qa-142dc6-make.log",
-    "artifacts/root-qa-142dc6/1798903680-qa-root-qa-142dc6-make.log"
+    "artifacts/root-crow-2ea394/1798903805-crow-root-crow-2ea394-make.log",
+    "artifacts/root-crow-2ea394/1798903805-crow-root-crow-2ea394-python3.log",
+    "artifacts/root-kernel-834e2c/1798903802-kernel-root-kernel-834e2c-make.log",
+    "artifacts/root-monc-e91965/1798903802-monc-root-monc-e91965-make.log",
+    "artifacts/root-monc-e91965/1798903803-monc-root-monc-e91965-make.log",
+    "artifacts/root-monc-e91965/1798903804-monc-root-monc-e91965-python3.log",
+    "artifacts/root-qa-f54990/1798903805-qa-root-qa-f54990-make.log",
+    "artifacts/root-qa-f54990/1798903806-qa-root-qa-f54990-make.log",
+    "artifacts/root-qa-f54990/1798903807-qa-root-qa-f54990-make.log"
   ],
-  "finished_at": "2027-01-02T15:28:02Z",
+  "finished_at": "2027-01-02T15:30:08Z",
   "goal": "Verify the SAMCROS kernel build, monC compatibility, CROW assembler, full test suite, and headless CROW boot; publish evidence and commit the handover on a feature branch.",
-  "head": "c87aa6481832b176324e1fb6d7589b75901d5ca2",
+  "head": "cbdcb9f010fdbd03f0186cc274da75bcd97f8fe2",
   "integrator_review": {
     "checks": [
       {
@@ -56,9 +50,9 @@
         "passed": true
       },
       {
-        "detail": "outside allow-list: .gitignore",
+        "detail": "all changed files are allow-listed",
         "name": "Changed files within allow-list",
-        "passed": false
+        "passed": true
       },
       {
         "detail": "no secret-like content detected",
@@ -66,12 +60,12 @@
         "passed": true
       },
       {
-        "detail": "/root/projects/SAMCROS/agents/state/runs/smoke-3/evidence.jsonl (27836 bytes)",
+        "detail": "/root/projects/SAMCROS/agents/state/runs/smoke-4/evidence.jsonl (26745 bytes)",
         "name": "Evidence recorded",
         "passed": true
       },
       {
-        "detail": "No commit requested; 4 changed file(s) recorded.",
+        "detail": "No commit requested; 1 changed file(s) recorded.",
         "name": "Commit or explicit no-commit mode",
         "passed": true
       },
@@ -82,8 +76,8 @@
       }
     ],
     "evidence": [],
-    "summary": "1 integrator check(s) failed: Changed files within allow-list",
-    "verdict": "fail"
+    "summary": "Integration review passed; No commit requested; 1 changed file(s) recorded.",
+    "verdict": "pass"
   },
   "limitations": [
     "Host-side MVP only; no kernel-resident agent runtime or OS agent service is implemented.",
@@ -132,18 +126,15 @@
   "repo": {
     "branch": "feat/agent-system",
     "changed_files": [
-      ".gitignore",
-      "agents/agents/monc.py",
-      "agents/cli.py",
-      "agents/orchestrator.py"
+      "agents/cli.py"
     ],
     "dirty_before": true,
-    "head": "c87aa6481832b176324e1fb6d7589b75901d5ca2",
+    "head": "cbdcb9f010fdbd03f0186cc274da75bcd97f8fe2",
     "root": "/root/projects/SAMCROS"
   },
   "schema": "samcros-agent-run/1",
-  "status": "failed",
-  "task_id": "task-20270102T152752Z-7f6258267fac",
+  "status": "completed",
+  "task_id": "task-20270102T153002Z-fe133c374d87",
   "tasks": [
     {
       "agent": "coordinator",
@@ -241,7 +232,7 @@
         }
       ],
       "goal": "Verify kernel build and ELF/Multiboot2 validation",
-      "id": "root-kernel-234c89",
+      "id": "root-kernel-834e2c",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -306,7 +297,7 @@
         }
       ],
       "goal": "Verify monC Python, Rust, and C ABI compatibility",
-      "id": "root-monc-ef6e90",
+      "id": "root-monc-e91965",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -364,7 +355,7 @@
         }
       ],
       "goal": "Verify CROW assembler tests and assemble examples/hello.crow",
-      "id": "root-crow-50b4ce",
+      "id": "root-crow-2ea394",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -429,7 +420,7 @@
         }
       ],
       "goal": "Verify build tools, ISO artifact, profiles, and GRUB default",
-      "id": "root-builder-e53f31",
+      "id": "root-builder-1a01b4",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -444,40 +435,25 @@
       "finding_count": 0,
       "findings": [],
       "goal": "Run the independent full test suite and CROW boot smoke test",
-      "id": "root-qa-142dc6",
+      "id": "root-qa-f54990",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
     },
     {
       "agent": "integrator",
-      "attempts": 3,
+      "attempts": 1,
       "command_count": 0,
       "depth": 2,
       "error": null,
-      "evidence_count": 3,
-      "finding_count": 2,
-      "findings": [
-        {
-          "agent": "integrator",
-          "detail": "1 integrator check(s) failed: Changed files within allow-list",
-          "evidence_ids": [],
-          "severity": "medium",
-          "title": "Retry 1/2"
-        },
-        {
-          "agent": "integrator",
-          "detail": "1 integrator check(s) failed: Changed files within allow-list",
-          "evidence_ids": [],
-          "severity": "medium",
-          "title": "Retry 2/2"
-        }
-      ],
+      "evidence_count": 1,
+      "finding_count": 0,
+      "findings": [],
       "goal": "Review evidence and commit only allow-listed paths on a feature branch",
-      "id": "root-qa-142dc6-integrator-4b8c3b",
+      "id": "root-qa-f54990-integrator-f840af",
       "max_attempts": 3,
-      "parent_id": "root-qa-142dc6",
-      "status": "failed"
+      "parent_id": "root-qa-f54990",
+      "status": "succeeded"
     }
   ],
   "tests": [
@@ -539,8 +515,6 @@
   "warnings": [
     "crow: medium - Kernel-resident CROW VM is not implemented",
     "builder: medium - GRUB default is DESKTOP, not the headless CROW profile",
-    "builder: medium - Graphical/desktop framebuffer profile is not headless-verified",
-    "integrator: medium - Retry 1/2",
-    "integrator: medium - Retry 2/2"
+    "builder: medium - Graphical/desktop framebuffer profile is not headless-verified"
   ]
 }

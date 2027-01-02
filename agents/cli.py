@@ -108,6 +108,7 @@ def _make_plan(repo: Repository, spec: dict[str, Any], run_dir: Path) -> tuple[P
     budget = RunBudget()
     plan = architect.plan(root_task, budget, repo)
     validate_plan(plan, budget, AGENT_NAMES)
+    log.note("root", "architect", "plan created", plan=plan.to_dict(), stats=plan.stats)
     return plan, Orchestrator(repo, run_dir, budget=budget, agents=agents, log=log)
 
 
