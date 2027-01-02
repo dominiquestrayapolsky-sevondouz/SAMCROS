@@ -1,0 +1,240 @@
+"""QA agent: independent test execution, CROW boot smoke test, and review."""
+
+from __future__ import annotations
+
+import re
+import subprocess
+import time
+from pathlib import Path
+from typing import Any
+
+from ..models import Check, CommandResult, Review
+from ..util import secret_findings, sha256_file
+from .base import Agent
+
+
+class QAAgent(Agent):
+    name = "qa"
+    role = "Runs the suite independently, boots the CROW profile headless, checks timers/faults/heap, and produces the review gate."
+    allowed_commands = ("make", "python3", "qemu-system-i386", "sha256sum")
+
+    def run(self, task: Any, context: Any) -> AgentResult:
+        input_data = task.input or {}
+        run_boot = bool(input_data.get("boot", True))
+        tests: list[dict[str, Any]] = []
+        checks: list[Check] = []
+
+        suite = (
+            ("version gate", ["make", "version-check"]),
+            ("Python regression suite", ["make", "test"]),
+            ("Rust monC core", ["make", "monc-rust-test"]),
+            ("C ABI smoke", ["make", "monc-abi-test"]),
+            ("PMM host tests", ["make", "pmm-test"]),
+            ("Heap host tests", ["make", "heap-test"]),
+        )
+        for label, argv in suite:
+            result = self.command(task.id, argv, timeout=300, summary=f"QA: {label}")
+            tests.append({"label": label, "argv": argv, "ok": result.ok, "returncode": result.returncode})
+            checks.append(Check(label, result.ok, f"exit {result.returncode}" if result.ok else (result.stderr or result.stdout)[:1200]))
+
+        boot_info: dict[str, Any] = {"attempted": run_boot}
+        if run_boot:
+            boot_info = self._boot_qemu(task)
+            checks.extend(boot_info.get("checks", []))
+            if boot_info.get("log"):
+                self.info(
+                    task,
+                    "CROW boot serial log captured",
+                    f"{boot_info['log']} ({boot_info.get('bytes', 0)} bytes, sha256 {(boot_info.get('sha256') or '')[:16]}...)",
+                )
+            for finding in boot_info.get("findings", []):
+                task.findings.append(finding)
+                self.log.finding(task.id, self.name, finding)
+
+        review = self._review(checks, boot_info, task)
+        task.result = None
+        return self.result(
+            task,
+            "ok" if review.verdict == "pass" else "fail",
+            f"QA review: {review.verdict.upper()} - {review.summary}",
+            data={
+                "review": review.to_dict(),
+                "tests": tests,
+                "boot": boot_info,
+            },
+        )
+
+    # ---------------------------------------------------------- boot
+    def _boot_qemu(self, task: Any) -> dict[str, Any]:
+        iso = self.repo.iso_path()
+        log_path = self.run_dir / "artifacts" / "boot" / "qemu-crow-serial.log"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        if not iso.is_file():
+            finding = self.fail(
+                task,
+                "ISO missing for boot test",
+                "build/samcros-genesis-v0.5.iso is absent; run the Builder with rebuild_iso or `make iso`.",
+            )
+            return {
+                "attempted": True,
+                "log": None,
+                "checks": [Check("CROW boot artifact", False, "ISO missing")],
+                "findings": [finding],
+                "markers": {},
+            }
+
+        command = [
+            "qemu-system-i386", "-machine", "pc", "-accel", "tcg", "-m", "256M",
+            "-cdrom", str(iso), "-boot", "d", "-nographic",
+            "-monitor", "none", "-no-reboot",
+        ]
+        started = time.monotonic()
+        log_file = log_path.open("wb")
+        process = subprocess.Popen(
+            command,
+            stdin=subprocess.PIPE,
+            stdout=log_file,
+            stderr=subprocess.STDOUT,
+            text=False,
+        )
+        log_file.close()  # Popen has duplicated the descriptor.
+
+        def wait_for(marker: str, limit: float) -> bool:
+            deadline = time.monotonic() + limit
+            while time.monotonic() < deadline:
+                if log_path.exists() and marker in log_path.read_text(encoding="utf-8", errors="replace"):
+                    return True
+                if process.poll() is not None:
+                    return False
+                time.sleep(0.2)
+            return False
+
+        def send(payload: str, wait_marker: str | None = None, wait_limit: float = 25.0) -> bool:
+            if process.poll() is not None:
+                return False
+            assert process.stdin is not None
+            process.stdin.write(payload.encode())
+            process.stdin.flush()
+            if wait_marker:
+                return wait_for(wait_marker, wait_limit)
+            return True
+
+        try:
+            grub_ok = wait_for("Graphical Desktop", 15)
+            if grub_ok:
+                send("\033[B\r", "crow>", 30)
+            else:
+                send("\033[B\r", "crow>", 30)
+            send("ticks\r", None, 5)
+            time.sleep(2.5)
+            send("ticks\r", None, 5)
+            time.sleep(2.5)
+            send("int3\r", "crow>", 10)
+            send("pmm\r", "crow>", 10)
+            send("heap\r", "crow>", 10)
+            send("heaptest\r", "crow>", 15)
+            wait_for("HEAP TEST", 15)
+            time.sleep(1.0)
+        except (BrokenPipeError, OSError):
+            pass
+        finally:
+            if process.poll() is None:
+                process.terminate()
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=5)
+            if process.stdin is not None:
+                try:
+                    process.stdin.close()
+                except OSError:
+                    pass
+
+        duration = time.monotonic() - started
+        log = log_path.read_text(encoding="utf-8", errors="replace") if log_path.exists() else ""
+        returncode = process.returncode if process.returncode is not None else -1
+        result = CommandResult(
+            argv=command,
+            returncode=returncode,
+            duration_s=duration,
+            stdout=log,
+            stderr="",
+            artifact=str(log_path),
+            ok=False,
+        )
+        # Log the boot as a command evidence entry, but keep the parsed checks separate.
+        self.log.command(task.id, self.name, result, summary="QEMU CROW boot smoke test")
+
+        ticks = [int(value) for value in re.findall(r"ticks:\s*(\d+)\s*\(PIT 100 Hz\)", log)]
+        tick_delta = (ticks[-1] - ticks[-2]) if len(ticks) >= 2 else 0
+        heap_match = re.search(r"HEAP:\s*(\d+) free / (\d+) bytes", log)
+        pmm_match = re.search(r"PMM frames:\s*(\d+) total,\s*(\d+) free", log)
+        markers = {
+            "banner": "SAMCROS GENESIS v0.5.0" in log,
+            "crow_profile": "Boot profile: CROW ENVIRONMENT" in log,
+            "kernel_entry": "Kernel entry: PASS" in log,
+            "shell_ready": "CROW serial shell ready" in log,
+            "prompt": "crow>" in log,
+            "gdt": "GDT ok" in log,
+            "idt": "IDT ok" in log,
+            "interrupts": "interrupts enabled" in log,
+            "no_fatal": "FATAL" not in log,
+            "ticks_count": len(ticks),
+            "tick_delta": tick_delta,
+            "int3_handled": "EXCEPTION #BP (breakpoint): handled, returning." in log,
+            "int3_returned": "int3 returned; kernel still running." in log,
+            "pmm": bool(pmm_match),
+            "pmm_free": int(pmm_match.group(2)) if pmm_match else 0,
+            "heap": bool(heap_match),
+            "heap_full_reclaim": bool(heap_match and int(heap_match.group(1)) == int(heap_match.group(2))),
+            "heap_total": int(heap_match.group(2)) if heap_match else 0,
+            "heaptest_8_8": "allocated 8/8" in log,
+            "realloc_ok": "realloc 128: 1 ok" in log,
+            "secrets": bool(secret_findings(log)),
+        }
+        checks = [
+            Check("CROW banner/profile/kernel entry", all([markers["banner"], markers["crow_profile"], markers["kernel_entry"]]), "required boot markers present" if all([markers["banner"], markers["crow_profile"], markers["kernel_entry"]]) else "missing boot marker"),
+            Check("CROW shell prompt", markers["shell_ready"] and markers["prompt"], "serial shell ready and prompt observed" if markers["shell_ready"] and markers["prompt"] else "shell prompt not observed"),
+            Check("GDT/IDT/interrupts", markers["gdt"] and markers["idt"] and markers["interrupts"], "interrupts initialized" if markers["gdt"] and markers["idt"] and markers["interrupts"] else "interrupt init markers missing"),
+            Check("No FATAL", markers["no_fatal"], "no FATAL in serial log" if markers["no_fatal"] else "FATAL present"),
+            Check("Timer ticks", len(ticks) >= 2 and 50 <= tick_delta <= 1200, f"ticks={ticks}, delta={tick_delta}" if len(ticks) >= 2 else "fewer than two tick readings"),
+            Check("Breakpoint fault recovery", markers["int3_handled"] and markers["int3_returned"], "#BP handled and kernel still running" if markers["int3_handled"] and markers["int3_returned"] else "fault recovery markers missing"),
+            Check("PMM headroom", markers["pmm"] and markers["pmm_free"] > 0, f"PMM free frames={markers['pmm_free']}" if markers["pmm"] else "PMM counters missing"),
+            Check("Heap full reclaim", markers["heap"] and markers["heap_full_reclaim"], f"heap {markers['heap_total']} bytes fully reclaimed" if markers["heap"] else "heap counters missing"),
+            Check("Heap self-test 8/8", markers["heaptest_8_8"] and markers["realloc_ok"], "8/8 allocations and realloc 128 ok" if markers["heaptest_8_8"] and markers["realloc_ok"] else "heaptest markers incomplete"),
+            Check("No secrets in boot log", not markers["secrets"], "no secret patterns detected" if not markers["secrets"] else "secret-like content in boot log"),
+        ]
+        findings = []
+        if not all(check.passed for check in checks):
+            for check in checks:
+                if not check.passed:
+                    findings.append(
+                        self.fail(
+                            task,
+                            f"Boot check failed: {check.name}",
+                            check.detail,
+                        )
+                    )
+        return {
+            "attempted": True,
+            "log": str(log_path.relative_to(self.repo.root)) if log_path.exists() else None,
+            "bytes": log_path.stat().st_size if log_path.exists() else 0,
+            "sha256": sha256_file(log_path) if log_path.exists() else None,
+            "checks": checks,
+            "findings": findings,
+            "markers": markers,
+            "returncode": returncode,
+        }
+
+    # ---------------------------------------------------------- review
+    def _review(self, checks: list[Check], boot_info: dict[str, Any], task: Any) -> Review:
+        failed = [check for check in checks if not check.passed]
+        if failed:
+            verdict = "fail"
+            summary = f"{len(failed)} of {len(checks)} QA checks failed: " + "; ".join(c.name for c in failed)
+        else:
+            verdict = "pass"
+            summary = f"All {len(checks)} QA checks passed, including independent suite execution and CROW boot smoke test."
+        # The evidence log entry for the review is added by the orchestrator/agent.
+        return Review(verdict=verdict, checks=checks, summary=summary)
