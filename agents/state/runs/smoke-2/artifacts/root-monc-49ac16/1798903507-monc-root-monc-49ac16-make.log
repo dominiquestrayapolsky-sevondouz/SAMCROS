@@ -1,0 +1,14 @@
+$ make monc-test
+[exit=0 duration=0.659s]
+python3 -m unittest discover -s tests -p 'test_monc.py' -v
+
+--- stderr ---
+test_reflect_holds (test_monc.MonCTests.test_reflect_holds) ... ok
+test_reject_never_executes (test_monc.MonCTests.test_reject_never_executes) ... ok
+test_unknown_syntax_fails_closed (test_monc.MonCTests.test_unknown_syntax_fails_closed) ... ok
+test_validate (test_monc.MonCTests.test_validate) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK
