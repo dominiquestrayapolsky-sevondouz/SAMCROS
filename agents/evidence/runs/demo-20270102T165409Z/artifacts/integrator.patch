@@ -1,0 +1,430 @@
+diff --git a/agents/agents/architect.py b/agents/agents/architect.py
+index 09e15f3..a9aa43a 100644
+--- a/agents/agents/architect.py
++++ b/agents/agents/architect.py
+@@ -58,6 +58,23 @@ class ArchitectAgent(Agent):
+         )
+ 
+     # ------------------------------------------------------------ plans
++    def _link_dependencies(self, plan: Plan) -> Plan:
++        """Encode verifier -> QA -> integrator edges for the standard plans."""
++
++        nodes = plan.by_id()
++        qa = next((node for node in nodes.values() if node.agent == "qa"), None)
++        integrator = next((node for node in nodes.values() if node.agent == "integrator"), None)
++        verifiers = [
++            node
++            for node in nodes.values()
++            if node.agent in {"kernel", "monc", "crow", "builder"}
++        ]
++        if qa is not None:
++            qa.depends_on = [node.id for node in verifiers]
++        if integrator is not None and qa is not None:
++            integrator.depends_on = [qa.id]
++        return plan
++
+     def _verification_plan(self, task: Any, budget: RunBudget, repo: Repository, opts: dict[str, Any] | None = None) -> Plan:
+         opts = opts or {}
+         boot = bool(opts.get("boot", True))
+@@ -91,7 +108,11 @@ class ArchitectAgent(Agent):
+                 PlanNode(
+                     agent="qa",
+                     goal="Run the independent full test suite and CROW boot smoke test",
+-                    input={"boot": boot, "rebuild_iso": False},
++                    input={
++                        "boot": boot,
++                        "rebuild_iso": False,
++                        "boot_attempts": int(opts.get("boot_attempts", 2)),
++                    },
+                     children=[
+                         PlanNode(
+                             agent="integrator",
+@@ -106,7 +127,7 @@ class ArchitectAgent(Agent):
+                 ),
+             ],
+         )
+-        return Plan(
++        plan = Plan(
+             root_goal=task.goal,
+             root=root,
+             acceptance=[
+@@ -126,6 +147,7 @@ class ArchitectAgent(Agent):
+             ],
+             metadata={"mode": "verification", "repo_head": repo.head()},
+         )
++        return self._link_dependencies(plan)
+ 
+     def _implementation_plan(self, task: Any, budget: RunBudget, repo: Repository, opts: dict[str, Any] | None = None) -> Plan:
+         opts = opts or {}
+@@ -158,7 +180,11 @@ class ArchitectAgent(Agent):
+                 PlanNode(
+                     agent="qa",
+                     goal="Run the independent full test suite and boot smoke test when requested",
+-                    input={"boot": bool(task.input.get("boot", False)), "rebuild_iso": False},
++                    input={
++                        "boot": bool(task.input.get("boot", False)),
++                        "rebuild_iso": False,
++                        "boot_attempts": int(opts.get("boot_attempts", 2)),
++                    },
+                     children=[
+                         PlanNode(
+                             agent="integrator",
+@@ -173,7 +199,7 @@ class ArchitectAgent(Agent):
+                 ),
+             ],
+         )
+-        return Plan(
++        plan = Plan(
+             root_goal=task.goal,
+             root=root,
+             acceptance=[
+@@ -190,6 +216,7 @@ class ArchitectAgent(Agent):
+             ],
+             metadata={"mode": "implementation", "repo_head": repo.head()},
+         )
++        return self._link_dependencies(plan)
+ 
+     def _generic_plan(self, task: Any, budget: RunBudget, repo: Repository, opts: dict[str, Any] | None = None) -> Plan:
+         opts = opts or {}
+@@ -202,7 +229,11 @@ class ArchitectAgent(Agent):
+                 PlanNode(
+                     agent="qa",
+                     goal="Run available checks and record an evidence-backed assessment",
+-                    input={"boot": bool(task.input.get("boot", False)), "rebuild_iso": False},
++                    input={
++                        "boot": bool(task.input.get("boot", False)),
++                        "rebuild_iso": False,
++                        "boot_attempts": int(opts.get("boot_attempts", 2)),
++                    },
+                     children=[
+                         PlanNode(
+                             agent="integrator",
+@@ -217,7 +248,7 @@ class ArchitectAgent(Agent):
+                 )
+             ],
+         )
+-        return Plan(
++        plan = Plan(
+             root_goal=task.goal,
+             root=root,
+             acceptance=[
+@@ -228,4 +259,5 @@ class ArchitectAgent(Agent):
+             ],
+             risks=["The task may be outside the built-in agent capabilities; the result will say so rather than fabricate success"],
+             metadata={"mode": "generic", "repo_head": repo.head()},
+-        )
+\ No newline at end of file
++        )
++        return self._link_dependencies(plan)
+\ No newline at end of file
+diff --git a/agents/agents/qa.py b/agents/agents/qa.py
+index 435ce42..1cce075 100644
+--- a/agents/agents/qa.py
++++ b/agents/agents/qa.py
+@@ -8,7 +8,7 @@ import time
+ from pathlib import Path
+ from typing import Any
+ 
+-from ..models import Check, CommandResult, Review
++from ..models import Check, CommandResult, Finding, Review
+ from ..util import secret_findings, sha256_file
+ from .base import Agent
+ 
+@@ -17,6 +17,7 @@ class QAAgent(Agent):
+     name = "qa"
+     role = "Runs the suite independently, boots the CROW profile headless, checks timers/faults/heap, and produces the review gate."
+     allowed_commands = ("make", "python3", "qemu-system-i386", "sha256sum")
++    default_boot_attempts = 2
+ 
+     def run(self, task: Any, context: Any) -> AgentResult:
+         input_data = task.input or {}
+@@ -37,19 +38,22 @@ class QAAgent(Agent):
+             tests.append({"label": label, "argv": argv, "ok": result.ok, "returncode": result.returncode})
+             checks.append(Check(label, result.ok, f"exit {result.returncode}" if result.ok else (result.stderr or result.stdout)[:1200]))
+ 
+-        boot_info: dict[str, Any] = {"attempted": run_boot}
++        boot_info: dict[str, Any] = {"attempted": False, "checks": [], "attempts": []}
+         if run_boot:
+-            boot_info = self._boot_qemu(task)
++            attempts = max(1, int(input_data.get("boot_attempts", self.default_boot_attempts)))
++            boot_info = self._boot_attempts(task, attempts)
+             checks.extend(boot_info.get("checks", []))
+-            if boot_info.get("log"):
+-                self.info(
+-                    task,
+-                    "CROW boot serial log captured",
+-                    f"{boot_info['log']} ({boot_info.get('bytes', 0)} bytes, sha256 {(boot_info.get('sha256') or '')[:16]}...)",
+-                )
+-            for finding in boot_info.get("findings", []):
+-                task.findings.append(finding)
+-                self.log.finding(task.id, self.name, finding)
++            self.info(
++                task,
++                "CROW boot attempt summary",
++                f"attempts={boot_info.get('attempt_count')} passed_attempt={boot_info.get('passed_attempt')}",
++            )
++            for finding in boot_info.get("all_findings", []):
++                # The attempt helper records these; keeping this idempotent for
++                # direct callers of run() with a prebuilt boot_info.
++                if not any(item.title == finding.title and item.detail == finding.detail for item in task.findings):
++                    task.findings.append(finding)
++                    self.log.finding(task.id, self.name, finding)
+ 
+         review = self._review(checks, boot_info, task)
+         task.result = None
+@@ -76,9 +80,73 @@ class QAAgent(Agent):
+         match = re.search(r"^\s*set\s+default\s*=\s*(\d+)", text, re.MULTILINE)
+         return bool(match and int(match.group(1)) == 1)
+ 
+-    def _boot_qemu(self, task: Any) -> dict[str, Any]:
++    def _boot_attempts(self, task: Any, attempts: int) -> dict[str, Any]:
++        """Run up to ``attempts`` boot attempts and return the best result.
++
++        A pass on a later attempt is recorded as a recovery, not hidden: every
++        attempt gets its own log/sha256/command evidence, and the returned boot
++        info includes the full attempt list. If every attempt fails, the last
++        attempt is returned with ``passed_attempt`` set to None.
++        """
++
++        attempts_data: list[dict[str, Any]] = []
++        passed: dict[str, Any] | None = None
++        for attempt in range(1, max(1, attempts) + 1):
++            info = self._boot_qemu(task, attempt=attempt, total_attempts=attempts)
++            info["attempt"] = attempt
++            attempts_data.append(info)
++            if all(check.passed for check in info.get("checks", [])):
++                passed = info
++                break
++
++        if passed is None:
++            passed = attempts_data[-1] if attempts_data else {
++                "attempted": True,
++                "checks": [],
++                "findings": [],
++                "markers": {},
++                "log": None,
++                "bytes": 0,
++                "sha256": None,
++                "returncode": -1,
++            }
++
++        passed = dict(passed)
++        passed["attempts"] = attempts_data
++        passed["attempt_count"] = len(attempts_data)
++        passed["passed_attempt"] = next(
++            (
++                index
++                for index, info in enumerate(attempts_data, start=1)
++                if all(check.passed for check in info.get("checks", []))
++            ),
++            None,
++        )
++        passed["all_findings"] = [
++            finding for info in attempts_data for finding in info.get("findings", [])
++        ]
++        if passed["passed_attempt"] not in (None, 1):
++            finding = Finding(
++                self.name,
++                "medium",
++                "Boot recovered on retry",
++                f"Attempt {passed['passed_attempt']}/{passed['attempt_count']} passed after earlier failure(s)",
++            )
++            task.findings.append(finding)
++            self.log.finding(task.id, self.name, finding)
++            passed["recovery_finding"] = finding.to_dict()
++        elif passed["passed_attempt"] == 1 and attempts_data:
++            passed["recovery_finding"] = None
++        return passed
++
++    def _boot_qemu(self, task: Any, attempt: int = 1, total_attempts: int = 1) -> dict[str, Any]:
+         iso = self.repo.iso_path()
+-        log_path = self.run_dir / "artifacts" / "boot" / "qemu-crow-serial.log"
++        log_path = (
++            self.run_dir
++            / "artifacts"
++            / "boot"
++            / f"qemu-crow-serial-attempt-{attempt}.log"
++        )
+         log_path.parent.mkdir(parents=True, exist_ok=True)
+         if not iso.is_file():
+             finding = self.fail(
+@@ -177,7 +245,12 @@ class QAAgent(Agent):
+             ok=False,
+         )
+         # Log the boot as a command evidence entry, but keep the parsed checks separate.
+-        self.log.command(task.id, self.name, result, summary="QEMU CROW boot smoke test")
++        self.log.command(
++            task.id,
++            self.name,
++            result,
++            summary=f"QEMU CROW boot smoke test (attempt {attempt}/{total_attempts})",
++        )
+ 
+         ticks = [int(value) for value in re.findall(r"ticks:\s*(\d+)\s*\(PIT 100 Hz\)", log)]
+         tick_delta = (ticks[-1] - ticks[-2]) if len(ticks) >= 2 else 0
+@@ -230,7 +303,9 @@ class QAAgent(Agent):
+                         )
+                     )
+         return {
++            "attempt": attempt,
+             "attempted": True,
++            "total_attempts": total_attempts,
+             "log": str(log_path.relative_to(self.repo.root)) if log_path.exists() else None,
+             "bytes": log_path.stat().st_size if log_path.exists() else 0,
+             "sha256": sha256_file(log_path) if log_path.exists() else None,
+@@ -248,6 +323,16 @@ class QAAgent(Agent):
+             summary = f"{len(failed)} of {len(checks)} QA checks failed: " + "; ".join(c.name for c in failed)
+         else:
+             verdict = "pass"
+-            summary = f"All {len(checks)} QA checks passed, including independent suite execution and CROW boot smoke test."
++            attempt_note = ""
++            passed_attempt = boot_info.get("passed_attempt")
++            attempt_count = boot_info.get("attempt_count") or 1
++            if passed_attempt and passed_attempt > 1:
++                attempt_note = f" CROW boot recovered on attempt {passed_attempt}/{attempt_count}."
++            elif passed_attempt:
++                attempt_note = f" CROW boot attempt {passed_attempt}/{attempt_count}."
++            summary = (
++                f"All {len(checks)} QA checks passed, including independent suite execution "
++                f"and CROW boot smoke test.{attempt_note}"
++            )
+         # The evidence log entry for the review is added by the orchestrator/agent.
+         return Review(verdict=verdict, checks=checks, summary=summary)
+\ No newline at end of file
+diff --git a/agents/cli.py b/agents/cli.py
+index 6ceb18b..922e0fe 100644
+--- a/agents/cli.py
++++ b/agents/cli.py
+@@ -65,6 +65,7 @@ def _options_from_args(args: argparse.Namespace) -> dict[str, Any]:
+         "paths": list(getattr(args, "paths", None) or []),
+         "boot": bool(getattr(args, "boot", True)),
+         "rebuild_iso": bool(getattr(args, "rebuild_iso", False)),
++        "boot_attempts": int(getattr(args, "boot_attempts", 2) or 2),
+         "publish_evidence": not bool(getattr(args, "no_publish", False)),
+     }
+ 
+@@ -126,6 +127,8 @@ def _merge_options(spec: dict[str, Any], args: argparse.Namespace) -> dict[str,
+         options["boot"] = False
+     if getattr(args, "rebuild_iso", False):
+         options["rebuild_iso"] = True
++    if getattr(args, "boot_attempts", None) is not None:
++        options["boot_attempts"] = max(1, int(args.boot_attempts))
+     if getattr(args, "no_publish", False):
+         options["publish_evidence"] = False
+     return options
+@@ -194,6 +197,7 @@ def cmd_run(args: argparse.Namespace) -> int:
+                 paths=args.paths,
+                 boot=not args.no_boot,
+                 rebuild_iso=args.rebuild_iso,
++                boot_attempts=args.boot_attempts or 2,
+                 publish_evidence=not args.no_publish,
+             ).to_dict()
+             _save_spec(repo, spec)
+@@ -285,6 +289,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
+             paths=paths,
+             boot=not args.no_boot,
+             rebuild_iso=args.rebuild_iso,
++            boot_attempts=args.boot_attempts or 2,
+             publish_evidence=not args.no_publish,
+         ).to_dict()
+         run_id = f"demo-{utc_now().replace(':','').replace('-','')}"
+@@ -327,6 +332,7 @@ def build_parser() -> argparse.ArgumentParser:
+     p_intake.add_argument("--apply-commit", action="store_true", help="record that a commit is requested")
+     p_intake.add_argument("--no-boot", action="store_true", help="do not include a boot smoke test")
+     p_intake.add_argument("--rebuild-iso", action="store_true", help="request an ISO rebuild")
++    p_intake.add_argument("--boot-attempts", type=int, default=None, help="CROW boot attempts before QA fails (default 2)")
+     p_intake.add_argument("--no-publish", action="store_true", help="do not publish evidence to agents/evidence")
+     p_intake.set_defaults(func=cmd_intake)
+ 
+@@ -340,6 +346,7 @@ def build_parser() -> argparse.ArgumentParser:
+     p_run.add_argument("--no-apply-commit", action="store_true", help="do not commit even if the task recorded a commit request")
+     p_run.add_argument("--no-boot", action="store_true", help="skip the QEMU CROW boot smoke test")
+     p_run.add_argument("--rebuild-iso", action="store_true", help="rebuild the ISO before verification")
++    p_run.add_argument("--boot-attempts", type=int, default=None, help="CROW boot attempts before QA fails (default 2)")
+     p_run.add_argument("--no-publish", action="store_true", help="do not publish evidence to agents/evidence")
+     p_run.add_argument("--run-id", help="override the run directory name")
+     p_run.set_defaults(func=cmd_run)
+@@ -361,6 +368,7 @@ def build_parser() -> argparse.ArgumentParser:
+     p_demo.add_argument("--no-commit", action="store_true", help="verify without committing")
+     p_demo.add_argument("--no-boot", action="store_true", help="skip the QEMU boot smoke test")
+     p_demo.add_argument("--rebuild-iso", action="store_true", help="rebuild the ISO before verification")
++    p_demo.add_argument("--boot-attempts", type=int, default=None, help="CROW boot attempts before QA fails (default 2)")
+     p_demo.add_argument("--no-publish", action="store_true", help="do not publish evidence")
+     p_demo.set_defaults(func=cmd_demo)
+ 
+diff --git a/agents/evidence.py b/agents/evidence.py
+index c1e1027..ac4e3a8 100644
+--- a/agents/evidence.py
++++ b/agents/evidence.py
+@@ -122,6 +122,64 @@ class EvidenceLog:
+             }
+         )
+ 
++    def publish_snapshot(
++        self,
++        destination_root: str | Path,
++        run_id: str,
++        report: dict[str, Any] | None = None,
++        *,
++        snapshot_path: str | Path | None = None,
++    ) -> dict[str, Any]:
++        """Publish a new immutable snapshot and update a non-evidence index.
++
++        Existing snapshots are never modified. The index is a pointer file, not
++        evidence, so adding a new run does not rewrite prior reports/manifests.
++        """
++
++        root = Path(destination_root).resolve()
++        if snapshot_path is not None:
++            snapshot = Path(snapshot_path).resolve()
++            if snapshot.exists():
++                raise FileExistsError(f"evidence snapshot already exists: {snapshot}")
++        else:
++            snapshot = root / "runs" / str(run_id)
++            if snapshot.exists():
++                snapshot = root / "runs" / f"{run_id}-{uuid.uuid4().hex[:8]}"
++        snapshot.parent.mkdir(parents=True, exist_ok=True)
++
++        payload = dict(report) if isinstance(report, dict) else report
++        if isinstance(payload, dict):
++            payload["published_snapshot"] = str(snapshot)
++        manifest = self.publish(snapshot, payload)
++
++        index_path = root / "index.json"
++        index: dict[str, Any] = {"schema": SCHEMA, "snapshots": []}
++        if index_path.is_file():
++            try:
++                loaded = json.loads(index_path.read_text(encoding="utf-8"))
++                if isinstance(loaded, dict):
++                    index = loaded
++            except (OSError, ValueError):
++                index = {"schema": SCHEMA, "snapshots": []}
++        index.setdefault("schema", SCHEMA)
++        index.setdefault("snapshots", [])
++        manifest_sha = sha256_file(snapshot / "manifest.json") if (snapshot / "manifest.json").is_file() else None
++        entry = {
++            "run_id": str(run_id),
++            "path": str(snapshot.relative_to(root)),
++            "report_status": (payload or {}).get("status") if isinstance(payload, dict) else None,
++            "created_at": utc_now(),
++            "manifest_sha256": manifest_sha,
++        }
++        index["snapshots"] = [
++            item for item in index["snapshots"] if item.get("path") != entry["path"]
++        ]
++        index["snapshots"].append(entry)
++        index_path.write_text(
++            json.dumps(index, indent=2, sort_keys=True) + "\n", encoding="utf-8"
++        )
++        return {"snapshot": str(snapshot), "manifest": manifest, "index": str(index_path), "index": index}
++
+     def publish(self, destination: str | Path, report: dict[str, Any] | None = None) -> dict[str, Any]:
+         """Copy redacted evidence, artifacts, and report into a committed directory."""
+ 
+diff --git a/agents/intake.py b/agents/intake.py
+index 18c67eb..aaec9c0 100644
+--- a/agents/intake.py
++++ b/agents/intake.py
+@@ -164,6 +164,7 @@ def intake_task(text: str, repo: Repository, **options: Any) -> TaskSpec:
+         
+... [truncated 18615 chars]

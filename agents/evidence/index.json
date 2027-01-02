@@ -1,0 +1,12 @@
+{
+  "schema": "samcros-agent-system/1",
+  "snapshots": [
+    {
+      "created_at": "2027-01-02T16:54:43Z",
+      "manifest_sha256": "ee365a7a39a3f8063153178042974f3caa1ca31574aafa526d4481d1d551dc21",
+      "path": "runs/demo-20270102T165409Z",
+      "report_status": "completed",
+      "run_id": "demo-20270102T165409Z"
+    }
+  ]
+}

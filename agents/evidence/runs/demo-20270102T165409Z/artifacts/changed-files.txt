@@ -1,0 +1,12 @@
+agents/agents/architect.py
+agents/agents/qa.py
+agents/cli.py
+agents/evidence.py
+agents/intake.py
+agents/models.py
+agents/orchestrator.py
+agents/plan.py
+tests/test_agents_evidence.py
+docs/AGENT_SYSTEM_NEXT_PLAN.md
+tests/test_agents_dependencies.py
+tests/test_agents_qa_retries.py
