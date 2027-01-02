@@ -1,7 +1,10 @@
 .section .bss
 .align 4
+.global l_esp_save
 l_esp_save:
-.l_mode_save:
+.align 2
+.global l_mode_save
+l_mode_save:
 
 .section .text
 .global vga_set_mode

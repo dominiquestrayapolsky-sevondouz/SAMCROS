@@ -69,13 +69,13 @@ int fb_init(const struct multiboot_info *mbi) {
             serial_write(" size="); serial_dec(tag->size);
             serial_write(" addr="); serial_hex((uint32_t)fb->addr);
             serial_write("\n");
-            if (fb->fb_type != 1u) { serial_write("FB: not a direct RGB framebuffer\n"); return -1; }
+            if (fb->fb_type != 1u) { serial_write("FB: text/EGA framebuffer; using BIOS fallback\n"); break; }
             if (fb->bpp != 15u && fb->bpp != 16u && fb->bpp != 24u && fb->bpp != 32u) {
                 serial_write("FB: bad bpp\n");
-                return -1;
+                break;
             }
-            if (fb->width == 0 || fb->height == 0) { serial_write("FB: bad size\n"); return -1; }
-            if (fb->pitch < fb->width * (fb->bpp / 8u)) { serial_write("FB: bad pitch\n"); return -1; }
+            if (fb->width == 0 || fb->height == 0) { serial_write("FB: bad size\n"); break; }
+            if (fb->pitch < fb->width * (fb->bpp / 8u)) { serial_write("FB: bad pitch\n"); break; }
 
             g_fb.base = (uint8_t *)(uintptr_t)fb->addr;
             g_fb.width = fb->width;
