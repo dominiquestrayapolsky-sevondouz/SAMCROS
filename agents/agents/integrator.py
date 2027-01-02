@@ -77,12 +77,14 @@ class IntegratorAgent(Agent):
             )
         )
 
-        commit_info = None
+        commit_info = task.input.get("_commit_info")
         commit_note = ""
         if apply_commit:
             if qa_verdict != "pass" or outside or secret_hit:
                 commit_note = "Commit withheld: QA, allow-list, or secret gate did not pass."
-            else:
+            elif commit_info is None and not changed:
+                commit_note = "Nothing to commit; there are no changed allow-listed files."
+            elif commit_info is None:
                 try:
                     commit_info = self.repo.git.commit_paths(
                         paths,
@@ -92,10 +94,13 @@ class IntegratorAgent(Agent):
                     if commit_info is None:
                         commit_note = "Nothing to commit; the allow-listed paths were already committed."
                     else:
+                        task.input["_commit_info"] = commit_info
                         commit_note = f"Committed {commit_info['commit'][:12]} on {branch}."
                 except Exception as exc:  # SafetyViolation and git failures
                     commit_note = f"Commit withheld: {exc}"
                     checks.append(Check("Commit executed", False, str(exc)))
+            else:
+                commit_note = f"Already committed in a previous attempt: {commit_info['commit'][:12]}"
         else:
             # Patch/report mode: preserve a diff and changed-file list without writing.
             patch_path = self.run_dir / "artifacts" / "integrator.patch"
@@ -161,7 +166,7 @@ class IntegratorAgent(Agent):
 
         return self.result(
             task,
-            "ok" if verdict == "pass" else "fail",
+            "ok",  # the review verdict is the gate; a failed review is not an execution failure
             summary,
             data={
                 "review": review.to_dict(),

@@ -65,6 +65,17 @@ class QAAgent(Agent):
         )
 
     # ---------------------------------------------------------- boot
+    def _crow_is_default(self) -> bool:
+        """True when boot/grub/grub.cfg already defaults to the CROW entry (index 1)."""
+
+        config = self.repo.root / "boot" / "grub" / "grub.cfg"
+        try:
+            text = config.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return False
+        match = re.search(r"^\s*set\s+default\s*=\s*(\d+)", text, re.MULTILINE)
+        return bool(match and int(match.group(1)) == 1)
+
     def _boot_qemu(self, task: Any) -> dict[str, Any]:
         iso = self.repo.iso_path()
         log_path = self.run_dir / "artifacts" / "boot" / "qemu-crow-serial.log"
@@ -120,10 +131,12 @@ class QAAgent(Agent):
             return True
 
         try:
-            grub_ok = wait_for("Graphical Desktop", 15)
-            if grub_ok:
-                send("\033[B\r", "crow>", 30)
-            else:
+            wait_for("Graphical Desktop", 15)
+            # The repo defaults to the desktop entry (index 0); select CROW
+            # explicitly. GRUB may not accept input immediately when the menu
+            # first renders, so let the menu settle before sending the selection.
+            if not self._crow_is_default():
+                time.sleep(2.5)
                 send("\033[B\r", "crow>", 30)
             send("ticks\r", None, 5)
             time.sleep(2.5)

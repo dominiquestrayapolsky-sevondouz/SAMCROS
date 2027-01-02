@@ -123,7 +123,7 @@ class EvidenceLog:
         )
 
     def publish(self, destination: str | Path, report: dict[str, Any] | None = None) -> dict[str, Any]:
-        """Copy redacted evidence and report into a committed evidence directory."""
+        """Copy redacted evidence, artifacts, and report into a committed directory."""
 
         dest = Path(destination).resolve()
         dest.mkdir(parents=True, exist_ok=True)
@@ -132,19 +132,25 @@ class EvidenceLog:
             "run_dir": str(self.run_dir),
             "files": {},
         }
-        sources = [self.path]
-        if report is not None:
-            # Callers pass the report dict; write a redacted JSON copy.
-            sources.append(None)  # type: ignore[arg-type]
-        for source in sources:
-            if source is None:
-                continue
-            target = dest / source.name
+
+        def record(source: Path, target: Path) -> None:
+            target.parent.mkdir(parents=True, exist_ok=True)
             _redact_copy(source, target)
-            manifest["files"][target.name] = {
+            manifest["files"][str(target.relative_to(dest))] = {
                 "sha256": sha256_file(target),
                 "bytes": target.stat().st_size,
             }
+
+        if self.path.is_file():
+            record(self.path, dest / "evidence.jsonl")
+        report_md = self.run_dir / "report.md"
+        if report_md.is_file():
+            record(report_md, dest / "report.md")
+        artifacts = self.run_dir / "artifacts"
+        if artifacts.is_dir():
+            for source in sorted(artifacts.rglob("*")):
+                if source.is_file():
+                    record(source, dest / "artifacts" / source.relative_to(artifacts))
         if report is not None:
             target = dest / "report.json"
             target.write_text(

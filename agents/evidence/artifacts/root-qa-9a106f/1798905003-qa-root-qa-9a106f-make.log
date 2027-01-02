@@ -1,0 +1,153 @@
+$ make test
+[exit=0 duration=17.633s]
+python3 scripts/check_version.py
+version ok: 0.5.0
+build/test_pmm
+PMM tests: all checks passed
+build/test_heap
+heap tests: all checks passed
+python3 -m unittest discover -s tests -v
+{
+  "_spec_path": "/root/.hermes/cache/scratch/tmprx8mv76b/repo/agents/state/tasks/task-20270102T155006Z-32bc594166ff.json",
+  "allowed_paths": [
+    "kernel",
+    "boot/grub",
+    "Makefile",
+    "system/profiles",
+    "docs/BUILD_STATUS.md",
+    "tests",
+    "docs",
+    "agents",
+    "docs/AGENT_SYSTEM.md",
+    "docs/AGENT_SYSTEM_STARTUP.md"
+  ],
+  "created_at": "2027-01-02T15:50:06Z",
+  "goal": "Verify the kernel build and run the test suite.",
+  "id": "task-20270102T155006Z-32bc594166ff",
+  "input": {
+    "constraints": [
+      "Never overwrite user work or unrelated changes.",
+      "No merge, push, deploy, amend, reset, clean, or checkout --discard operations.",
+      "No secrets in logs, patches, evidence, or commit messages.",
+      "No system changes, package installs, or privilege escalation without explicit human approval.",
+      "Validation is not authorization; AI suggestions never grant permissions.",
+      "Hermes remains external to the SAMCROS OS.",
+      "Respect the recursion limits: depth 3, 5 children per task, 20 total tasks, 2 retries."
+    ],
+    "options": {
+      "apply_commit": true,
+      "boot": true,
+      "paths": [
+        "agents",
+        "tests"
+      ],
+      "publish_evidence": true,
+      "rebuild_iso": false
+    },
+    "repo_snapshot": {
+      "branch": "master",
+      "changed_files": [],
+      "dirty": false,
+      "head": "4c3178340635ebd0f0595b98253cf2b7493230fb",
+      "inventory": {
+        "by_extension": {
+          ".md": 1
+        },
+        "examples": {
+          ".md": [
+            "README.md"
+          ]
+        },
+        "top_level_dirs": {
+          "README.md": 1
+        },
+        "total_files": 1
+      },
+      "make_targets": []
+    },
+    "source_text": "Verify the kernel build and run the test suite."
+  },
+  "risk": "medium",
+  "source_text": "Verify the kernel build and run the test suite.",
+  "suggested_agents": [
+    "architect",
+    "kernel",
+    "builder",
+    "qa"
+  ]
+}
+[
+  {
+    "_run_dir": "/root/.hermes/cache/scratch/tmpfeoc15qb/repo/agents/state/runs/run-1",
+    "branch": "feat/test",
+    "commit": {
+      "branch": "feat/test",
+      "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "goal": "test",
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "status": "completed",
+    "task_id": "run-1"
+  }
+]
+
+--- stderr ---
+test_child_limit (test_agents_budget.BudgetTests.test_child_limit) ... ok
+test_depth_limit (test_agents_budget.BudgetTests.test_depth_limit) ... ok
+test_documented_limits (test_agents_budget.BudgetTests.test_documented_limits) ... ok
+test_duplicate_task_rejected (test_agents_budget.BudgetTests.test_duplicate_task_rejected) ... ok
+test_retry_limit (test_agents_budget.BudgetTests.test_retry_limit) ... ok
+test_total_task_limit (test_agents_budget.BudgetTests.test_total_task_limit) ... ok
+test_duplicate_goal_loop_blocked (test_agents_budget.PlanValidationTests.test_duplicate_goal_loop_blocked) ... ok
+test_self_replication_blocked (test_agents_budget.PlanValidationTests.test_self_replication_blocked) ... ok
+test_too_many_children_blocked (test_agents_budget.PlanValidationTests.test_too_many_children_blocked) ... ok
+test_unknown_agent_blocked (test_agents_budget.PlanValidationTests.test_unknown_agent_blocked) ... ok
+test_valid_verification_plan (test_agents_budget.PlanValidationTests.test_valid_verification_plan) ... ok
+test_help (test_agents_cli.CliTests.test_help) ... ok
+test_intake_writes_a_read_only_spec (test_agents_cli.CliTests.test_intake_writes_a_read_only_spec) ... ok
+test_run_requires_a_task (test_agents_cli.CliTests.test_run_requires_a_task) ... error: provide --task-id or --text
+ok
+test_status_and_report (test_agents_cli.CliTests.test_status_and_report) ... ok
+test_finding_and_review_are_recorded (test_agents_evidence.EvidenceLogTests.test_finding_and_review_are_recorded) ... ok
+test_jsonl_is_valid_and_redacted (test_agents_evidence.EvidenceLogTests.test_jsonl_is_valid_and_redacted) ... ok
+test_publish_redacts_and_hashes (test_agents_evidence.EvidenceLogTests.test_publish_redacts_and_hashes) ... ok
+test_sha256_file (test_agents_evidence.EvidenceLogTests.test_sha256_file) ... ok
+test_redacts_common_secret_formats (test_agents_evidence.RedactionTests.test_redacts_common_secret_formats) ... ok
+test_secret_findings_do_not_leak_values (test_agents_evidence.RedactionTests.test_secret_findings_do_not_leak_values) ... ok
+test_branch_guard (test_agents_gitguard.GitGuardTests.test_branch_guard) ... ok
+test_commits_only_allowlisted_paths_on_feature_branch (test_agents_gitguard.GitGuardTests.test_commits_only_allowlisted_paths_on_feature_branch) ... ok
+test_destructive_git_is_blocked (test_agents_gitguard.GitGuardTests.test_destructive_git_is_blocked) ... ok
+test_refuses_commit_on_main (test_agents_gitguard.GitGuardTests.test_refuses_commit_on_main) ... ok
+test_refuses_nothing_to_commit_as_success (test_agents_gitguard.GitGuardTests.test_refuses_nothing_to_commit_as_success) ... ok
+test_refuses_secret_in_commit_message (test_agents_gitguard.GitGuardTests.test_refuses_secret_in_commit_message) ... ok
+test_refuses_secret_in_worktree (test_agents_gitguard.GitGuardTests.test_refuses_secret_in_worktree) ... ok
+test_allowed_paths_include_kernel_area (test_agents_intake.IntakeTests.test_allowed_paths_include_kernel_area) ... ok
+test_detects_agent_families (test_agents_intake.IntakeTests.test_detects_agent_families) ... ok
+test_empty_task_rejected (test_agents_intake.IntakeTests.test_empty_task_rejected) ... ok
+test_force_push_is_refused (test_agents_intake.IntakeTests.test_force_push_is_refused) ... ok
+test_intake_reads_repository_context (test_agents_intake.IntakeTests.test_intake_reads_repository_context) ... ok
+test_prohibition_is_not_a_request (test_agents_intake.IntakeTests.test_prohibition_is_not_a_request) ... ok
+test_executes_tree_retries_and_records_evidence (test_agents_orchestrator.OrchestratorTests.test_executes_tree_retries_and_records_evidence) ... ok
+test_plan_budget_exceeded_rejected_before_execution (test_agents_orchestrator.OrchestratorTests.test_plan_budget_exceeded_rejected_before_execution) ... ok
+test_real_integrator_commits_allowlisted_paths (test_agents_orchestrator.OrchestratorTests.test_real_integrator_commits_allowlisted_paths) ... ok
+test_real_integrator_refuses_secret_and_commits_nothing (test_agents_orchestrator.OrchestratorTests.test_real_integrator_refuses_secret_and_commits_nothing) ... ok
+test_retry_exhaustion_is_bounded (test_agents_orchestrator.OrchestratorTests.test_retry_exhaustion_is_bounded) ... ok
+test_basic_program (test_crowasm.CrowAssemblerTests.test_basic_program) ... ok
+test_label_branch (test_crowasm.CrowAssemblerTests.test_label_branch) ... ok
+test_unknown_instruction (test_crowasm.CrowAssemblerTests.test_unknown_instruction) ... ok
+test_reflect_holds (test_monc.MonCTests.test_reflect_holds) ... ok
+test_reject_never_executes (test_monc.MonCTests.test_reject_never_executes) ... ok
+test_unknown_syntax_fails_closed (test_monc.MonCTests.test_unknown_syntax_fails_closed) ... ok
+test_validate (test_monc.MonCTests.test_validate) ... ok
+test_v1_anchor_fixture (test_monc_anchor_fixtures.MonCAnchorFixtureTests.test_v1_anchor_fixture) ... ok
+test_all_26_roots_in_kernel (test_monc_catalogue.MonCCatalogueTests.test_all_26_roots_in_kernel) ... ok
+test_native_discovery_commands (test_monc_catalogue.MonCCatalogueTests.test_native_discovery_commands) ... ok
+test_unresolved_semantics_documented (test_monc_catalogue.MonCCatalogueTests.test_unresolved_semantics_documented) ... ok
+test_fail_closed_anchor (test_native_monc.NativeMonCTests.test_fail_closed_anchor) ... ok
+test_native_command_exists (test_native_monc.NativeMonCTests.test_native_command_exists) ... ok
+test_validation_is_not_authorization (test_native_monc.NativeMonCTests.test_validation_is_not_authorization) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 16.495s
+
+OK

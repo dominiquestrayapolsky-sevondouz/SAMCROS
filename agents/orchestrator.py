@@ -93,7 +93,7 @@ class Orchestrator:
         ctx.tasks.append(root_task)
 
         try:
-            validate_plan(plan, self.budget, AGENT_NAMES)
+            validate_plan(plan, self.budget, self.agents.keys())
             self._execute_node(plan.root, root_task, 0, ctx)
         except (BudgetExceeded, PlanValidationError) as exc:
             root_task.status = "failed"

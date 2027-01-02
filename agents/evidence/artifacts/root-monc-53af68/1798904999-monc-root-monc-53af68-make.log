@@ -1,0 +1,28 @@
+$ make monc-rust-test
+[exit=0 duration=0.972s]
+cargo test --manifest-path crates/monc-core/Cargo.toml --locked
+
+running 10 tests
+test tests::catalogue_contains_all_26_roots ... ok
+test tests::catalogue_preserves_all_v1_root_names ... ok
+test tests::completion_returns_prefix_matches ... ok
+test tests::established_anchor_decisions_are_recognized ... ok
+test tests::reflection_holds ... ok
+test tests::rejection_stops_progress ... ok
+test tests::root_lookup_is_case_insensitive ... ok
+test tests::shared_v1_anchor_fixture_matches_rust_engine ... ok
+test tests::unsupported_anchor_forms_fail_closed ... ok
+test tests::validation_never_grants_authorization ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+--- stderr ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src/lib.rs (crates/monc-core/target/debug/deps/monc_core-ed705bbb546618fc)
+   Doc-tests monc_core

@@ -1,0 +1,17 @@
+diff --git a/agents/agents/qa.py b/agents/agents/qa.py
+index cb337af..435ce42 100644
+--- a/agents/agents/qa.py
++++ b/agents/agents/qa.py
+@@ -133,9 +133,10 @@ class QAAgent(Agent):
+         try:
+             wait_for("Graphical Desktop", 15)
+             # The repo defaults to the desktop entry (index 0); select CROW
+-            # explicitly. If a future build defaults to CROW (index 1), do not
+-            # disturb the menu.
++            # explicitly. GRUB may not accept input immediately when the menu
++            # first renders, so let the menu settle before sending the selection.
+             if not self._crow_is_default():
++                time.sleep(2.5)
+                 send("\033[B\r", "crow>", 30)
+             send("ticks\r", None, 5)
+             time.sleep(2.5)

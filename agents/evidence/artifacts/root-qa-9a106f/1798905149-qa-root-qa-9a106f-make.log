@@ -1,0 +1,12 @@
+$ make monc-abi-test
+[exit=0 duration=1.408s]
+cargo build --manifest-path crates/monc-core/Cargo.toml
+gcc -std=c11 -Wall -Wextra -Werror \
+	-Icrates/monc-core/include \
+	tests/abi/monc_abi_smoke.c \
+	crates/monc-core/target/debug/libmonc_core.a \
+	-ldl -lpthread -lm \
+	-o crates/monc-core/target/monc-abi-smoke
+
+--- stderr ---
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
