@@ -3,6 +3,7 @@
 #include "gfx.h"
 #include "font8x8.h"
 #include "serial.h"
+#include "vga_mode.h"
 
 #define MULTIBOOT_TAG_TYPE_FRAMEBUFFER 8u
 
@@ -15,16 +16,34 @@ struct multiboot_colour {
 struct multiboot_tag_framebuffer {
     uint32_t type;
     uint32_t size;
-    uint32_t addr;
+    uint64_t addr;
     uint32_t pitch;
     uint32_t width;
     uint32_t height;
-    uint32_t bpp;
-    uint32_t flags;
-    struct multiboot_colour palette[];
+    uint8_t bpp;
+    uint8_t fb_type; /* 0 palette, 1 direct RGB, 2 EGA text */
+    uint8_t reserved;
 } __attribute__((packed));
 
 fb_t g_fb;
+
+extern int vga_set_mode(uint16_t mode);
+
+static int fb_init_bios_vga(void) {
+    serial_write("FB: no direct multiboot framebuffer; trying BIOS 640x480x16\n");
+    if (vga_set_mode(0x112) != 0) {
+        serial_write("FB: BIOS mode 0x112 rejected\n");
+        return -1;
+    }
+    g_fb.base = (uint8_t *)(uintptr_t)0xA0000u;
+    g_fb.width = 640;
+    g_fb.height = 480;
+    g_fb.pitch = 640;
+    g_fb.bpp = 16;
+    g_fb.available = 1;
+    serial_write("FB: BIOS 640x480x16 ready\n");
+    return 0;
+}
 
 int fb_init(const struct multiboot_info *mbi) {
     serial_write("FB: enter\n");
@@ -39,22 +58,22 @@ int fb_init(const struct multiboot_info *mbi) {
         const struct multiboot_tag *tag = (const struct multiboot_tag *)(base + offset);
         if (tag->size < 8u || offset + tag->size > mbi->total_size) break;
         if (tag->type == MULTIBOOT_TAG_TYPE_END) break;
-        if (tag->type == MULTIBOOT_TAG_TYPE_FRAMEBUFFER && tag->size >= 24u) {
+        if (tag->type == MULTIBOOT_TAG_TYPE_FRAMEBUFFER && tag->size >= 32u) {
             const struct multiboot_tag_framebuffer *fb =
                 (const struct multiboot_tag_framebuffer *)tag;
             serial_write("FB: tag bpp="); serial_dec(fb->bpp);
-            serial_write(" flags="); serial_dec(fb->flags);
+            serial_write(" type="); serial_dec(fb->fb_type);
             serial_write(" pitch="); serial_dec(fb->pitch);
             serial_write(" w="); serial_dec(fb->width);
             serial_write(" h="); serial_dec(fb->height);
             serial_write(" size="); serial_dec(tag->size);
-            serial_write(" addr="); serial_hex(fb->addr);
-            serial_write("\n  raw:");
-            for (unsigned i = 0; i < 8; ++i) { serial_write(" "); serial_hex(((const uint32_t *)fb)[i]); }
+            serial_write(" addr="); serial_hex((uint32_t)fb->addr);
             serial_write("\n");
-            if (fb->flags & 1u) return -1;
-            if (fb->bpp != 8u && fb->bpp != 15u && fb->bpp != 16u &&
-                fb->bpp != 24u && fb->bpp != 32u) { serial_write("FB: bad bpp\n"); return -1; }
+            if (fb->fb_type != 1u) { serial_write("FB: not a direct RGB framebuffer\n"); return -1; }
+            if (fb->bpp != 15u && fb->bpp != 16u && fb->bpp != 24u && fb->bpp != 32u) {
+                serial_write("FB: bad bpp\n");
+                return -1;
+            }
             if (fb->width == 0 || fb->height == 0) { serial_write("FB: bad size\n"); return -1; }
             if (fb->pitch < fb->width * (fb->bpp / 8u)) { serial_write("FB: bad pitch\n"); return -1; }
 
@@ -79,7 +98,7 @@ int fb_init(const struct multiboot_info *mbi) {
         if (tag->type == MULTIBOOT_TAG_TYPE_END) break;
         offset = (offset + tag->size + 7u) & ~7u;
     }
-    return -1;
+    return fb_init_bios_vga();
 }
 
 void fb_shutdown(void) {

@@ -47,6 +47,9 @@ $(BUILD)/desktop.o: kernel/src/desktop.c kernel/include/desktop.h kernel/include
 $(BUILD)/interrupts_asm.o: kernel/src/interrupts.S kernel/include/interrupts.h | $(BUILD)
 	$(AS) $(ASFLAGS) $< -o $@
 
+$(BUILD)/vga_mode_asm.o: kernel/src/vga_mode.S | $(BUILD)
+	$(AS) $(ASFLAGS) $< -o $@
+
 $(BUILD)/interrupts_c.o: kernel/src/interrupts.c kernel/include/interrupts.h | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -54,7 +57,8 @@ kernel: $(KERNEL)
 
 $(KERNEL): $(BUILD)/boot.o $(BUILD)/kernel.o $(BUILD)/pmm.o $(BUILD)/heap.o \
            $(BUILD)/serial.o $(BUILD)/gfx.o $(BUILD)/moncrt.o $(BUILD)/desktop.o \
-           $(BUILD)/interrupts_asm.o $(BUILD)/interrupts_c.o
+           $(BUILD)/interrupts_asm.o $(BUILD)/interrupts_c.o \
+           $(BUILD)/vga_mode_asm.o
 	$(LD) $(LDFLAGS) -o $@ $^
 
 validate: $(KERNEL)
