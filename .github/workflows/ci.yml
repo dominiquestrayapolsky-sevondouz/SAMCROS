@@ -64,14 +64,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y qemu-system-x86
-      - name: Require known-good ISO (no rebuild)
+      - name: Build ISO with i686 cross tools
         run: |
-          test -f build/samcros-genesis-v0.5.iso || {
-            echo "Missing build/samcros-genesis-v0.5.iso; CI must use the prebuilt known-good ISO artifact, not rebuild it.";
-            exit 1;
-          }
+          make clean
+          make iso CC=i686-linux-gnu-gcc AS=i686-linux-gnu-as LD=i686-linux-gnu-ld
       - name: Run regression tests
         run: make test
+      - name: P2 host-side interface/ABI interop
+        run: make p2-interfaces
+      - name: P2 runtime boundary (prebuilt/CI-built ISO, CROW)
+        run: make p2-runtime
       - name: First-boot stress (5 runs)
         run: make boot-stress BOOT_STRESS_RUNS=5
       - name: Configure git

@@ -1,0 +1,3 @@
+Point("deny fs write")
+Anchor(">1")
+Caps("fs.write", target="/etc/passwd", capability="fs.write")

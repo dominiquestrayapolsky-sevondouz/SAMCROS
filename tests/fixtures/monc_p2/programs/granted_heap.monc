@@ -1,0 +1,3 @@
+Point("heap self-test")
+Anchor(">1")
+Caps("heap.test", target="*", capability="heap.test")

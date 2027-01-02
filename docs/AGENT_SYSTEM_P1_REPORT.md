@@ -26,7 +26,7 @@ When the marker was split, QA waited out the 8-second GRUB auto-boot and the men
 - Send Down separately, wait for the `*SAMCROS ? CROW Environment` highlight, fall back to Up/Down once, then send Enter. The default CROW path waits for the shell prompt before commands.
 - Added `scripts/boot_stress.py` and `make boot-stress` (one first attempt per run; logs/report preserved).
 - Added `scripts/verify_evidence.py`, `make verify-evidence`, and a verifier/tampering test.
-- Added the CI `stability` job (tests, 5-run boot stress, commit-enabled demo-e2e with a smoke file, evidence verification, artifact upload). It requires the prebuilt ISO and does **not** rebuild it.
+- Added the CI `stability` job (tests, P2 interop/runtime, 5-run boot stress, commit-enabled demo-e2e with a smoke file, evidence verification, artifact upload). The CI builds the ISO with i686/grub/xorriso; the local prebuilt known-good ISO remains for local QA. The actual GitHub run was not performed (no push/CI run); the local equivalents pass.
 - Makefile `DEMO_PATHS` includes `.github/workflows` and `scripts`; `demo-e2e` runs the evidence verifier after the demo.
 
 ## Stress results (first attempt only)
@@ -44,8 +44,8 @@ The final P1 evidence commit includes the baseline/intermediate/final reports/lo
 
 - Final commit-enabled demo after the P1 changes: `8dd5aad76a1ca3d18b0a5751adaad0b5d65c0d8e` on `p1-stability`; completed; QA 16/16 with first attempt 1/1; integrator pass; 7/20 tasks; depth 2/3; snapshot `agents/evidence/runs/demo-20270102T182125Z/` (index manifest SHA-256 `54e95d68a40980a34d968855bb728aa9127ffc702efb927ea9c085a79e2eed97`); `make verify-evidence` checked 88 files with 0 errors. Final evidence commit: this commit (hash recorded in the final response).
 - `make verify-evidence` passes on the final evidence root; the new tampering test fails when a snapshot file changes. Old root evidence hashes remain unchanged; the final P1 snapshot/index and boot-stress manifest are added without overwriting prior evidence.
-- CI `stability` job is added to `.github/workflows/ci.yml`: Python tests, boot stress 5, commit-enabled demo-e2e on `ci/p1-stability` with a smoke file, evidence verification, and artifact upload. It requires the prebuilt ISO; no ISO rebuild. The actual GitHub run was not performed (no push approval/ISO artifact); the local equivalents pass.
-- Final `make test`: **65/51** (14 host + 51 agent-system) after the verifier/tampering test. The final demo QA/integrator pass; protected files/ISO untouched; no push, merge, reset, deploy, amend, or destructive Git; clean tree; no secrets.
+- CI `stability` job is added to `.github/workflows/ci.yml`: Python tests, P2 interop/runtime, boot stress 5, commit-enabled demo-e2e on `ci/p1-stability` with a smoke file, evidence verification, and artifact upload. The CI builds the ISO with i686/grub/xorriso; the local prebuilt ISO remains for local QA. The actual GitHub run was not performed (no push/CI run); the local equivalents pass.
+- Final `make test`: **65/65** (14 host + 51 agent-system) after the verifier/tampering test. The final demo QA/integrator pass; protected files/ISO untouched; no push, merge, reset, deploy, amend, or destructive Git; clean tree; no secrets.
 
 ## Acceptance criteria
 
@@ -57,14 +57,14 @@ The final P1 evidence commit includes the baseline/intermediate/final reports/lo
 
 ## Limitations
 
-- The actual GitHub Actions run was not performed; it requires pushing the branch and the prebuilt ISO artifact (no ISO rebuild).
-- The CI job requires the prebuilt ISO artifact; the repository ISO is ignored (`build/`, `*.iso`).
+- The actual GitHub Actions run was not performed; it requires pushing the branch and running the CI `stability` job (which now builds the ISO and runs P2 interop/runtime).
+- The CI job builds the ISO with i686/grub/xorriso and runs P2 interop/runtime; the repository ISO is ignored (`build/`, `*.iso`). The local prebuilt ISO remains for local QA.
 - 30/30 is a finite stress result, not a mathematical guarantee; first-attempt reliability is strongly improved but not absolute.
 - Final evidence commit: this commit (hash recorded in the final response); it contains the final demo snapshot/index, the boot-stress evidence/manifest, and this updated report/plan.
-- P2 (kernel C/Rust/Python/monC interfaces, ABI, syscalls, runtime boundaries) has not started.
+- P2 host-side interface/ABI/monC interop is implemented (`make p2-interfaces` 4/4) and documented; the runtime-boundary harness found a native monC shell-wiring limitation (`monc run/ingest/check` echo without output). P2 is not runtime-closed; the native wiring/kernel+ISO rebuild and P3/OS changes require explicit approval. See `docs/AGENT_SYSTEM_P2_REPORT.md`/`PLAN.md`.
 
 ## Next steps
 
-1. On approval: push and run the CI `stability` job with the prebuilt ISO artifact (or approve a separate CI ISO build); run the job and record the result.
-2. Run a longer stress (e.g., 100) and add the boot-stress manifest to the final evidence; consider a 100/200-run reliability gate.
-3. Advance to P2 (kernel interfaces/ABI/syscalls/runtime boundaries) only after P1 approval.
+1. The actual GitHub Actions run was not performed; it requires pushing the branch and running the CI `stability` job (which now builds the ISO and runs P2 interop/runtime).
+2. Run a longer stress (100) and add the boot-stress manifest to the final evidence; the 100-run background stress is in progress.
+3. P2 host-side interface/ABI/monC interop is implemented (`make p2-interfaces` 4/4); the runtime-boundary harness found the native monC shell-wiring limitation (`monc run/ingest/check` echo without output). The native wiring/kernel+ISO rebuild and P3/OS changes require explicit approval; see `docs/AGENT_SYSTEM_P2_REPORT.md`/`PLAN.md`.

@@ -1,0 +1,3 @@
+Point("probe memory")
+Anchor(">1")
+Caps("mem.info", target="*", capability="mem.read")

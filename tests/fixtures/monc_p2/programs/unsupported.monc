@@ -1,0 +1,3 @@
+Point("unsupported")
+Anchor(">9")
+Caps("mem.info", target="*", capability="mem.read")

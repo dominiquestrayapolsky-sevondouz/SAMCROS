@@ -8,7 +8,7 @@ AS ?= as
 LD ?= ld
 PYTHON ?= python3
 
-DEMO_PATHS := Makefile .gitignore agents scripts tests README.md CHANGELOG.md .github/workflows docs/AGENT_SYSTEM.md docs/AGENT_SYSTEM_STARTUP.md docs/AGENT_SYSTEM_HANDOVER.md docs/AGENT_SYSTEM_NEXT_PLAN.md docs/AGENT_SYSTEM_PHASE_REPORT.md docs/AGENT_SYSTEM_P1_REPORT.md docs/BUILD_STATUS.md
+DEMO_PATHS := Makefile .gitignore agents scripts tests README.md CHANGELOG.md .github/workflows docs/AGENT_SYSTEM.md docs/AGENT_SYSTEM_STARTUP.md docs/AGENT_SYSTEM_HANDOVER.md docs/AGENT_SYSTEM_NEXT_PLAN.md docs/AGENT_SYSTEM_PHASE_REPORT.md docs/AGENT_SYSTEM_P1_REPORT.md docs/AGENT_SYSTEM_P2_PLAN.md docs/AGENT_SYSTEM_P2_REPORT.md docs/BUILD_STATUS.md docs/p2 tests/p2 tests/fixtures/monc_p2
 
 CFLAGS := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
           -fno-builtin -fno-asynchronous-unwind-tables -fno-unwind-tables \
@@ -16,7 +16,7 @@ CFLAGS := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
 ASFLAGS := --32
 LDFLAGS := -m elf_i386 -T kernel/linker.ld -nostdlib
 
-.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check pmm-test heap-test demo-e2e boot-stress verify-evidence
+.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check pmm-test heap-test demo-e2e boot-stress verify-evidence p2-interfaces p2-runtime p2-e2e
 all: iso
 
 $(BUILD):
@@ -108,6 +108,26 @@ boot-stress:
 .PHONY: verify-evidence
 
 verify-evidence:
+	$(PYTHON) scripts/verify_evidence.py
+
+P2_C_HARNESS := crates/monc-core/target/p2_monc_interop
+P2_LIB := crates/monc-core/target/debug/libmonc_core.a
+.PHONY: p2-interfaces p2-runtime p2-e2e
+
+p2-interfaces: monc-abi-test
+	gcc -std=c11 -Wall -Wextra -Werror -Icrates/monc-core/include \
+		tests/p2/monc_p2_interop.c \
+		$(P2_LIB) \
+		-ldl -lpthread -lm -o $(P2_C_HARNESS)
+	$(PYTHON) scripts/monc_interop.py --c-harness $(P2_C_HARNESS)
+	$(PYTHON) -m unittest discover -s tests -p 'test_p2_interfaces.py' -v
+
+p2-runtime:
+	$(PYTHON) scripts/p2_runtime_boundary.py --repo . --iso $(ISO) \
+		--out agents/state/p2-runtime/$$(date -u +%Y%m%dT%H%M%SZ)
+
+p2-e2e: p2-interfaces p2-runtime
+	$(PYTHON) -m agents demo --branch $(BRANCH) --paths $(DEMO_PATHS)
 	$(PYTHON) scripts/verify_evidence.py
 
 version-check:

@@ -1,0 +1,3 @@
+Point("reject")
+Anchor("<0")
+Caps("mem.info", target="*", capability="mem.read")
