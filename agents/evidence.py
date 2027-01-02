@@ -225,6 +225,74 @@ class EvidenceLog:
         return manifest
 
 
+def verify_evidence(root: str | Path) -> dict[str, Any]:
+    """Verify the evidence index, manifests, and all recorded file hashes.
+
+    The root manifest (when present) and every snapshot listed in index.json are
+    checked. A mismatch or missing file makes the report fail; the caller can
+    use this before publishing/committing evidence.
+    """
+
+    root = Path(root).resolve()
+    errors: list[str] = []
+    checked = 0
+
+    def verify_manifest(manifest_path: Path, label: str) -> None:
+        nonlocal checked
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            errors.append(f"{label}: unreadable manifest: {exc}")
+            return
+        for relative, meta in manifest.get("files", {}).items():
+            path = manifest_path.parent / relative
+            if not path.is_file():
+                errors.append(f"{label}: missing file {relative}")
+                continue
+            if sha256_file(path) != meta.get("sha256"):
+                errors.append(f"{label}: hash mismatch for {relative}")
+            checked += 1
+
+    root_manifest = root / "manifest.json"
+    if root_manifest.is_file():
+        verify_manifest(root_manifest, "root manifest")
+
+    boot_manifest = root / "boot-stress-manifest.json"
+    if boot_manifest.is_file():
+        verify_manifest(boot_manifest, "boot-stress manifest")
+
+    index_path = root / "index.json"
+    if not index_path.is_file():
+        errors.append("index.json missing")
+    else:
+        try:
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            errors.append(f"index: unreadable: {exc}")
+            index = {"snapshots": []}
+        for entry in index.get("snapshots", []):
+            relative = entry.get("path")
+            if not relative:
+                errors.append("index entry missing path")
+                continue
+            snapshot = root / relative
+            manifest_path = snapshot / "manifest.json"
+            if not manifest_path.is_file():
+                errors.append(f"index entry missing manifest: {relative}")
+                continue
+            manifest_sha = sha256_file(manifest_path)
+            if entry.get("manifest_sha256") and entry["manifest_sha256"] != manifest_sha:
+                errors.append(f"index manifest_sha256 mismatch: {relative}")
+            verify_manifest(manifest_path, f"snapshot {relative}")
+
+    return {
+        "ok": not errors,
+        "root": str(root),
+        "checked_files": checked,
+        "errors": errors,
+    }
+
+
 def _redact_copy(source: Path, target: Path) -> None:
     text = source.read_text(encoding="utf-8", errors="replace")
     target.write_text(redact(text), encoding="utf-8")

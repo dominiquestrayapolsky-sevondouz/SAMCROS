@@ -1,8 +1,8 @@
 # SAMCROS Agent System — Next Implementation Plan
 
-**Base:** `d3c034912eff` (feature commit) on `feat/agent-system`; current HEAD `ad7a905` adds the final evidence snapshot.
-**Phase:** Next implementation phase — recursive orchestration, dependencies, retries, QA reliability, evidence, reproducible demo.
-**Status:** Phase 2 complete. Final feature commit `8c0019e2eddfe4016a6d42ae7bb774424350167a`; final evidence commit is the commit containing the final snapshot/index and this updated plan/report. See `docs/AGENT_SYSTEM_PHASE_REPORT.md` and `agents/evidence/runs/`.
+**Base:** `31a6c29` (final phase-2 evidence) on `feat/agent-system`; P1 work is isolated on `p1-stability`.
+**Phase:** P1 stability (first-boot reliability, demo-e2e/CI/evidence hashes), then P2 kernel interfaces/ABI/syscalls/runtime.
+**Status:** P1 implementation and local verification complete; final commit-enabled demo/evidence commit recorded in the final evidence commit. See `docs/AGENT_SYSTEM_P1_REPORT.md` and `agents/evidence/boot-stress/`.
 
 ## Baseline (verified)
 
@@ -22,9 +22,10 @@ All five priority areas were implemented and tested; the final commit-enabled de
 2. **Retry/recovery and commit preservation — closed.** Attempt history is in the report; a commit before a retry remains visible in `attempt_history[].commit_input` and the final attempt commit. The 2-retry budget is unchanged. Tests assert the first failed attempt, the successful retry, and that the dependent runs only after the committer succeeds.
 3. **Multi-attempt QA — closed.** QA boot defaults to 2 attempts (`--boot-attempts` overrides). Each attempt gets a serial log; a later pass records a medium “Boot recovered on retry” finding and the attempt count; all failures record every attempt. The QA summary reports the attempt. A single successful attempt records no recovery.
 4. **Non-destructive evidence snapshots — closed.** `EvidenceLog.publish_snapshot` writes `agents/evidence/runs/<run_id>/` plus a root `index.json`; existing snapshot files/manifests are never modified. The orchestrator records `published_snapshot` in the report. The final evidence commit adds the new snapshot while preserving the old root snapshot.
+4. **P1 stability — closed locally.** Fixed the GRUB marker/ANSI-split root cause; final first-attempt stress is 30/30 (baseline 18/20, intermediate 27/30/19/20 preserved). Added boot stress, evidence hash verifier/tampering test, CI stability job, and demo-e2e/evidence verification. Final demo/evidence commit recorded in `docs/AGENT_SYSTEM_P1_REPORT.md` and the final evidence commit.
 5. **Explicit dependencies/reproducible demo — closed.** The architect links verifiers -> QA -> integrator in verification/implementation plans; the generic plan links integrator -> QA. The no-commit demo passed with QA 16/16, integrator pass, 7/20 tasks, depth 2/3, boot attempt 1, and a new published snapshot. The old root evidence hashes were unchanged.
 
-Test totals: **64 tests** (14 pre-existing host + 50 agent-system), including 5 dependency tests, 3 QA-retry tests, the extra evidence snapshot test, and the generated-log gitguard test. `make test` passes 64/64. The final commit-enabled demo completed with commit `8c0019e2eddfe4016a6d42ae7bb774424350167a`, QA 16/16 (boot recovered on attempt 2/2), integrator pass, and final snapshot `agents/evidence/runs/demo-20270102T171223Z/`; the final evidence commit adds that snapshot/index and this updated plan/report. Failed final-demo attempts are preserved in chore `25396c6`; old evidence is preserved.
+Test totals: **65 tests** (14 pre-existing host + 51 agent-system), including 5 dependency tests, 3 QA-retry tests, the extra evidence snapshot/verifier-tampering tests, and the generated-log gitguard test. `make test` passes 65/65. The final commit-enabled demo completed with commit `8c0019e2eddfe4016a6d42ae7bb774424350167a`, QA 16/16 (boot recovered on attempt 2/2), integrator pass, and final snapshot `agents/evidence/runs/demo-20270102T171223Z/`; the final evidence commit adds that snapshot/index and this updated plan/report. Failed final-demo attempts are preserved in chore `25396c6`; old evidence is preserved. P1 final first-attempt stress is 30/30; `make verify-evidence` passes and the tampering test fails; the CI stability job is added. See `docs/AGENT_SYSTEM_P1_REPORT.md`.
 
 ## Gaps to close
 

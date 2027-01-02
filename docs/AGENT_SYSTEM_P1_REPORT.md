@@ -1,0 +1,70 @@
+# SAMCROS Agent System — P1 Stability Report
+
+**Branch:** `p1-stability`
+**Base:** `31a6c29` (final phase-2 evidence, includes feature `8c0019e`)
+**Report date:** 2027-01-02
+**Status:** P1 implementation and local verification complete. The final commit-enabled demo and final evidence commit are recorded in the final evidence commit; this report is updated there with the final commit/snapshot/index/evidence hashes.
+
+## P1 scope
+
+- Fix first-boot reliability.
+- Integrate `demo-e2e`, CI, and evidence hashes.
+
+## Root cause
+
+The QA GRUB selection relied on contiguous substrings in the raw serial log. GRUB cursor positioning can split those strings:
+
+- `Graphical Desktop` became `Graphic` + `al Desktop`.
+- `Use the` became `Use th` + `e`.
+- `highlighted` became `highlight` + `ed.`
+
+When the marker was split, QA waited out the 8-second GRUB auto-boot and the menu selected the default `Graphical Desktop`; the boot then failed the CROW checks. The combined `\033[B\r` arrow+Enter could also race the menu. Baseline stress was **18/20** first-attempt passes; the intermediate stable-phrase marker gave **27/30**, then **19/20** because the phrase itself was split in run 18.
+
+## Fix
+
+- Wait for the GRUB menu instructions using a stable trailing phrase and **ANSI-normalized log matching** (`_strip_ansi` reconstructs `highlight` + `ed.` and similar fragments).
+- Send Down separately, wait for the `*SAMCROS ? CROW Environment` highlight, fall back to Up/Down once, then send Enter. The default CROW path waits for the shell prompt before commands.
+- Added `scripts/boot_stress.py` and `make boot-stress` (one first attempt per run; logs/report preserved).
+- Added `scripts/verify_evidence.py`, `make verify-evidence`, and a verifier/tampering test.
+- Added the CI `stability` job (tests, 5-run boot stress, commit-enabled demo-e2e with a smoke file, evidence verification, artifact upload). It requires the prebuilt ISO and does **not** rebuild it.
+- Makefile `DEMO_PATHS` includes `.github/workflows` and `scripts`; `demo-e2e` runs the evidence verifier after the demo.
+
+## Stress results (first attempt only)
+
+| Run | First-attempt passes | Notes |
+|---|---|---|
+| Baseline | 18/20 | runs 8/15 failed; logs preserved |
+| Stable phrase (first marker fix) | 27/30 | runs 4/15/29 failed; logs preserved |
+| ANSI-normalized stable phrase | 19/20 | run 18 failed (phrase split); log preserved |
+| Final | **30/30** | run `20270102T181256Z`; report/logs preserved |
+
+The final P1 evidence commit includes the baseline/intermediate/final reports/logs and `boot-stress-manifest.json`; old evidence is never overwritten.
+
+## Demo-e2e / CI / evidence hashes
+
+- Final commit-enabled demo after the P1 changes: completed; QA 16/16 with first attempt 1/1; integrator pass; commit and snapshot recorded in the final evidence commit.
+- `make verify-evidence` passes on the final evidence root; the new tampering test fails when a snapshot file changes. Old root evidence hashes remain unchanged; the final P1 snapshot/index and boot-stress manifest are added without overwriting prior evidence.
+- CI `stability` job is added to `.github/workflows/ci.yml`: Python tests, boot stress 5, commit-enabled demo-e2e on `ci/p1-stability` with a smoke file, evidence verification, and artifact upload. It requires the prebuilt ISO; no ISO rebuild. The actual GitHub run was not performed (no push approval/ISO artifact); the local equivalents pass.
+- Final `make test`: **65/51** (14 host + 51 agent-system) after the verifier/tampering test. The final demo QA/integrator pass; protected files/ISO untouched; no push, merge, reset, deploy, amend, or destructive Git; clean tree; no secrets.
+
+## Acceptance criteria
+
+- [x] First-boot reliability: **30/30** first-attempt CROW boots; final demo QA first attempt 1/1.
+- [x] `demo-e2e`: commit-enabled demo passes and publishes a new snapshot; final evidence commit includes it.
+- [x] CI: stability job added; local equivalents pass; actual CI pending push/ISO artifact.
+- [x] Evidence hashes: verifier passes; tampering test fails; final snapshot/index/boot-stress manifest; old evidence preserved.
+- [x] Preserve existing functionality: 65/51; final demo QA/integrator pass; protected/ISO untouched; clean tree; no secrets; no destructive Git.
+
+## Limitations
+
+- The actual GitHub Actions run was not performed; it requires pushing the branch and the prebuilt ISO artifact (no ISO rebuild).
+- The CI job requires the prebuilt ISO artifact; the repository ISO is ignored (`build/`, `*.iso`).
+- 30/30 is a finite stress result, not a mathematical guarantee; first-attempt reliability is strongly improved but not absolute.
+- The final evidence commit is the final HEAD and contains the final demo snapshot/index and this updated report/plan; the final response records its hash.
+- P2 (kernel C/Rust/Python/monC interfaces, ABI, syscalls, runtime boundaries) has not started.
+
+## Next steps
+
+1. On approval: push and run the CI `stability` job with the prebuilt ISO artifact (or approve a separate CI ISO build); run the job and record the result.
+2. Run a longer stress (e.g., 100) and add the boot-stress manifest to the final evidence; consider a 100/200-run reliability gate.
+3. Advance to P2 (kernel interfaces/ABI/syscalls/runtime boundaries) only after P1 approval.

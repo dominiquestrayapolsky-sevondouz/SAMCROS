@@ -8,7 +8,7 @@ AS ?= as
 LD ?= ld
 PYTHON ?= python3
 
-DEMO_PATHS := Makefile .gitignore agents tests README.md CHANGELOG.md docs/AGENT_SYSTEM.md docs/AGENT_SYSTEM_STARTUP.md docs/AGENT_SYSTEM_HANDOVER.md docs/AGENT_SYSTEM_NEXT_PLAN.md docs/AGENT_SYSTEM_PHASE_REPORT.md docs/BUILD_STATUS.md
+DEMO_PATHS := Makefile .gitignore agents scripts tests README.md CHANGELOG.md .github/workflows docs/AGENT_SYSTEM.md docs/AGENT_SYSTEM_STARTUP.md docs/AGENT_SYSTEM_HANDOVER.md docs/AGENT_SYSTEM_NEXT_PLAN.md docs/AGENT_SYSTEM_PHASE_REPORT.md docs/AGENT_SYSTEM_P1_REPORT.md docs/BUILD_STATUS.md
 
 CFLAGS := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
           -fno-builtin -fno-asynchronous-unwind-tables -fno-unwind-tables \
@@ -16,7 +16,7 @@ CFLAGS := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
 ASFLAGS := --32
 LDFLAGS := -m elf_i386 -T kernel/linker.ld -nostdlib
 
-.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check pmm-test heap-test demo-e2e
+.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check pmm-test heap-test demo-e2e boot-stress verify-evidence
 all: iso
 
 $(BUILD):
@@ -90,10 +90,25 @@ native-monc-test:
 test: version-check pmm-test heap-test
 	$(PYTHON) -m unittest discover -s tests -v
 
+BRANCH ?= feat/agent-system
+
 .PHONY: demo-e2e
 
 demo-e2e:
-	$(PYTHON) -m agents demo --branch feat/agent-system --paths $(DEMO_PATHS)
+	$(PYTHON) -m agents demo --branch $(BRANCH) --paths $(DEMO_PATHS)
+	$(PYTHON) scripts/verify_evidence.py
+
+BOOT_STRESS_RUNS ?= 10
+
+.PHONY: boot-stress
+
+boot-stress:
+	$(PYTHON) scripts/boot_stress.py --runs $(BOOT_STRESS_RUNS)
+
+.PHONY: verify-evidence
+
+verify-evidence:
+	$(PYTHON) scripts/verify_evidence.py
 
 version-check:
 	$(PYTHON) scripts/check_version.py

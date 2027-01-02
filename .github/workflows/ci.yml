@@ -51,3 +51,47 @@ jobs:
         run: cargo test --manifest-path crates/monc-core/Cargo.toml --locked
       - name: Run ABI smoke test
         run: make monc-abi-test
+
+  stability:
+    name: First-boot stress, demo-e2e, evidence hashes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86
+      - name: Require known-good ISO (no rebuild)
+        run: |
+          test -f build/samcros-genesis-v0.5.iso || {
+            echo "Missing build/samcros-genesis-v0.5.iso; CI must use the prebuilt known-good ISO artifact, not rebuild it.";
+            exit 1;
+          }
+      - name: Run regression tests
+        run: make test
+      - name: First-boot stress (5 runs)
+        run: make boot-stress BOOT_STRESS_RUNS=5
+      - name: Configure git
+        run: |
+          git config user.name "SAMCROS CI"
+          git config user.email "ci@example.invalid"
+      - name: Create CI branch
+        run: git checkout -B ci/p1-stability
+      - name: Demo e2e with commit
+        run: |
+          printf 'ci smoke\n' > agents/ci-smoke.txt
+          make demo-e2e BRANCH=ci/p1-stability
+      - name: Verify evidence hashes
+        run: make verify-evidence
+      - name: Upload evidence and stress logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: p1-stability-evidence
+          path: |
+            agents/evidence/runs/**
+            agents/evidence/index.json
+            agents/evidence/boot-stress-manifest.json
+            agents/state/boot-stress/**

@@ -13,6 +13,22 @@ from ..util import secret_findings, sha256_file
 from .base import Agent
 
 
+ANSI_ESCAPE_RE = re.compile(
+    r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[@-_])"
+)
+
+
+def _strip_ansi(text: str) -> str:
+    """Remove escape sequences but keep printable fragments.
+
+    GRUB writes the menu with cursor-positioning escapes, which can split a
+    phrase in the raw log ("highlight" + ESC + "ed."). Stripping the escapes
+    reconstructs the logical text for marker matching.
+    """
+
+    return ANSI_ESCAPE_RE.sub("", text)
+
+
 class QAAgent(Agent):
     name = "qa"
     role = "Runs the suite independently, boots the CROW profile headless, checks timers/faults/heap, and produces the review gate."
@@ -181,8 +197,10 @@ class QAAgent(Agent):
         def wait_for(marker: str, limit: float) -> bool:
             deadline = time.monotonic() + limit
             while time.monotonic() < deadline:
-                if log_path.exists() and marker in log_path.read_text(encoding="utf-8", errors="replace"):
-                    return True
+                if log_path.exists():
+                    text = log_path.read_text(encoding="utf-8", errors="replace")
+                    if marker in text or marker in _strip_ansi(text):
+                        return True
                 if process.poll() is not None:
                     return False
                 time.sleep(0.2)
@@ -199,13 +217,29 @@ class QAAgent(Agent):
             return True
 
         try:
-            wait_for("Graphical Desktop", 15)
+            # Wait for the GRUB menu instructions. The entry title and the
+            # start of the instruction line can be split by cursor positioning
+            # ("Graphic" + "al Desktop", "Use th" + "e"), so use the stable
+            # trailing phrase, which stays intact in the log.
+            wait_for("which entry is highlighted", 15)
             # The repo defaults to the desktop entry (index 0); select CROW
-            # explicitly. GRUB may not accept input immediately when the menu
-            # first renders, so let the menu settle before sending the selection.
+            # explicitly. Send the arrow key separately and wait for the CROW
+            # highlight before Enter so the default is never selected by a
+            # racing Enter. The menu auto-timeout is 8s; keep this fast.
             if not self._crow_is_default():
-                time.sleep(2.5)
-                send("\033[B\r", "crow>", 30)
+                time.sleep(0.5)
+                send("\033[B", None, 2)
+                if not wait_for("*SAMCROS ? CROW Environment", 3):
+                    # A lost arrow key should not silently boot the desktop.
+                    # Move back up and down once, then wait for the highlight.
+                    send("\033[A", None, 1)
+                    send("\033[B", None, 1)
+                    wait_for("*SAMCROS ? CROW Environment", 3)
+                send("\r", "crow>", 30)
+            else:
+                # Default CROW: let the menu boot and the shell prompt settle
+                # before sending commands.
+                wait_for("crow>", 20)
             send("ticks\r", None, 5)
             time.sleep(2.5)
             send("ticks\r", None, 5)

@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agents.evidence import EvidenceLog
+from agents.evidence import EvidenceLog, verify_evidence
 from agents.models import Check, CommandResult, Finding, Review
 from agents.util import redact, secret_findings, sha256_file
 
@@ -150,6 +150,36 @@ class EvidenceLogTests(unittest.TestCase):
             self.assertTrue((root / "runs" / "run-2" / "report.json").is_file())
             index = json.loads((root / "index.json").read_text(encoding="utf-8"))
             self.assertEqual(len(index["snapshots"]), 2)
+
+    def test_verify_evidence_accepts_and_detects_tampering(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "agents" / "evidence"
+            log = EvidenceLog(Path(tmp) / "run")
+            log.command(
+                "task-1",
+                "qa",
+                CommandResult(
+                    argv=["make", "test"],
+                    returncode=0,
+                    duration_s=1.0,
+                    stdout="ok",
+                    stderr="",
+                    artifact=None,
+                    ok=True,
+                ),
+                summary="verifiable snapshot",
+            )
+            log.publish_snapshot(root, "run-1", {"status": "completed"})
+
+            report = verify_evidence(root)
+            self.assertTrue(report["ok"], report["errors"])
+            self.assertGreater(report["checked_files"], 0)
+
+            target = root / "runs" / "run-1" / "report.json"
+            target.write_text(target.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+            report = verify_evidence(root)
+            self.assertFalse(report["ok"])
+            self.assertTrue(any("hash mismatch" in error for error in report["errors"]))
 
     def test_sha256_file(self):
         with tempfile.TemporaryDirectory() as tmp:
