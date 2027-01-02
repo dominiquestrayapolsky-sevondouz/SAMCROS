@@ -20,6 +20,7 @@ from .util import read_json, utc_now, write_json
 
 DEFAULT_BRANCH = "feat/agent-system"
 DEFAULT_PATHS = [
+    ".gitignore",
     "agents",
     "tests",
     "docs/AGENT_SYSTEM.md",

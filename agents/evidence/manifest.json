@@ -1,14 +1,14 @@
 {
   "files": {
     "evidence.jsonl": {
-      "bytes": 17888,
-      "sha256": "0f707466c187db86d954f3717aedceb0d30daaeef10256f005efa041cbb342e2"
+      "bytes": 29664,
+      "sha256": "c086d97300a7a409123d82964d29f7a7d5559442b9771161e5f16d67a1f70a72"
     },
     "report.json": {
-      "bytes": 18361,
-      "sha256": "0aca4510fdc1299235787f954e71927f08c303ea2a7b41f0e38172ed28e74cd6"
+      "bytes": 17303,
+      "sha256": "422d9c06f074966de3e5d39ed5acb3b5b837f57a89ec1912c746425d021eda37"
     }
   },
-  "run_dir": "/root/projects/SAMCROS/agents/state/runs/smoke-2",
+  "run_dir": "/root/projects/SAMCROS/agents/state/runs/smoke-3",
   "schema": "samcros-agent-system/1"
 }

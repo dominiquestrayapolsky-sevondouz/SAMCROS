@@ -150,6 +150,7 @@ class Orchestrator:
         while any(task.id == task_id for task in ctx.tasks):
             suffix += 1
             task_id = f"{base}-{suffix}"
+        self.budget.add_task(task_id, parent_task.id, depth)
         return Task(
             id=task_id,
             goal=node.goal,
@@ -187,7 +188,7 @@ class Orchestrator:
                 self.log.note(task.id, task.agent, "agent exception", error=str(exc))
             task.result = result
             ctx.results[task.id] = result
-            self._store_review(task, result)
+            self._store_review(task, result, ctx)
             if result.status != "fail":
                 task.status = "succeeded"
                 task.finished_at = utc_now()
@@ -211,11 +212,13 @@ class Orchestrator:
                 continue
             return
 
-    def _store_review(self, task: Task, result: AgentResult) -> None:
+    def _store_review(self, task: Task, result: AgentResult, ctx: RunContext) -> None:
         review_data = result.data.get("review")
         if isinstance(review_data, dict):
             try:
-                self.context_reviews[task.agent] = review_from_dict(review_data)
+                review = review_from_dict(review_data)
+                self.context_reviews[task.agent] = review
+                ctx.reviews[task.agent] = review
             except Exception:
                 pass
 

@@ -1,58 +1,54 @@
 {
   "branch": "feat/agent-system",
   "budget": {
-    "children": {},
+    "children": {
+      "root": 5,
+      "root-qa-142dc6": 1
+    },
     "max_children": 5,
     "max_depth": 3,
-    "max_depth_seen": 0,
+    "max_depth_seen": 2,
     "max_retries": 2,
     "max_tasks": 20,
     "retries": {
-      "root-kernel-3eb7f8": 2,
-      "root-qa-2ebaa9-integrator-36d791": 2
+      "root-qa-142dc6-integrator-4b8c3b": 2
     },
-    "tasks": 1
+    "tasks": 7
   },
   "changed_files": [
-    "agents/state/runs/smoke-2/artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-make.log",
-    "agents/state/runs/smoke-2/artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-python3.log",
-    "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903508-monc-root-monc-49ac16-make.log",
-    "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903510-monc-root-monc-49ac16-make.log",
-    "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903512-monc-root-monc-49ac16-python3.log",
-    "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903513-qa-root-qa-2ebaa9-make.log",
-    "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903514-qa-root-qa-2ebaa9-make.log",
-    "agents/state/runs/smoke-2/evidence.jsonl",
-    "agents/state/runs/smoke-2/artifacts/changed-files.txt",
-    "agents/state/runs/smoke-2/artifacts/integrator.patch",
-    "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903515-qa-root-qa-2ebaa9-make.log"
+    ".gitignore",
+    "agents/agents/monc.py",
+    "agents/cli.py",
+    "agents/orchestrator.py"
   ],
   "commit": null,
-  "created_at": "2027-01-02T15:25:18Z",
+  "created_at": "2027-01-02T15:28:02Z",
   "evidence_files": [
     "evidence.jsonl",
     "report.json",
     "report.md",
     "artifacts/changed-files.txt",
     "artifacts/integrator.patch",
-    "artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-make.log",
-    "artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-python3.log",
-    "artifacts/root-monc-49ac16/1798903507-monc-root-monc-49ac16-make.log",
-    "artifacts/root-monc-49ac16/1798903508-monc-root-monc-49ac16-make.log",
-    "artifacts/root-monc-49ac16/1798903510-monc-root-monc-49ac16-make.log",
-    "artifacts/root-monc-49ac16/1798903512-monc-root-monc-49ac16-python3.log",
-    "artifacts/root-qa-2ebaa9/1798903513-qa-root-qa-2ebaa9-make.log",
-    "artifacts/root-qa-2ebaa9/1798903514-qa-root-qa-2ebaa9-make.log",
-    "artifacts/root-qa-2ebaa9/1798903515-qa-root-qa-2ebaa9-make.log"
+    "artifacts/root-crow-50b4ce/1798903677-crow-root-crow-50b4ce-make.log",
+    "artifacts/root-crow-50b4ce/1798903677-crow-root-crow-50b4ce-python3.log",
+    "artifacts/root-kernel-234c89/1798903673-kernel-root-kernel-234c89-make.log",
+    "artifacts/root-monc-ef6e90/1798903673-monc-root-monc-ef6e90-make.log",
+    "artifacts/root-monc-ef6e90/1798903674-monc-root-monc-ef6e90-make.log",
+    "artifacts/root-monc-ef6e90/1798903676-monc-root-monc-ef6e90-python3.log",
+    "artifacts/root-qa-142dc6/1798903677-qa-root-qa-142dc6-make.log",
+    "artifacts/root-qa-142dc6/1798903678-qa-root-qa-142dc6-make.log",
+    "artifacts/root-qa-142dc6/1798903679-qa-root-qa-142dc6-make.log",
+    "artifacts/root-qa-142dc6/1798903680-qa-root-qa-142dc6-make.log"
   ],
-  "finished_at": "2027-01-02T15:25:18Z",
+  "finished_at": "2027-01-02T15:28:02Z",
   "goal": "Verify the SAMCROS kernel build, monC compatibility, CROW assembler, full test suite, and headless CROW boot; publish evidence and commit the handover on a feature branch.",
-  "head": "0ab7539c4c9ee1e9a371e415abfbd5cfa500a1c0",
+  "head": "c87aa6481832b176324e1fb6d7589b75901d5ca2",
   "integrator_review": {
     "checks": [
       {
-        "detail": "No QA review was recorded; refusing to integrate",
-        "name": "QA review available",
-        "passed": false
+        "detail": "QA verdict: pass - All 6 QA checks passed, including independent suite execution and CROW boot smoke test.",
+        "name": "QA review passed",
+        "passed": true
       },
       {
         "detail": "current branch: feat/agent-system",
@@ -60,9 +56,9 @@
         "passed": true
       },
       {
-        "detail": "all changed files are allow-listed",
+        "detail": "outside allow-list: .gitignore",
         "name": "Changed files within allow-list",
-        "passed": true
+        "passed": false
       },
       {
         "detail": "no secret-like content detected",
@@ -70,12 +66,12 @@
         "passed": true
       },
       {
-        "detail": "/root/projects/SAMCROS/agents/state/runs/smoke-2/evidence.jsonl (15313 bytes)",
+        "detail": "/root/projects/SAMCROS/agents/state/runs/smoke-3/evidence.jsonl (27836 bytes)",
         "name": "Evidence recorded",
         "passed": true
       },
       {
-        "detail": "No commit requested; 11 changed file(s) recorded.",
+        "detail": "No commit requested; 4 changed file(s) recorded.",
         "name": "Commit or explicit no-commit mode",
         "passed": true
       },
@@ -86,7 +82,7 @@
       }
     ],
     "evidence": [],
-    "summary": "1 integrator check(s) failed: QA review available",
+    "summary": "1 integrator check(s) failed: Changed files within allow-list",
     "verdict": "fail"
   },
   "limitations": [
@@ -136,25 +132,18 @@
   "repo": {
     "branch": "feat/agent-system",
     "changed_files": [
-      "agents/state/runs/smoke-2/artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-make.log",
-      "agents/state/runs/smoke-2/artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-python3.log",
-      "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903508-monc-root-monc-49ac16-make.log",
-      "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903510-monc-root-monc-49ac16-make.log",
-      "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903512-monc-root-monc-49ac16-python3.log",
-      "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903513-qa-root-qa-2ebaa9-make.log",
-      "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903514-qa-root-qa-2ebaa9-make.log",
-      "agents/state/runs/smoke-2/evidence.jsonl",
-      "agents/state/runs/smoke-2/artifacts/changed-files.txt",
-      "agents/state/runs/smoke-2/artifacts/integrator.patch",
-      "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903515-qa-root-qa-2ebaa9-make.log"
+      ".gitignore",
+      "agents/agents/monc.py",
+      "agents/cli.py",
+      "agents/orchestrator.py"
     ],
-    "dirty_before": false,
-    "head": "0ab7539c4c9ee1e9a371e415abfbd5cfa500a1c0",
+    "dirty_before": true,
+    "head": "c87aa6481832b176324e1fb6d7589b75901d5ca2",
     "root": "/root/projects/SAMCROS"
   },
   "schema": "samcros-agent-run/1",
   "status": "failed",
-  "task_id": "task-20270102T152507Z-613cfb043c52",
+  "task_id": "task-20270102T152752Z-7f6258267fac",
   "tasks": [
     {
       "agent": "coordinator",
@@ -173,12 +162,12 @@
     },
     {
       "agent": "kernel",
-      "attempts": 3,
-      "command_count": 0,
+      "attempts": 1,
+      "command_count": 2,
       "depth": 1,
-      "error": "too many values to unpack (expected 2)",
-      "evidence_count": 0,
-      "finding_count": 8,
+      "error": null,
+      "evidence_count": 2,
+      "finding_count": 10,
       "findings": [
         {
           "agent": "kernel",
@@ -189,67 +178,81 @@
         },
         {
           "agent": "kernel",
-          "detail": "too many values to unpack (expected 2)",
-          "evidence_ids": [],
-          "severity": "critical",
-          "title": "Agent exception"
-        },
-        {
-          "agent": "kernel",
-          "detail": "kernel raised ValueError: too many values to unpack (expected 2)",
-          "evidence_ids": [],
-          "severity": "medium",
-          "title": "Retry 1/2"
-        },
-        {
-          "agent": "kernel",
-          "detail": "kernel, validate, iso, test, pmm-test, heap-test",
+          "detail": "Found 'CROW shell' in kernel/src/kernel.c",
           "evidence_ids": [],
           "severity": "info",
-          "title": "Kernel build targets discovered"
+          "title": "Kernel source includes CROW shell"
         },
         {
           "agent": "kernel",
-          "detail": "too many values to unpack (expected 2)",
-          "evidence_ids": [],
-          "severity": "critical",
-          "title": "Agent exception"
-        },
-        {
-          "agent": "kernel",
-          "detail": "kernel raised ValueError: too many values to unpack (expected 2)",
-          "evidence_ids": [],
-          "severity": "medium",
-          "title": "Retry 2/2"
-        },
-        {
-          "agent": "kernel",
-          "detail": "kernel, validate, iso, test, pmm-test, heap-test",
+          "detail": "`make kernel` exited 0 in 0.0s",
           "evidence_ids": [],
           "severity": "info",
-          "title": "Kernel build targets discovered"
+          "title": "Kernel build succeeded"
         },
         {
           "agent": "kernel",
-          "detail": "too many values to unpack (expected 2)",
+          "detail": "python3 scripts/validate-kernel.py build/samcros-kernel.elf\nPASS: ELF32 little-endian i386; Multiboot2 header at file offset 0x1000; length 24",
           "evidence_ids": [],
-          "severity": "critical",
-          "title": "Agent exception"
+          "severity": "info",
+          "title": "ELF/Multiboot2 validation passed"
+        },
+        {
+          "agent": "kernel",
+          "detail": "build/samcros-kernel.elf (58136 bytes, sha256 f8a9f51621eb9500...)",
+          "evidence_ids": [],
+          "severity": "info",
+          "title": "Kernel artifact present"
+        },
+        {
+          "agent": "kernel",
+          "detail": "PMM boot wiring is referenced by the source",
+          "evidence_ids": [],
+          "severity": "info",
+          "title": "Kernel foundation observed: PMM boot wiring"
+        },
+        {
+          "agent": "kernel",
+          "detail": "boundary-tag heap is referenced by the source",
+          "evidence_ids": [],
+          "severity": "info",
+          "title": "Kernel foundation observed: boundary-tag heap"
+        },
+        {
+          "agent": "kernel",
+          "detail": "interrupt descriptors is referenced by the source",
+          "evidence_ids": [],
+          "severity": "info",
+          "title": "Kernel foundation observed: interrupt descriptors"
+        },
+        {
+          "agent": "kernel",
+          "detail": "100 Hz PIT is referenced by the source",
+          "evidence_ids": [],
+          "severity": "info",
+          "title": "Kernel foundation observed: 100 Hz PIT"
+        },
+        {
+          "agent": "kernel",
+          "detail": "monC runtime commands is referenced by the source",
+          "evidence_ids": [],
+          "severity": "info",
+          "title": "Kernel foundation observed: monC runtime commands"
         }
       ],
       "goal": "Verify kernel build and ELF/Multiboot2 validation",
-      "id": "root-kernel-3eb7f8",
+      "id": "root-kernel-234c89",
       "max_attempts": 3,
       "parent_id": "root",
-      "status": "failed"
+      "status": "succeeded"
     },
     {
       "agent": "monc",
       "attempts": 1,
-      "command_count": 0,
+      "command_count": 4,
       "depth": 1,
       "error": null,
-      "evidence_count": 0,
+      "evidence_count": 4,
       "finding_count": 7,
       "findings": [
         {
@@ -261,14 +264,14 @@
         },
         {
           "agent": "monc",
-          "detail": "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+          "detail": "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
           "evidence_ids": [],
           "severity": "info",
           "title": "Rust monC core tests"
         },
         {
           "agent": "monc",
-          "detail": "\t-o crates/monc-core/target/monc-abi-smoke",
+          "detail": "-o crates/monc-core/target/monc-abi-smoke",
           "evidence_ids": [],
           "severity": "info",
           "title": "C ABI smoke test"
@@ -303,7 +306,7 @@
         }
       ],
       "goal": "Verify monC Python, Rust, and C ABI compatibility",
-      "id": "root-monc-49ac16",
+      "id": "root-monc-ef6e90",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -311,10 +314,10 @@
     {
       "agent": "crow",
       "attempts": 1,
-      "command_count": 0,
+      "command_count": 2,
       "depth": 1,
       "error": null,
-      "evidence_count": 0,
+      "evidence_count": 2,
       "finding_count": 6,
       "findings": [
         {
@@ -361,7 +364,7 @@
         }
       ],
       "goal": "Verify CROW assembler tests and assemble examples/hello.crow",
-      "id": "root-crow-155e53",
+      "id": "root-crow-50b4ce",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -426,7 +429,7 @@
         }
       ],
       "goal": "Verify build tools, ISO artifact, profiles, and GRUB default",
-      "id": "root-builder-cb675c",
+      "id": "root-builder-e53f31",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -434,14 +437,14 @@
     {
       "agent": "qa",
       "attempts": 1,
-      "command_count": 0,
+      "command_count": 6,
       "depth": 1,
       "error": null,
-      "evidence_count": 0,
+      "evidence_count": 6,
       "finding_count": 0,
       "findings": [],
       "goal": "Run the independent full test suite and CROW boot smoke test",
-      "id": "root-qa-2ebaa9",
+      "id": "root-qa-142dc6",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -457,23 +460,23 @@
       "findings": [
         {
           "agent": "integrator",
-          "detail": "1 integrator check(s) failed: QA review available",
+          "detail": "1 integrator check(s) failed: Changed files within allow-list",
           "evidence_ids": [],
           "severity": "medium",
           "title": "Retry 1/2"
         },
         {
           "agent": "integrator",
-          "detail": "1 integrator check(s) failed: QA review available",
+          "detail": "1 integrator check(s) failed: Changed files within allow-list",
           "evidence_ids": [],
           "severity": "medium",
           "title": "Retry 2/2"
         }
       ],
       "goal": "Review evidence and commit only allow-listed paths on a feature branch",
-      "id": "root-qa-2ebaa9-integrator-36d791",
+      "id": "root-qa-142dc6-integrator-4b8c3b",
       "max_attempts": 3,
-      "parent_id": "root-qa-2ebaa9",
+      "parent_id": "root-qa-142dc6",
       "status": "failed"
     }
   ],
@@ -534,9 +537,6 @@
     }
   ],
   "warnings": [
-    "kernel: critical - Agent exception",
-    "kernel: medium - Retry 1/2",
-    "kernel: medium - Retry 2/2",
     "crow: medium - Kernel-resident CROW VM is not implemented",
     "builder: medium - GRUB default is DESKTOP, not the headless CROW profile",
     "builder: medium - Graphical/desktop framebuffer profile is not headless-verified",

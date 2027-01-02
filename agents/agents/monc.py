@@ -24,7 +24,7 @@ class MonCAgent(Agent):
             result = self.command(task, argv, timeout=300, summary=label)
             results[label] = result.ok
             if result.ok:
-                self.info(task, label, result.stdout.strip().splitlines()[-1] if result.stdout.strip() else "exit 0")
+                self.info(task, label, _result_summary(result))
             else:
                 self.fail(
                     task,
