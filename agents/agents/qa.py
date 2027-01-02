@@ -33,7 +33,7 @@ class QAAgent(Agent):
             ("Heap host tests", ["make", "heap-test"]),
         )
         for label, argv in suite:
-            result = self.command(task.id, argv, timeout=300, summary=f"QA: {label}")
+            result = self.command(task, argv, timeout=300, summary=f"QA: {label}")
             tests.append({"label": label, "argv": argv, "ok": result.ok, "returncode": result.returncode})
             checks.append(Check(label, result.ok, f"exit {result.returncode}" if result.ok else (result.stderr or result.stdout)[:1200]))
 

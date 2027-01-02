@@ -1,0 +1,30 @@
+$ make test
+[exit=0 duration=0.532s]
+python3 scripts/check_version.py
+version ok: 0.5.0
+build/test_pmm
+PMM tests: all checks passed
+build/test_heap
+heap tests: all checks passed
+python3 -m unittest discover -s tests -v
+
+--- stderr ---
+test_basic_program (test_crowasm.CrowAssemblerTests.test_basic_program) ... ok
+test_label_branch (test_crowasm.CrowAssemblerTests.test_label_branch) ... ok
+test_unknown_instruction (test_crowasm.CrowAssemblerTests.test_unknown_instruction) ... ok
+test_reflect_holds (test_monc.MonCTests.test_reflect_holds) ... ok
+test_reject_never_executes (test_monc.MonCTests.test_reject_never_executes) ... ok
+test_unknown_syntax_fails_closed (test_monc.MonCTests.test_unknown_syntax_fails_closed) ... ok
+test_validate (test_monc.MonCTests.test_validate) ... ok
+test_v1_anchor_fixture (test_monc_anchor_fixtures.MonCAnchorFixtureTests.test_v1_anchor_fixture) ... ok
+test_all_26_roots_in_kernel (test_monc_catalogue.MonCCatalogueTests.test_all_26_roots_in_kernel) ... ok
+test_native_discovery_commands (test_monc_catalogue.MonCCatalogueTests.test_native_discovery_commands) ... ok
+test_unresolved_semantics_documented (test_monc_catalogue.MonCCatalogueTests.test_unresolved_semantics_documented) ... ok
+test_fail_closed_anchor (test_native_monc.NativeMonCTests.test_fail_closed_anchor) ... ok
+test_native_command_exists (test_native_monc.NativeMonCTests.test_native_command_exists) ... ok
+test_validation_is_not_authorization (test_native_monc.NativeMonCTests.test_validation_is_not_authorization) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.006s
+
+OK

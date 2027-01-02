@@ -21,7 +21,7 @@ class MonCAgent(Agent):
             ("C ABI smoke test", ["make", "monc-abi-test"]),
         )
         for label, argv in checks:
-            result = self.command(task.id, argv, timeout=300, summary=label)
+            result = self.command(task, argv, timeout=300, summary=label)
             results[label] = result.ok
             if result.ok:
                 self.info(task, label, result.stdout.strip().splitlines()[-1] if result.stdout.strip() else "exit 0")
@@ -35,7 +35,7 @@ class MonCAgent(Agent):
         # Run the reference interpreter on the shipped example and inspect the
         # validation/authorization boundary in the source and tests.
         run = self.command(
-            task.id,
+            task,
             ["python3", "tools/monc.py", "examples/hello.monc"],
             timeout=60,
             summary="Evaluate monC example",
@@ -81,3 +81,11 @@ class MonCAgent(Agent):
             return self.repo.read_text(relative, max_bytes=400_000)
         except (FileNotFoundError, OSError):
             return None
+
+
+def _result_summary(result: Any) -> str:
+    lines = [line.strip() for line in (result.stdout or "").splitlines() if line.strip()]
+    for line in reversed(lines):
+        if "test result:" in line and " 0 passed; 0 failed" not in line:
+            return line
+    return lines[-1] if lines else "exit 0"

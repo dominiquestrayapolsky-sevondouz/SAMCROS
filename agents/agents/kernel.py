@@ -45,7 +45,7 @@ class KernelAgent(Agent):
         )
         kernel_c = self._try_read("kernel/src/kernel.c")
         if kernel_c:
-            for label, needle in (
+            for needle in (
                 "Multiboot2 entry",
                 "GDT/IDT/PIC/PIT",
                 "PMM/heap",
@@ -53,7 +53,7 @@ class KernelAgent(Agent):
                 "monC commands",
             ):
                 if needle.lower() in kernel_c.lower():
-                    self.info(task, f"Kernel source includes {label}", f"Found {needle!r} in kernel/src/kernel.c")
+                    self.info(task, f"Kernel source includes {needle}", f"Found {needle!r} in kernel/src/kernel.c")
         else:
             self.fail(task, "Kernel source missing", "kernel/src/kernel.c was not readable")
 
@@ -61,7 +61,7 @@ class KernelAgent(Agent):
         build_ok = True
         if do_build:
             result = self.command(
-                task.id,
+                task,
                 [
                     "make", "kernel",
                     f"CC={CROSS['CC']}", f"AS={CROSS['AS']}", f"LD={CROSS['LD']}",
@@ -83,7 +83,7 @@ class KernelAgent(Agent):
             validate_args = ["make", "validate"]
             if build_ok:
                 validate_args += [f"CC={CROSS['CC']}", f"AS={CROSS['AS']}", f"LD={CROSS['LD']}"]
-            result = self.command(task.id, validate_args, timeout=180, summary="Validate ELF/Multiboot2")
+            result = self.command(task, validate_args, timeout=180, summary="Validate ELF/Multiboot2")
             if not result.ok:
                 build_ok = False
                 self.fail(

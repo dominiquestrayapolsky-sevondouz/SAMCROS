@@ -1,0 +1,57 @@
+diff --git a/agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903514-qa-root-qa-2ebaa9-make.log b/agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903514-qa-root-qa-2ebaa9-make.log
+index 1e53eee..0a3f3ee 100644
+--- a/agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903514-qa-root-qa-2ebaa9-make.log
++++ b/agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903514-qa-root-qa-2ebaa9-make.log
+@@ -1,28 +1,12 @@
+-$ make monc-rust-test
+-[exit=0 duration=0.329s]
+-cargo test --manifest-path crates/monc-core/Cargo.toml --locked
+-
+-running 10 tests
+-test tests::catalogue_contains_all_26_roots ... ok
+-test tests::catalogue_preserves_all_v1_root_names ... ok
+-test tests::completion_returns_prefix_matches ... ok
+-test tests::established_anchor_decisions_are_recognized ... ok
+-test tests::reflection_holds ... ok
+-test tests::rejection_stops_progress ... ok
+-test tests::root_lookup_is_case_insensitive ... ok
+-test tests::shared_v1_anchor_fixture_matches_rust_engine ... ok
+-test tests::unsupported_anchor_forms_fail_closed ... ok
+-test tests::validation_never_grants_authorization ... ok
+-
+-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+-
+-
+-running 0 tests
+-
+-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+-
++$ make monc-abi-test
++[exit=0 duration=0.695s]
++cargo build --manifest-path crates/monc-core/Cargo.toml
++gcc -std=c11 -Wall -Wextra -Werror \
++	-Icrates/monc-core/include \
++	tests/abi/monc_abi_smoke.c \
++	crates/monc-core/target/debug/libmonc_core.a \
++	-ldl -lpthread -lm \
++	-o crates/monc-core/target/monc-abi-smoke
+ 
+ --- stderr ---
+-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+-     Running unittests src/lib.rs (crates/monc-core/target/debug/deps/monc_core-ed705bbb546618fc)
+-   Doc-tests monc_core
++    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+diff --git a/agents/state/runs/smoke-2/evidence.jsonl b/agents/state/runs/smoke-2/evidence.jsonl
+index 15c1912..db70660 100644
+--- a/agents/state/runs/smoke-2/evidence.jsonl
++++ b/agents/state/runs/smoke-2/evidence.jsonl
+@@ -26,3 +26,9 @@
+ {"agent": "builder", "data": {"evidence_ids": [], "severity": "info"}, "detail": "build/samcros-genesis-v0.5.iso (10416128 bytes, sha256 b36c001ce11c4f83...)", "id": "ev-4bc8ee10f94d4f92", "kind": "finding", "schema": "samcros-agent-system/1", "summary": "info: Existing ISO artifact found", "task_id": "root-builder-cb675c", "ts": "2027-01-02T15:25:13Z"}
+ {"agent": "builder", "data": {"evidence_ids": [], "severity": "info"}, "detail": "build/samcros-genesis-v0.5.iso (10416128 bytes, sha256 b36c001ce11c4f834d1e3018d9e3a0e0818a9dbb3c7654a7736128c1aecb3576)", "id": "ev-14d299682cd94cce", "kind": "finding", "schema": "samcros-agent-system/1", "summary": "info: Current ISO digest", "task_id": "root-builder-cb675c", "ts": "2027-01-02T15:25:13Z"}
+ {"agent": "builder", "data": {"evidence_ids": [], "severity": "medium"}, "detail": "The GRUB desktop entry may start, but a framebuffer/compositor is not implemented and -nographic has no display. CROW is the verified serial profile.", "id": "ev-f0c8d81a355141db", "kind": "finding", "schema": "samcros-agent-system/1", "summary": "medium: Graphical/desktop framebuffer profile is not headless-verified", "task_id": "root-builder-cb675c", "ts": "2027-01-02T15:25:13Z"}
++{"agent": "integrator", "data": {"checks": [{"detail": "No QA review was recorded; refusing to integrate", "name": "QA review available", "passed": false}, {"detail": "current branch: feat/agent-system", "name": "Feature branch, not protected", "passed": true}, {"detail": "all changed files are allow-listed", "name": "Changed files within allow-list", "passed": true}, {"detail": "no secret-like content detected", "name": "No secrets in worktree or diff", "passed": true}, {"detail": "/root/projects/SAMCROS/agents/state/runs/smoke-2/evidence.jsonl (9684 bytes)", "name": "Evidence recorded", "passed": true}, {"detail": "No commit requested; 9 changed file(s) recorded.", "name": "Commit or explicit no-commit mode", "passed": true}, {"detail": "The integrator only stages explicit paths and commits; merge/push/deploy/amend are forbidden by the git guard", "name": "No merge/push/deploy/amend", "passed": true}], "verdict": "fail"}, "id": "ev-e032cad5724049a6", "kind": "review", "schema": "samcros-agent-system/1", "summary": "1 integrator check(s) failed: QA review available", "task_id": "root-qa-2ebaa9-integrator-36d791", "ts": "2027-01-02T15:25:16Z"}
++{"agent": "integrator", "data": {"apply_commit": false, "changed_files": ["agents/state/runs/smoke-2/artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-make.log", "agents/state/runs/smoke-2/artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-python3.log", "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903508-monc-root-monc-49ac16-make.log", "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903510-monc-root-monc-49ac16-make.log", "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903512-monc-root-monc-49ac16-python3.log", "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903513-qa-root-qa-2ebaa9-make.log", "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903514-qa-root-qa-2ebaa9-make.log", "agents/state/runs/smoke-2/evidence.jsonl", "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903515-qa-root-qa-2ebaa9-make.log"], "commit": null, "outside_allow_list": [], "paths": ["agents", "tests", "docs/AGENT_SYSTEM.md", "docs/AGENT_SYSTEM_STARTUP.md", "README.md", "docs/BUILD_STATUS.md"], "verdict": "fail"}, "id": "ev-c41df10649684d23", "kind": "note", "schema": "samcros-agent-system/1", "summary": "1 integrator check(s) failed: QA review available", "task_id": "root-qa-2ebaa9-integrator-36d791", "ts": "2027-01-02T15:25:16Z"}
++{"agent": "integrator", "data": {"attempt": 1, "reason": "1 integrator check(s) failed: QA review available"}, "id": "ev-5c8682af40d84311", "kind": "note", "schema": "samcros-agent-system/1", "summary": "retrying task", "task_id": "root-qa-2ebaa9-integrator-36d791", "ts": "2027-01-02T15:25:16Z"}
++{"agent": "integrator", "data": {"checks": [{"detail": "No QA review was recorded; refusing to integrate", "name": "QA review available", "passed": false}, {"detail": "current branch: feat/agent-system", "name": "Feature branch, not protected", "passed": true}, {"detail": "all changed files are allow-listed", "name": "Changed files within allow-list", "passed": true}, {"detail": "no secret-like content detected", "name": "No secrets in worktree or diff", "passed": true}, {"detail": "/root/projects/SAMCROS/agents/state/runs/smoke-2/evidence.jsonl (12441 bytes)", "name": "Evidence recorded", "passed": true}, {"detail": "No commit requested; 11 changed file(s) recorded.", "name": "Commit or explicit no-commit mode", "passed": true}, {"detail": "The integrator only stages explicit paths and commits; merge/push/deploy/amend are forbidden by the git guard", "name": "No merge/push/deploy/amend", "passed": true}], "verdict": "fail"}, "id": "ev-a4cd63a2f7674f0c", "kind": "review", "schema": "samcros-agent-system/1", "summary": "1 integrator check(s) failed: QA review available", "task_id": "root-qa-2ebaa9-integrator-36d791", "ts": "2027-01-02T15:25:16Z"}
++{"agent": "integrator", "data": {"apply_commit": false, "changed_files": ["agents/state/runs/smoke-2/artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-make.log", "agents/state/runs/smoke-2/artifacts/root-crow-155e53/1798903513-crow-root-crow-155e53-python3.log", "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903508-monc-root-monc-49ac16-make.log", "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903510-monc-root-monc-49ac16-make.log", "agents/state/runs/smoke-2/artifacts/root-monc-49ac16/1798903512-monc-root-monc-49ac16-python3.log", "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903513-qa-root-qa-2ebaa9-make.log", "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903514-qa-root-qa-2ebaa9-make.log", "agents/state/runs/smoke-2/evidence.jsonl", "agents/state/runs/smoke-2/artifacts/changed-files.txt", "agents/state/runs/smoke-2/artifacts/integrator.patch", "agents/state/runs/smoke-2/artifacts/root-qa-2ebaa9/1798903515-qa-root-qa-2ebaa9-make.log"], "commit": null, "outside_allow_list": [], "paths": ["agents", "tests", "docs/AGENT_SYSTEM.md", "docs/AGENT_SYSTEM_STARTUP.md", "README.md", "docs/BUILD_STATUS.md"], "verdict": "fail"}, "id": "ev-725ff956bfcc4b49", "kind": "note", "schema": "samcros-agent-system/1", "summary": "1 integrator check(s) failed: QA review available", "task_id": "root-qa-2ebaa9-integrator-36d791", "ts": "2027-01-02T15:25:16Z"}
++{"agent": "integrator", "data": {"attempt": 2, "reason": "1 integrator check(s) failed: QA review available"}, "id": "ev-e048195bbcc24395", "kind": "note", "schema": "samcros-agent-system/1", "summary": "retrying task", "task_id": "root-qa-2ebaa9-integrator-36d791", "ts": "2027-01-02T15:25:16Z"}

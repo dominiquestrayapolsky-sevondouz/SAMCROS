@@ -16,7 +16,7 @@ class CrowAgent(Agent):
     def run(self, task: Any, context: Any) -> AgentResult:
         results = {}
 
-        test = self.command(task.id, ["make", "crow-test"], timeout=180, summary="CROW assembler tests")
+        test = self.command(task, ["make", "crow-test"], timeout=180, summary="CROW assembler tests")
         results["assembler tests"] = test.ok
         if test.ok:
             self.info(task, "CROW assembler tests passed", test.stdout.strip().splitlines()[-1] if test.stdout.strip() else "exit 0")
@@ -24,7 +24,7 @@ class CrowAgent(Agent):
             self.fail(task, "CROW assembler tests failed", (test.stderr or test.stdout).strip()[:1600])
 
         assembly = self.command(
-            task.id,
+            task,
             [
                 "python3", "tools/crowasm.py", "examples/hello.crow",
                 "-o", "build/hello.crow.bin",

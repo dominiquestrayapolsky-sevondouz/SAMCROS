@@ -99,7 +99,7 @@ class BuilderAgent(Agent):
             else:
                 self.info(task, "No existing ISO to back up", "Rebuild will create a fresh artifact")
             result = self.command(
-                task.id,
+                task,
                 ["make", "iso", f"CC={CROSS['CC']}", f"AS={CROSS['AS']}", f"LD={CROSS['LD']}"],
                 timeout=300,
                 summary="Build bootable ISO",

@@ -1,0 +1,14 @@
+{
+  "files": {
+    "evidence.jsonl": {
+      "bytes": 17888,
+      "sha256": "0f707466c187db86d954f3717aedceb0d30daaeef10256f005efa041cbb342e2"
+    },
+    "report.json": {
+      "bytes": 18361,
+      "sha256": "0aca4510fdc1299235787f954e71927f08c303ea2a7b41f0e38172ed28e74cd6"
+    }
+  },
+  "run_dir": "/root/projects/SAMCROS/agents/state/runs/smoke-2",
+  "schema": "samcros-agent-system/1"
+}

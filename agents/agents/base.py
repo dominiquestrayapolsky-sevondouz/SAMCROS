@@ -43,7 +43,7 @@ class Agent:
 
     def command(
         self,
-        task_id: str,
+        task: Any,
         argv: Sequence[str],
         *,
         timeout: int | None = None,
@@ -64,9 +64,10 @@ class Agent:
             argv_list,
             cwd=self.repo.root,
             timeout=timeout or self.default_timeout,
-            artifact_dir=self._artifact_dir(task_id),
-            label=f"{self.name}-{task_id}",
+            artifact_dir=self._artifact_dir(task.id),
+            label=f"{self.name}-{task.id}",
         )
+        self.log_command(task, result, summary=summary)
         return result
 
     def log_command(

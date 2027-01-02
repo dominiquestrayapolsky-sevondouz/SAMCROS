@@ -1,0 +1,6 @@
+$ make heap-test
+[exit=0 duration=0.043s]
+build/test_heap
+heap tests: all checks passed
+
+--- stderr ---
