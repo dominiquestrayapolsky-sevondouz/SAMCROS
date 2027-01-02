@@ -53,6 +53,10 @@ class Plan:
     def by_id(self) -> dict[str, PlanNode]:
         return {node.id: node for node in self.nodes()}
 
+    @property
+    def stats(self) -> dict:
+        return plan_stats(self)
+
     def to_dict(self) -> dict:
         def node_dict(node: PlanNode) -> dict:
             return {

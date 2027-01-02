@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from ..budget import RunBudget
-from ..models import AgentResult
+from ..models import AgentResult, Finding
 from ..plan import Plan, PlanNode
 from ..repo import Repository
 from .base import Agent
@@ -30,12 +30,6 @@ class ArchitectAgent(Agent):
     def run(self, task: Any, context: Any) -> AgentResult:
         budget = context.budget
         plan = self.plan(task, budget, self.repo)
-        # Planning itself is evidence: record the tree and the limits it respects.
-        task.findings.append(
-            type("Finding", (), {})()  # placeholder replaced below
-        ) if False else None
-        from ..models import Finding
-
         task.findings.append(
             Finding(
                 agent=self.name,
