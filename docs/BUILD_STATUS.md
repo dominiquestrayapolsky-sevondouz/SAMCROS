@@ -82,3 +82,5 @@ See [AGENT_SYSTEM.md](AGENT_SYSTEM.md) and [AGENT_SYSTEM_STARTUP.md](AGENT_SYSTE
 - Add a release record per tag: tool versions, source commit, artifact digests, and test output.
 - Verify boot on the declared Raspberry Pi / physical hardware target.
 - Keep Python, Rust, and kernel jobs separate so failures point at one layer.
+- Make the QA CROW boot pass on the first attempt (currently a first-attempt failure can be retried within budget).
+- Add the commit-enabled demo/evidence manifest and the 39 agent-system tests to CI with recorded artifact digests.
