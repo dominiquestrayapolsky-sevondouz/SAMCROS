@@ -17,6 +17,19 @@ from .util import run_command, safe_name, sanitize_env, secret_findings
 
 PROTECTED_BRANCHES = {"main", "master", "release", "stable"}
 BRANCH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
+
+
+def normalize_repo_path(path: str) -> str:
+    """Normalize a repo-relative path without stripping leading dots.
+
+    ``.gitignore`` and other dotfiles are valid paths; only a leading ``./``
+    should be removed.
+    """
+
+    normalized = str(path).strip()
+    while normalized.startswith("./"):
+        normalized = normalized[2:]
+    return normalized
 READ_ONLY_GIT = {
     "status",
     "diff",
@@ -137,11 +150,12 @@ class GitGuard:
         return [line for line in self.git_output(["diff", "--cached", "--name-only"]).splitlines() if line]
 
     def _is_allowed(self, path: str, allowed: Iterable[str]) -> bool:
+        path = normalize_repo_path(path)
         for root in allowed:
-            root = root.strip("/")
+            root = normalize_repo_path(root).rstrip("/")
             if not root:
                 continue
-            if path == root or path.startswith(root.rstrip("/") + "/"):
+            if path == root or path.startswith(root + "/"):
                 return True
         return False
 
@@ -167,7 +181,7 @@ class GitGuard:
 
         branch = self.branch()
         assert_safe_branch(branch)
-        clean_paths = [str(p).strip().lstrip("./") for p in paths if str(p).strip()]
+        clean_paths = [normalize_repo_path(p) for p in paths if str(p).strip()]
         if not clean_paths:
             raise SafetyViolation("no paths supplied for commit")
         for path in clean_paths:

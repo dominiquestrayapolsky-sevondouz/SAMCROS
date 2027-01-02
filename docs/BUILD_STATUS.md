@@ -17,7 +17,7 @@
 - CROW shell `ticks` and `int3` commands that expose the timer and exercise fault recovery through the IDT.
 - CROW serial shell bootstrap and Python host assembler prototype.
 - monC A–Z root catalogue, reference tooling, examples, and limited native structural checker.
-- Python regression suite (14) plus 39 agent-system tests (53 total), and kernel ELF/Multiboot2 validation script.
+- Python regression suite (14) plus 40 agent-system tests (54 total), and kernel ELF/Multiboot2 validation script.
 - Rust monC core unit tests (10) and a C ABI smoke test (5 assertions).
 - Version consistency check across `profiles.json`, `CHANGELOG.md`, and the README badge.
 - GitHub Actions workflow: Python tests, version check, i686 kernel build/validation, and Rust tests/ABI smoke.
@@ -37,7 +37,7 @@
 | Level | Meaning | Current status |
 |---|---|---|
 | Source present | Code or documentation exists in repository | Yes, for items listed above |
-| Host tests | Python regression suite + agent-system tests | Verified: 53/53 pass (14 pre-existing + 39 agent-system; 2027-01-02) |
+| Host tests | Python regression suite + agent-system tests | Verified: 54/54 pass (14 pre-existing + 40 agent-system; 2027-01-02) |
 | Kernel compile | Freestanding ELF32 kernel compiles | Verified: builds with i686 cross-toolchain (2026-12-30, re-verified 2027-01-02) |
 | ELF/Multiboot2 validation | Kernel image passes repository validator | Verified: validator passes (2026-12-30) |
 | ISO assembly | GRUB rescue tooling creates ISO | Verified: prebuilt v0.5.0 ISO is 10,416,128 bytes, sha256 `b36c001ce11c4f834d1e3018d9e3a0e0818a9dbb3c7654a7736128c1aecb3576`; the CROW GRUB entry boots headless when selected (current `grub.cfg` defaults to entry 0, Graphical Desktop). |
@@ -49,7 +49,7 @@
 | Check | Command | Observed result |
 |---|---|---|
 | Version gate | `make version-check` | `version ok: 0.5.0` |
-| Python suite | `make test` | 53 tests, OK (14 host + 39 agent-system) |
+| Python suite | `make test` | 54 tests, OK (14 host + 40 agent-system) |
 | Rust suite | `make monc-rust-test` | 10 passed, 0 failed |
 | ABI smoke | `make monc-abi-test` | build and smoke exit 0 |
 | Kernel and ISO | `make iso CC=i686-linux-gnu-gcc AS=i686-linux-gnu-as LD=i686-linux-gnu-ld` | Current prebuilt `build/samcros-genesis-v0.5.iso`: 10,416,128 bytes, sha256 `b36c001ce11c4f834d1e3018d9e3a0e0818a9dbb3c7654a7736128c1aecb3576`. A rebuild can change the hash (tooling/timestamps); this handover preserves the prebuilt image. |
@@ -68,7 +68,7 @@ A successful compile or valid Multiboot2 header is not proof of successful boot.
 
 The `agents/` package is a host-side Python MVP, external to SAMCROS. It implements the architect/kernel/monC/CROW/builder/QA/integrator roles, repository-aware intake, depth-3/5-child/20-task/2-retry budgets, plan validation (including self-replication and loop guards), redacted append-only evidence with SHA-256 manifests, an independent QA review, and a git guard that commits only explicit allow-listed paths on a non-protected feature branch.
 
-- 39 agent-system tests; full `make test` is 53/53 (14 host + 39 agent-system).
+- 40 agent-system tests; full `make test` is 54/54 (14 host + 40 agent-system).
 - `python3 -m agents demo --no-commit` completed with `qa: pass` and `integrator: pass`; the commit-enabled demo is the final handover step.
 - The QA boot selects the CROW GRUB entry after the menu settles and detects a future default=1; a first-attempt boot failure can still be retried within the 2-retry budget. The final verdict is authoritative, but single-attempt boot reliability remains a known limitation.
 - The current `boot/grub/grub.cfg` uses `set default=0` (Graphical Desktop); CROW is entry 1. The QA selects CROW explicitly. Changing the default would alter boot behavior and was not done.
@@ -83,4 +83,4 @@ See [AGENT_SYSTEM.md](AGENT_SYSTEM.md) and [AGENT_SYSTEM_STARTUP.md](AGENT_SYSTE
 - Verify boot on the declared Raspberry Pi / physical hardware target.
 - Keep Python, Rust, and kernel jobs separate so failures point at one layer.
 - Make the QA CROW boot pass on the first attempt (currently a first-attempt failure can be retried within budget).
-- Add the commit-enabled demo/evidence manifest and the 39 agent-system tests to CI with recorded artifact digests.
+- Add the commit-enabled demo/evidence manifest and the 40 agent-system tests to CI with recorded artifact digests.

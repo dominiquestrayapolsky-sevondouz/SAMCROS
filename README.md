@@ -74,7 +74,7 @@ SAMCROS is an experimental, local-first operating-system foundation exploring ho
 | 🔍 Hardware diagnostics | Basic CPUID and Multiboot2 memory-map reporting |
 | 🐦 CROW | Python assembler prototype and example program |
 | 🔣 monC | Python reference tooling, native structural checks, and command catalogue |
-| 🧪 Quality | 53 Python tests (14 host + 39 agent-system), 10 Rust tests, ABI smoke, kernel validation, version gate, and GitHub Actions (Python, kernel, Rust) |
+| 🧪 Quality | 54 Python tests (14 host + 40 agent-system), 10 Rust tests, ABI smoke, kernel validation, version gate, and GitHub Actions (Python, kernel, Rust) |
 | 🤖 Host-side agent system | Implemented MVP (`agents/`): 7 agents, budgets, redacted evidence, QA gate, and allow-listed commits; external to the OS |
 
 ### 🛠️ Current implementation boundaries
@@ -83,7 +83,7 @@ Genesis v0.5.0 is a **kernel and language-tooling foundation**, not a daily-driv
 
 Paging, heap allocation, interrupt handling, scheduling, storage, and broad device support remain future work. Hardware diagnostics are informational and do not imply broad hardware compatibility. A monC validation result is not authorization to execute a privileged operation. A host-side MVP agent system (`agents/`) exists outside the OS; the kernel itself has no agent runtime and this system does not run inside the kernel.
 
-> 🧪 **Verified on 2027-01-02:** `make version-check` reports `0.5.0`, `make test` passes 53/53 (14 host + 39 agent-system), `make monc-rust-test` passes 10/10, `make monc-abi-test` passes 5/5, `make pmm-test` and `make heap-test` pass, and the prebuilt `build/samcros-genesis-v0.5.iso` is 10,416,128 bytes (SHA-256 `b36c001ce11c4f834d1e3018d9e3a0e0818a9dbb3c7654a7736128c1aecb3576`). A QEMU CROW boot (entry selected from the GRUB menu; the repo default is the desktop entry) reached `crow>`, showed ticks 1364→1566, handled `int3`, reported PMM 2048 free frames, full heap reclaim, `heaptest` 8/8/realloc 128 ok, and no `FATAL`. The host-side agent system also passes `python3 -m agents demo --no-commit` with QA/integrator pass. See [BUILD_STATUS](docs/BUILD_STATUS.md) and [AGENT_SYSTEM](docs/AGENT_SYSTEM.md). The chosen next milestone is in [ADR-0002](docs/decisions/ADR-0002-kernel-memory-foundation.md).
+> 🧪 **Verified on 2027-01-02:** `make version-check` reports `0.5.0`, `make test` passes 54/54 (14 host + 40 agent-system), `make monc-rust-test` passes 10/10, `make monc-abi-test` passes 5/5, `make pmm-test` and `make heap-test` pass, and the prebuilt `build/samcros-genesis-v0.5.iso` is 10,416,128 bytes (SHA-256 `b36c001ce11c4f834d1e3018d9e3a0e0818a9dbb3c7654a7736128c1aecb3576`). A QEMU CROW boot (entry selected from the GRUB menu; the repo default is the desktop entry) reached `crow>`, showed ticks 1364→1566, handled `int3`, reported PMM 2048 free frames, full heap reclaim, `heaptest` 8/8/realloc 128 ok, and no `FATAL`. The host-side agent system also passes `python3 -m agents demo --no-commit` with QA/integrator pass. See [BUILD_STATUS](docs/BUILD_STATUS.md) and [AGENT_SYSTEM](docs/AGENT_SYSTEM.md). The chosen next milestone is in [ADR-0002](docs/decisions/ADR-0002-kernel-memory-foundation.md).
 
 ## ⚡ Quick start
 
@@ -179,7 +179,7 @@ The guide covers the cross-compiler, GRUB BIOS module files, ISO utilities, copy
 | `services/` | Early service design |
 | `system/` | System profiles and configuration |
 | `examples/` | CROW and monC examples |
-| `tests/` | Regression tests, including the 39 agent-system tests |
+| `tests/` | Regression tests, including the 40 agent-system tests |
 | `agents/` | Host-side multi-agent planner/executor, evidence, and gated commits |
 | `docs/` | Architecture, build status, release notes, and roadmap |
 

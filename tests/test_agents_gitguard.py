@@ -63,6 +63,13 @@ class GitGuardTests(unittest.TestCase):
         info = self.guard.commit_paths(["README.md"], "no-op", allowed=["README.md"])
         self.assertIsNone(info)
 
+    def test_commits_dotfile_allowlisted_path(self):
+        make_feature_branch(self.root, "feat/dotfile")
+        (self.root / ".gitignore").write_text("build/\n", encoding="utf-8")
+        info = self.guard.commit_paths([".gitignore"], "add gitignore", allowed=[".gitignore"])
+        self.assertIsNotNone(info)
+        self.assertIn(".gitignore", run_git(self.root, "show", "--name-only", "--pretty=format:", "HEAD"))
+
     def test_destructive_git_is_blocked(self):
         for args in (
             ["push", "--force", "origin", "main"],

@@ -1,6 +1,6 @@
 # SAMCROS Host-Side Multi-Agent Development System
 
-**Status:** Working MVP, implemented on `feat/agent-system`, 2027-01-02.  
+**Status:** Working MVP, implemented on `feat/agent-system`, 2027-01-02.
 **Scope:** A Python host-side package (`agents/`) that turns a repository-aware task into a bounded plan, delegates it to specialized agents, runs independent checks, records redacted evidence, reviews the result, and commits only explicit allow-listed paths. It is **external to SAMCROS**: Hermes/this system runs on the host, and the kernel has no agent runtime. The OS remains a kernel/language-tooling foundation.
 
 This document describes the implementation. The startup/operating guide is [AGENT_SYSTEM_STARTUP.md](AGENT_SYSTEM_STARTUP.md). Build/boot status is in [BUILD_STATUS.md](BUILD_STATUS.md).
@@ -193,7 +193,7 @@ The demo's default path list is `.gitignore`, `agents`, `tests`, `docs/AGENT_SYS
 
 ## 8. Tests and current results
 
-The agent system has 39 dedicated tests in `tests/test_agents_*.py`; the full `make test` suite is **53 tests** (14 pre-existing SAMCROS/host tests + 39 agent-system tests). Latest full run: **53 tests, OK** (2027-01-02).
+The agent system has 40 dedicated tests in `tests/test_agents_*.py`; the full `make test` suite is **54 tests** (14 pre-existing SAMCROS/host tests + 40 agent-system tests). Latest full run: **54 tests, OK** (2027-01-02).
 
 | Test file | Coverage |
 |---|---|
@@ -204,7 +204,7 @@ The agent system has 39 dedicated tests in `tests/test_agents_*.py`; the full `m
 | `tests/test_agents_orchestrator.py` (5) | Retry-success and retry-exhaustion budgets; plan rejection before execution; real integrator allow-listed commit; real integrator secret refusal with no commit. |
 | `tests/test_agents_cli.py` (4) | CLI help; intake writes a read-only spec; run requires a task; status/report. |
 
-Related host suites (separate from the 53 Python tests): Rust monC 10/10, C ABI smoke 5/5, PMM host tests pass, heap host tests pass, version gate 0.5.0, kernel/ISO build and validator. The full `make test` also runs the version gate and the pre-existing Python regression suite.
+Related host suites (separate from the 54 Python tests): Rust monC 10/10, C ABI smoke 5/5, PMM host tests pass, heap host tests pass, version gate 0.5.0, kernel/ISO build and validator. The full `make test` also runs the version gate and the pre-existing Python regression suite.
 
 The real Integrator tests use temporary git repos and verify both the allow-listed commit and the secret refusal/no-commit paths. They do not modify the SAMCROS source or the prebuilt ISO.
 

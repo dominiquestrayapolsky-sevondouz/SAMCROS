@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Iterable
 
-from ..gitguard import PROTECTED_BRANCHES
+from ..gitguard import PROTECTED_BRANCHES, normalize_repo_path
 from ..models import Check, Evidence, Review
 from ..util import secret_findings
 from .base import Agent
@@ -178,11 +178,11 @@ class IntegratorAgent(Agent):
         )
 
     def _outside(self, changed: Iterable[str], allowed: Iterable[str]) -> list[str]:
-        allowed_set = [str(p).strip().lstrip("./") for p in allowed if str(p).strip()]
+        allowed_set = [normalize_repo_path(p).rstrip("/") for p in allowed if str(p).strip()]
         outside = []
         for path in changed:
-            path = str(path)
-            if not any(path == root or path.startswith(root.rstrip("/") + "/") for root in allowed_set):
+            path = normalize_repo_path(path)
+            if not any(path == root or path.startswith(root + "/") for root in allowed_set):
                 outside.append(path)
         return outside
 

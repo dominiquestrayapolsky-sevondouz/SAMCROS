@@ -1,6 +1,6 @@
 # SAMCROS Agent System — Startup and Operating Guide
 
-**Status:** MVP, implemented on `feat/agent-system`, 2027-01-02.  
+**Status:** MVP, implemented on `feat/agent-system`, 2027-01-02.
 **Scope:** Host-side Python tooling that plans, delegates, tests, records evidence, and commits allow-listed changes. It is **external to SAMCROS**; the kernel has no agent runtime and Hermes/this system does not run inside the OS.
 
 This guide is the shortest path from a clean shell to a verified run. The design and agent details are in [AGENT_SYSTEM.md](AGENT_SYSTEM.md).
