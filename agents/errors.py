@@ -19,3 +19,7 @@ class SafetyViolation(AgentSystemError):
 
 class ReviewFailed(AgentSystemError):
     """QA or integration review did not pass."""
+
+
+class PlanValidationError(AgentSystemError):
+    """A proposed task tree violates a recursion, fan-out, or loop limit."""

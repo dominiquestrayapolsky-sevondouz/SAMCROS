@@ -80,6 +80,21 @@ def truncate(text: str, limit: int = 20000) -> str:
     return text[:limit] + f"\n... [truncated {len(text) - limit} chars]"
 
 
+def secret_findings(text: str) -> list[str]:
+    """Return redaction labels for detected secrets, never the secret values."""
+
+    if not text:
+        return []
+    found: list[str] = []
+    for pattern in _REDACTION_PATTERNS:
+        if pattern.search(text):
+            found.append(pattern.pattern[:60])
+    for value in _secret_values():
+        if len(value) >= 8 and value in text:
+            found.append("active-environment-secret")
+    return found
+
+
 def sanitize_env(base: Mapping[str, str] | None = None) -> dict[str, str]:
     """Copy an environment while removing secret-valued variables.
 
