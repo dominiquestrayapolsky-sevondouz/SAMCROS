@@ -1,0 +1,15 @@
+$ python3 tools/monc.py examples/hello.monc
+[exit=0 duration=0.385s]
+{
+  "point": "hello from SAMCROS",
+  "decision": ">1",
+  "caps": {
+    "operation": "emit-message",
+    "target": "console",
+    "capability": "console.write"
+  },
+  "status": "validated",
+  "reason": "Structure validated; capability authorization and backend dispatch are NOT implemented"
+}
+
+--- stderr ---

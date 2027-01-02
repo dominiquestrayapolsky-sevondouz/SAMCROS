@@ -1,0 +1,8 @@
+$ make version-check
+[exit=0 duration=0.633s]
+make[1]: Entering directory '/root/projects/SAMCROS'
+python3 scripts/check_version.py
+version ok: 0.5.0
+make[1]: Leaving directory '/root/projects/SAMCROS'
+
+--- stderr ---

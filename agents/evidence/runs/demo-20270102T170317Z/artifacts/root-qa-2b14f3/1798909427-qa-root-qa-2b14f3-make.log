@@ -1,0 +1,8 @@
+$ make pmm-test
+[exit=0 duration=0.061s]
+make[1]: Entering directory '/root/projects/SAMCROS'
+build/test_pmm
+PMM tests: all checks passed
+make[1]: Leaving directory '/root/projects/SAMCROS'
+
+--- stderr ---
