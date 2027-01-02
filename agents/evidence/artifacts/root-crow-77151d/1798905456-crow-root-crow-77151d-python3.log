@@ -1,0 +1,5 @@
+$ python3 tools/crowasm.py examples/hello.crow -o build/hello.crow.bin
+[exit=0 duration=0.185s]
+CROW: assembled 7 bytes -> build/hello.crow.bin
+
+--- stderr ---

@@ -3,51 +3,21 @@
   "budget": {
     "children": {
       "root": 5,
-      "root-qa-e0ca6f": 1
+      "root-qa-6b7e3c": 1
     },
     "max_children": 5,
     "max_depth": 3,
     "max_depth_seen": 2,
     "max_retries": 2,
     "max_tasks": 20,
-    "retries": {},
+    "retries": {
+      "root-qa-6b7e3c": 1
+    },
     "tasks": 7
   },
-  "changed_files": [
-    "agents/agents/integrator.py",
-    "agents/agents/qa.py",
-    "agents/evidence.py",
-    "agents/evidence/artifacts/boot/qemu-crow-serial.log",
-    "agents/evidence/artifacts/changed-files.txt",
-    "agents/evidence/artifacts/integrator.patch",
-    "agents/evidence/artifacts/root-crow-66aa7e/1798905002-crow-root-crow-66aa7e-make.log",
-    "agents/evidence/artifacts/root-crow-66aa7e/1798905002-crow-root-crow-66aa7e-python3.log",
-    "agents/evidence/artifacts/root-kernel-4aa998/1798904998-kernel-root-kernel-4aa998-make.log",
-    "agents/evidence/artifacts/root-monc-53af68/1798904998-monc-root-monc-53af68-make.log",
-    "agents/evidence/artifacts/root-monc-53af68/1798904999-monc-root-monc-53af68-make.log",
-    "agents/evidence/artifacts/root-monc-53af68/1798905000-monc-root-monc-53af68-make.log",
-    "agents/evidence/artifacts/root-monc-53af68/1798905001-monc-root-monc-53af68-python3.log",
-    "agents/evidence/artifacts/root-qa-9a106f/1798905003-qa-root-qa-9a106f-make.log",
-    "agents/evidence/artifacts/root-qa-9a106f/1798905021-qa-root-qa-9a106f-make.log",
-    "agents/evidence/artifacts/root-qa-9a106f/1798905022-qa-root-qa-9a106f-make.log",
-    "agents/evidence/artifacts/root-qa-9a106f/1798905132-qa-root-qa-9a106f-make.log",
-    "agents/evidence/artifacts/root-qa-9a106f/1798905149-qa-root-qa-9a106f-make.log",
-    "agents/evidence/artifacts/root-qa-9a106f/1798905151-qa-root-qa-9a106f-make.log",
-    "agents/evidence/evidence.jsonl",
-    "agents/evidence/manifest.json",
-    "agents/evidence/report.json",
-    "agents/evidence/report.md",
-    "agents/orchestrator.py",
-    "tests/agents_support.py",
-    "tests/test_agents_budget.py",
-    "tests/test_agents_cli.py",
-    "tests/test_agents_evidence.py",
-    "tests/test_agents_gitguard.py",
-    "tests/test_agents_intake.py",
-    "tests/test_agents_orchestrator.py"
-  ],
+  "changed_files": [],
   "commit": null,
-  "created_at": "2027-01-02T15:53:57Z",
+  "created_at": "2027-01-02T16:00:23Z",
   "evidence_files": [
     "evidence.jsonl",
     "report.json",
@@ -55,19 +25,25 @@
     "artifacts/boot/qemu-crow-serial.log",
     "artifacts/changed-files.txt",
     "artifacts/integrator.patch",
-    "artifacts/root-crow-ad72e7/1798905202-crow-root-crow-ad72e7-make.log",
-    "artifacts/root-crow-ad72e7/1798905202-crow-root-crow-ad72e7-python3.log",
-    "artifacts/root-kernel-990dbc/1798905198-kernel-root-kernel-990dbc-make.log",
-    "artifacts/root-monc-3c5f0c/1798905199-monc-root-monc-3c5f0c-make.log",
-    "artifacts/root-monc-3c5f0c/1798905200-monc-root-monc-3c5f0c-make.log",
-    "artifacts/root-monc-3c5f0c/1798905201-monc-root-monc-3c5f0c-python3.log",
-    "artifacts/root-qa-e0ca6f/1798905203-qa-root-qa-e0ca6f-make.log",
-    "artifacts/root-qa-e0ca6f/1798905220-qa-root-qa-e0ca6f-make.log",
-    "artifacts/root-qa-e0ca6f/1798905222-qa-root-qa-e0ca6f-make.log"
+    "artifacts/root-crow-77151d/1798905456-crow-root-crow-77151d-make.log",
+    "artifacts/root-crow-77151d/1798905456-crow-root-crow-77151d-python3.log",
+    "artifacts/root-kernel-3b0e8f/1798905453-kernel-root-kernel-3b0e8f-make.log",
+    "artifacts/root-monc-6f4ef7/1798905453-monc-root-monc-6f4ef7-make.log",
+    "artifacts/root-monc-6f4ef7/1798905454-monc-root-monc-6f4ef7-make.log",
+    "artifacts/root-monc-6f4ef7/1798905455-monc-root-monc-6f4ef7-python3.log",
+    "artifacts/root-qa-6b7e3c/1798905457-qa-root-qa-6b7e3c-make.log",
+    "artifacts/root-qa-6b7e3c/1798905474-qa-root-qa-6b7e3c-make.log",
+    "artifacts/root-qa-6b7e3c/1798905475-qa-root-qa-6b7e3c-make.log",
+    "artifacts/root-qa-6b7e3c/1798905476-qa-root-qa-6b7e3c-make.log",
+    "artifacts/root-qa-6b7e3c/1798905588-qa-root-qa-6b7e3c-make.log",
+    "artifacts/root-qa-6b7e3c/1798905589-qa-root-qa-6b7e3c-make.log",
+    "artifacts/root-qa-6b7e3c/1798905607-qa-root-qa-6b7e3c-make.log",
+    "artifacts/root-qa-6b7e3c/1798905608-qa-root-qa-6b7e3c-make.log",
+    "artifacts/root-qa-6b7e3c/1798905609-qa-root-qa-6b7e3c-make.log"
   ],
-  "finished_at": "2027-01-02T15:53:57Z",
+  "finished_at": "2027-01-02T16:00:23Z",
   "goal": "Verify SAMCROS v0.5.0: kernel build and ELF/Multiboot2 validation, monC Python/Rust/ABI compatibility, CROW assembler tests and example assembly, build tools/ISO/profiles/GRUB state, independent full test suite and headless CROW boot smoke test; publish evidence and commit the agent system handover on an isolated feature branch.",
-  "head": "466f62af40cd55828d92a43a178ca28dfe2bac19",
+  "head": "f58eb278f162c13a71117a12136d9a41ab81e283",
   "integrator_review": {
     "checks": [
       {
@@ -86,17 +62,17 @@
         "passed": true
       },
       {
-        "detail": "secret-like content: -----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----.*?---; (?i)\\b(api[_-]?key|token|secret|password|passwd|credential)\\; \\bBearer\\s+[A-Za-z0-9._~+/=-]{8,}",
+        "detail": "no secret-like content detected",
         "name": "No secrets in worktree or diff",
-        "passed": false
+        "passed": true
       },
       {
-        "detail": "/root/projects/SAMCROS/agents/state/runs/demo-20270102T155318Z/evidence.jsonl (39952 bytes)",
+        "detail": "/root/projects/SAMCROS/agents/state/runs/demo-20270102T155733Z/evidence.jsonl (63681 bytes)",
         "name": "Evidence recorded",
         "passed": true
       },
       {
-        "detail": "No commit requested; 31 changed file(s) recorded.",
+        "detail": "No commit requested; 0 changed file(s) recorded.",
         "name": "Commit or explicit no-commit mode",
         "passed": true
       },
@@ -107,8 +83,8 @@
       }
     ],
     "evidence": [],
-    "summary": "1 integrator check(s) failed: No secrets in worktree or diff",
-    "verdict": "fail"
+    "summary": "Integration review passed; No commit requested; 0 changed file(s) recorded.",
+    "verdict": "pass"
   },
   "limitations": [
     "Host-side MVP only; no kernel-resident agent runtime or OS agent service is implemented.",
@@ -170,7 +146,7 @@
         "passed": true
       },
       {
-        "detail": "ticks=[15, 265], delta=250",
+        "detail": "ticks=[6, 249], delta=243",
         "name": "Timer ticks",
         "passed": true
       },
@@ -206,46 +182,14 @@
   },
   "repo": {
     "branch": "feat/agent-system",
-    "changed_files": [
-      "agents/agents/integrator.py",
-      "agents/agents/qa.py",
-      "agents/evidence.py",
-      "agents/evidence/artifacts/boot/qemu-crow-serial.log",
-      "agents/evidence/artifacts/changed-files.txt",
-      "agents/evidence/artifacts/integrator.patch",
-      "agents/evidence/artifacts/root-crow-66aa7e/1798905002-crow-root-crow-66aa7e-make.log",
-      "agents/evidence/artifacts/root-crow-66aa7e/1798905002-crow-root-crow-66aa7e-python3.log",
-      "agents/evidence/artifacts/root-kernel-4aa998/1798904998-kernel-root-kernel-4aa998-make.log",
-      "agents/evidence/artifacts/root-monc-53af68/1798904998-monc-root-monc-53af68-make.log",
-      "agents/evidence/artifacts/root-monc-53af68/1798904999-monc-root-monc-53af68-make.log",
-      "agents/evidence/artifacts/root-monc-53af68/1798905000-monc-root-monc-53af68-make.log",
-      "agents/evidence/artifacts/root-monc-53af68/1798905001-monc-root-monc-53af68-python3.log",
-      "agents/evidence/artifacts/root-qa-9a106f/1798905003-qa-root-qa-9a106f-make.log",
-      "agents/evidence/artifacts/root-qa-9a106f/1798905021-qa-root-qa-9a106f-make.log",
-      "agents/evidence/artifacts/root-qa-9a106f/1798905022-qa-root-qa-9a106f-make.log",
-      "agents/evidence/artifacts/root-qa-9a106f/1798905132-qa-root-qa-9a106f-make.log",
-      "agents/evidence/artifacts/root-qa-9a106f/1798905149-qa-root-qa-9a106f-make.log",
-      "agents/evidence/artifacts/root-qa-9a106f/1798905151-qa-root-qa-9a106f-make.log",
-      "agents/evidence/evidence.jsonl",
-      "agents/evidence/manifest.json",
-      "agents/evidence/report.json",
-      "agents/evidence/report.md",
-      "agents/orchestrator.py",
-      "tests/agents_support.py",
-      "tests/test_agents_budget.py",
-      "tests/test_agents_cli.py",
-      "tests/test_agents_evidence.py",
-      "tests/test_agents_gitguard.py",
-      "tests/test_agents_intake.py",
-      "tests/test_agents_orchestrator.py"
-    ],
-    "dirty_before": true,
-    "head": "466f62af40cd55828d92a43a178ca28dfe2bac19",
+    "changed_files": [],
+    "dirty_before": false,
+    "head": "f58eb278f162c13a71117a12136d9a41ab81e283",
     "root": "/root/projects/SAMCROS"
   },
   "schema": "samcros-agent-run/1",
-  "status": "needs_changes",
-  "task_id": "task-20270102T155318Z-5b08167d4041",
+  "status": "completed",
+  "task_id": "task-20270102T155733Z-57095a5abe5e",
   "tasks": [
     {
       "agent": "coordinator",
@@ -343,7 +287,7 @@
         }
       ],
       "goal": "Verify kernel build and ELF/Multiboot2 validation",
-      "id": "root-kernel-990dbc",
+      "id": "root-kernel-3b0e8f",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -408,7 +352,7 @@
         }
       ],
       "goal": "Verify monC Python, Rust, and C ABI compatibility",
-      "id": "root-monc-3c5f0c",
+      "id": "root-monc-6f4ef7",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -466,7 +410,7 @@
         }
       ],
       "goal": "Verify CROW assembler tests and assemble examples/hello.crow",
-      "id": "root-crow-ad72e7",
+      "id": "root-crow-77151d",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -531,30 +475,128 @@
         }
       ],
       "goal": "Verify build tools, ISO artifact, profiles, and GRUB default",
-      "id": "root-builder-30de0c",
+      "id": "root-builder-9b8944",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
     },
     {
       "agent": "qa",
-      "attempts": 1,
-      "command_count": 6,
+      "attempts": 2,
+      "command_count": 12,
       "depth": 1,
       "error": null,
-      "evidence_count": 6,
-      "finding_count": 1,
+      "evidence_count": 12,
+      "finding_count": 15,
       "findings": [
         {
           "agent": "qa",
-          "detail": "agents/state/runs/demo-20270102T155318Z/artifacts/boot/qemu-crow-serial.log (4600 bytes, sha256 701ff4b2fce3f841...)",
+          "detail": "missing boot marker",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: CROW banner/profile/kernel entry"
+        },
+        {
+          "agent": "qa",
+          "detail": "shell prompt not observed",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: CROW shell prompt"
+        },
+        {
+          "agent": "qa",
+          "detail": "fewer than two tick readings",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: Timer ticks"
+        },
+        {
+          "agent": "qa",
+          "detail": "fault recovery markers missing",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: Breakpoint fault recovery"
+        },
+        {
+          "agent": "qa",
+          "detail": "heap counters missing",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: Heap full reclaim"
+        },
+        {
+          "agent": "qa",
+          "detail": "heaptest markers incomplete",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: Heap self-test 8/8"
+        },
+        {
+          "agent": "qa",
+          "detail": "agents/state/runs/demo-20270102T155733Z/artifacts/boot/qemu-crow-serial.log (5141 bytes, sha256 b53616b37e0f96bb...)",
+          "evidence_ids": [],
+          "severity": "info",
+          "title": "CROW boot serial log captured"
+        },
+        {
+          "agent": "qa",
+          "detail": "missing boot marker",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: CROW banner/profile/kernel entry"
+        },
+        {
+          "agent": "qa",
+          "detail": "shell prompt not observed",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: CROW shell prompt"
+        },
+        {
+          "agent": "qa",
+          "detail": "fewer than two tick readings",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: Timer ticks"
+        },
+        {
+          "agent": "qa",
+          "detail": "fault recovery markers missing",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: Breakpoint fault recovery"
+        },
+        {
+          "agent": "qa",
+          "detail": "heap counters missing",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: Heap full reclaim"
+        },
+        {
+          "agent": "qa",
+          "detail": "heaptest markers incomplete",
+          "evidence_ids": [],
+          "severity": "high",
+          "title": "Boot check failed: Heap self-test 8/8"
+        },
+        {
+          "agent": "qa",
+          "detail": "QA review: FAIL - 6 of 16 QA checks failed: CROW banner/profile/kernel entry; CROW shell prompt; Timer ticks; Breakpoint fault recovery; Heap full reclaim; Heap self-test 8/8",
+          "evidence_ids": [],
+          "severity": "medium",
+          "title": "Retry 1/2"
+        },
+        {
+          "agent": "qa",
+          "detail": "agents/state/runs/demo-20270102T155733Z/artifacts/boot/qemu-crow-serial.log (4585 bytes, sha256 ae82f92309d0e49d...)",
           "evidence_ids": [],
           "severity": "info",
           "title": "CROW boot serial log captured"
         }
       ],
       "goal": "Run the independent full test suite and CROW boot smoke test",
-      "id": "root-qa-e0ca6f",
+      "id": "root-qa-6b7e3c",
       "max_attempts": 3,
       "parent_id": "root",
       "status": "succeeded"
@@ -569,9 +611,9 @@
       "finding_count": 0,
       "findings": [],
       "goal": "Review evidence and commit only allow-listed paths on a feature branch",
-      "id": "root-qa-e0ca6f-integrator-c71f3f",
+      "id": "root-qa-6b7e3c-integrator-a1c590",
       "max_attempts": 3,
-      "parent_id": "root-qa-e0ca6f",
+      "parent_id": "root-qa-6b7e3c",
       "status": "succeeded"
     }
   ],
@@ -634,6 +676,13 @@
   "warnings": [
     "crow: medium - Kernel-resident CROW VM is not implemented",
     "builder: medium - GRUB default is DESKTOP, not the headless CROW profile",
-    "builder: medium - Graphical/desktop framebuffer profile is not headless-verified"
+    "builder: medium - Graphical/desktop framebuffer profile is not headless-verified",
+    "qa: high - Boot check failed: CROW banner/profile/kernel entry",
+    "qa: high - Boot check failed: CROW shell prompt",
+    "qa: high - Boot check failed: Timer ticks",
+    "qa: high - Boot check failed: Breakpoint fault recovery",
+    "qa: high - Boot check failed: Heap full reclaim",
+    "qa: high - Boot check failed: Heap self-test 8/8",
+    "qa: medium - Retry 1/2"
   ]
 }

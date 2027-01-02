@@ -7,11 +7,11 @@ Press Ctrl-B to configure iPXE (PCI 00:03.0)...
 
 
 Booting from DVD/CD...
-[0;30;47mWelcome to GRUB!
+[0;30;47mWelcome to GRUB[09;15H[09;16H!
 
-[01;01H[0m[2J[02;25HG[02;25H[02;26HNU GRUB  version 2.12-9+deb13u4[04;02H[0;1m┌─[04;03H[04;04H───────────────────────────────────────────────────────────────────────────┐[05;02H│[05;79H│[06;02H│[06;79H│[07;02H│[07;79H│[08;02H│[08;02H[08;79H│[09;02H│[09;79H│[10;02H│[10;79H│[11;02H│[11;79H│[12;02H│[12;79H│[13;02H│[13;79H│[14;02H│[14;79H│[15;02H│[15;79H│[16;02H│[16;79H│[17;02H│[17;79H│[18;02H└────────────────────────────────────────────────────────────────────────────┘[20;02H[0m     Use the[20;13H[20;14H ↑ and ↓ keys to select which e[20;44H[20;45Hntry is highlighted.          
-      Press enter to boot the s[21;31H[21;32Helected OS, `e' to edit the commands       
-      before booting or `c' for a comm[22;38H[22;39Hand-line.                           [05;80H [05;03H[0;30;47m*SAMCROS[05;10H[05;11H ? Graphical Desktop                                                [06;03H[0;1m SAMCROS ? CR[06;15H[06;16HOW Environment                                                 [07;03H SAMCROS ? Headl[07;18H[07;19Hess Agent OS                                                [08;03H                   [08;21H[08;22H                          [08;47H[08;48H                               [09;03H                             [09;31H[09;32H                                               [10;03H                                           [10;45H[10;46H                                 [11;03H                                                                            [12;03H   [12;05H[12;06H                                                                         [13;03H               [13;17H[13;18H                        [13;41H[13;42H                                     [14;03H                                                                 [14;67H[14;68H           [15;03H                                                                            [16;03H                  [16;20H[16;21H                        [16;44H[16;45H                                  [17;03H                        [17;26H[17;27H                          [17;52H[17;53H                  [17;70H[17;71H        [17;80H[0m 
+[01;01H[0m[2J[02;25HGNU GRUB  version 2.12-9+deb13u4[04;02H[0;1m┌─────────────────────────────────────────────────────────────────[04;67H[04;68H───────────┐[05;02H│[05;79H│[06;02H│[06;79H│[07;02H│[07;79H│[08;02H│[08;79H│[09;02H│[09;79H│[10;02H│[10;79H│[11;02H│[11;79H│[12;02H│[12;79H│[13;02H│[13;79H│[14;02H│[14;79H│[15;02H│[15;02H[15;79H│[16;02H│[16;79H│[17;02H│[17;79H│[18;02H└────────────────────────────────────────────────────────────────────────────┘[20;02H[0m     Use the ↑ and ↓ keys to select which entry is highlighted.          
+      Press enter to boot the selected OS, `e' to edit the commands       
+      before booting or `c' for a command-line.                       [22;70H[22;71H    [05;80H [05;03H[0;30;47m*SAMCROS ? Graphical Desktop                                                [06;03H[0;1m SAM[06;06H[06;07HCROS ? CROW Environment                      [06;51H[06;52H                           [07;03H SAMCROS ? Headl[07;18H[07;19Hess Agent OS                                                [08;03H                                                                 [08;67H[08;68H           [09;03H                                                                            [10;03H                                              [10;48H[10;49H                              [11;03H                                                                           [11;77H[11;78H [12;03H                                                     [12;55H[12;56H                       [13;03H                                                                            [13;78H[14;03H                                                                            [15;03H              [15;16H[15;17H                                                              [16;03H      [16;08H[16;09H                                                                      [17;03H                                      [17;40H[17;41H                                      [17;80H[0m 
 
 
 
@@ -35,8 +35,26 @@ Booting from DVD/CD...
 
 
 
-                                                                               
-                                                                               [05;03H[0;1m SAMCROS ? Graphical Desktop       [05;37H[05;38H                                         [06;03H[0;30;47m*SAMCROS ? CROW Environment           [06;40H[06;41H                                      [01;01H[0m[2J[2J
+   The highlighted entry will be executed automatically in 7s.                 [05;78H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   [23;03H[23;04H                                                                            
+                                                                               [05;03H[0;1m SAMCROS ? Graphical Desktop                     [05;51H[05;52H                           [06;03H[0;30;47m*SAMCROS ? CROW Environme[06;27H[06;28Hnt                                                 [01;01H[0m[2J[2J
 ========================================
  SAMCROS GENESIS v0.5.0
 ========================================
@@ -64,10 +82,10 @@ CROW native shell bootstrap
 Type 'help' for commands. Input: COM1 serial console.
 crow> 
 ticks
-ticks: 15 (PIT 100 Hz)
+ticks: 6 (PIT 100 Hz)
 crow> 
 ticks
-ticks: 265 (PIT 100 Hz)
+ticks: 249 (PIT 100 Hz)
 crow> 
 int3
 triggering breakpoint (#BP)...
@@ -86,4 +104,4 @@ HEAP TEST:
   after free all: 258777088 free / 258777088 bytes
   realloc 128: 1 ok
   after realloc free: 258777088 free / 258777088 bytes
-crow> qemu-system-i386: terminating on signal 15 from pid 15234 (python3)
+crow> qemu-system-i386: terminating on signal 15 from pid 16674 (python3)

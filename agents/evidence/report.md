@@ -1,21 +1,21 @@
 # SAMCROS agent run report
 
-- Task: `task-20270102T155318Z-5b08167d4041`
-- Status: **NEEDS_CHANGES**
-- Branch: `feat/agent-system` @ `466f62af40cd`
-- Budget: 7/20 tasks, depth 2/3, retries 0/2 per task
+- Task: `task-20270102T155733Z-57095a5abe5e`
+- Status: **COMPLETED**
+- Branch: `feat/agent-system` @ `f58eb278f162`
+- Budget: 7/20 tasks, depth 2/3, retries 1/2 per task
 
 ## Tasks
 
 | Task | Agent | Status | Attempts | Findings | Commands |
 |---|---|---|---|---|---|
 | `root` | coordinator | pending | 0/3 | 0 | 0 |
-| `root-kernel-990dbc` | kernel | succeeded | 1/3 | 10 | 2 |
-| `root-monc-3c5f0c` | monc | succeeded | 1/3 | 7 | 4 |
-| `root-crow-ad72e7` | crow | succeeded | 1/3 | 6 | 2 |
-| `root-builder-30de0c` | builder | succeeded | 1/3 | 7 | 0 |
-| `root-qa-e0ca6f` | qa | succeeded | 1/3 | 1 | 6 |
-| `root-qa-e0ca6f-integrator-c71f3f` | integrator | succeeded | 1/3 | 0 | 0 |
+| `root-kernel-3b0e8f` | kernel | succeeded | 1/3 | 10 | 2 |
+| `root-monc-6f4ef7` | monc | succeeded | 1/3 | 7 | 4 |
+| `root-crow-77151d` | crow | succeeded | 1/3 | 6 | 2 |
+| `root-builder-9b8944` | builder | succeeded | 1/3 | 7 | 0 |
+| `root-qa-6b7e3c` | qa | succeeded | 2/3 | 15 | 12 |
+| `root-qa-6b7e3c-integrator-a1c590` | integrator | succeeded | 1/3 | 0 | 0 |
 
 ## QA review
 
@@ -30,7 +30,7 @@
 - PASS - CROW shell prompt: serial shell ready and prompt observed
 - PASS - GDT/IDT/interrupts: interrupts initialized
 - PASS - No FATAL: no FATAL in serial log
-- PASS - Timer ticks: ticks=[15, 265], delta=250
+- PASS - Timer ticks: ticks=[6, 249], delta=243
 - PASS - Breakpoint fault recovery: #BP handled and kernel still running
 - PASS - PMM headroom: PMM free frames=2048
 - PASS - Heap full reclaim: heap 258777088 bytes fully reclaimed
@@ -39,47 +39,20 @@
 
 ## Integrator review
 
-**FAIL**: 1 integrator check(s) failed: No secrets in worktree or diff
-
-## Changed files
-
-- `agents/agents/integrator.py`
-- `agents/agents/qa.py`
-- `agents/evidence.py`
-- `agents/evidence/artifacts/boot/qemu-crow-serial.log`
-- `agents/evidence/artifacts/changed-files.txt`
-- `agents/evidence/artifacts/integrator.patch`
-- `agents/evidence/artifacts/root-crow-66aa7e/1798905002-crow-root-crow-66aa7e-make.log`
-- `agents/evidence/artifacts/root-crow-66aa7e/1798905002-crow-root-crow-66aa7e-python3.log`
-- `agents/evidence/artifacts/root-kernel-4aa998/1798904998-kernel-root-kernel-4aa998-make.log`
-- `agents/evidence/artifacts/root-monc-53af68/1798904998-monc-root-monc-53af68-make.log`
-- `agents/evidence/artifacts/root-monc-53af68/1798904999-monc-root-monc-53af68-make.log`
-- `agents/evidence/artifacts/root-monc-53af68/1798905000-monc-root-monc-53af68-make.log`
-- `agents/evidence/artifacts/root-monc-53af68/1798905001-monc-root-monc-53af68-python3.log`
-- `agents/evidence/artifacts/root-qa-9a106f/1798905003-qa-root-qa-9a106f-make.log`
-- `agents/evidence/artifacts/root-qa-9a106f/1798905021-qa-root-qa-9a106f-make.log`
-- `agents/evidence/artifacts/root-qa-9a106f/1798905022-qa-root-qa-9a106f-make.log`
-- `agents/evidence/artifacts/root-qa-9a106f/1798905132-qa-root-qa-9a106f-make.log`
-- `agents/evidence/artifacts/root-qa-9a106f/1798905149-qa-root-qa-9a106f-make.log`
-- `agents/evidence/artifacts/root-qa-9a106f/1798905151-qa-root-qa-9a106f-make.log`
-- `agents/evidence/evidence.jsonl`
-- `agents/evidence/manifest.json`
-- `agents/evidence/report.json`
-- `agents/evidence/report.md`
-- `agents/orchestrator.py`
-- `tests/agents_support.py`
-- `tests/test_agents_budget.py`
-- `tests/test_agents_cli.py`
-- `tests/test_agents_evidence.py`
-- `tests/test_agents_gitguard.py`
-- `tests/test_agents_intake.py`
-- `tests/test_agents_orchestrator.py`
+**PASS**: Integration review passed; No commit requested; 0 changed file(s) recorded.
 
 ## Warnings
 
 - crow: medium - Kernel-resident CROW VM is not implemented
 - builder: medium - GRUB default is DESKTOP, not the headless CROW profile
 - builder: medium - Graphical/desktop framebuffer profile is not headless-verified
+- qa: high - Boot check failed: CROW banner/profile/kernel entry
+- qa: high - Boot check failed: CROW shell prompt
+- qa: high - Boot check failed: Timer ticks
+- qa: high - Boot check failed: Breakpoint fault recovery
+- qa: high - Boot check failed: Heap full reclaim
+- qa: high - Boot check failed: Heap self-test 8/8
+- qa: medium - Retry 1/2
 
 ## Known limitations
 
