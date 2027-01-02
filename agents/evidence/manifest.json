@@ -1,90 +1,58 @@
 {
   "files": {
     "artifacts/boot/qemu-crow-serial.log": {
-      "bytes": 4530,
-      "sha256": "4bb4eb2134d6174a2b84b3a6f09e065db41ee32095f686fff86a967d9279ba85"
+      "bytes": 4658,
+      "sha256": "6aefd130713089cb33a2fcbc67acbd2a33cb477374606bb1a4550628ac85f2ef"
     },
-    "artifacts/changed-files.txt": {
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "artifacts/integrator.patch": {
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "artifacts/root-crow-77151d/1798905456-crow-root-crow-77151d-make.log": {
+    "artifacts/root-crow-08184e/1798907163-crow-root-crow-08184e-make.log": {
       "bytes": 465,
-      "sha256": "8125941adff0eb1167e2a470393cd1eae02abb6f60f7c3af8949f2cc72ff3771"
+      "sha256": "3fbd4ab6392538c58dffd933a0cd758cab61fb14612a27b89a30b4b26c22d439"
     },
-    "artifacts/root-crow-77151d/1798905456-crow-root-crow-77151d-python3.log": {
+    "artifacts/root-crow-08184e/1798907164-crow-root-crow-08184e-python3.log": {
       "bytes": 160,
-      "sha256": "0df9770b0b891b7bc3eb045fa0cf5e9b10e7261bcebffd6a3aab63c7646db242"
+      "sha256": "3fdf4e97d5e5f3ed14aae047c464f5a63386319ef2cd7fa41a362c7255ee4833"
     },
-    "artifacts/root-kernel-3b0e8f/1798905453-kernel-root-kernel-3b0e8f-make.log": {
+    "artifacts/root-kernel-9ba6c3/1798907160-kernel-root-kernel-9ba6c3-make.log": {
       "bytes": 264,
-      "sha256": "b673e61a3d37557cd07c51a5c713b503dc11bbdb3b90bf8424d305791fdbe7b3"
+      "sha256": "1a60fe96fc0ccf033b3ce1b60b540c146dc48a692dd638673874c76fbf18f88d"
     },
-    "artifacts/root-monc-6f4ef7/1798905453-monc-root-monc-6f4ef7-make.log": {
+    "artifacts/root-monc-a0c5a6/1798907160-monc-root-monc-a0c5a6-make.log": {
       "bytes": 517,
-      "sha256": "dfa13f8c4f34ecb7ae8b63cd1f74c0d26bf6e5cb98cfe05aaadb95e3954bbca2"
+      "sha256": "7b9cbba94d5a161b6693006f2727b66cb1176107cc34cbba82f481900b56017e"
     },
-    "artifacts/root-monc-6f4ef7/1798905454-monc-root-monc-6f4ef7-make.log": {
+    "artifacts/root-monc-a0c5a6/1798907161-monc-root-monc-a0c5a6-make.log": {
       "bytes": 400,
-      "sha256": "a4ac71d562d3d9742b71482a2d9c624d76204de0d766831c9179b15a073f078e"
+      "sha256": "6fa82bbbf33645a676690449cd8681d7458f1ef0e2f1500c6be5e67b493f228a"
     },
-    "artifacts/root-monc-6f4ef7/1798905455-monc-root-monc-6f4ef7-python3.log": {
+    "artifacts/root-monc-a0c5a6/1798907163-monc-root-monc-a0c5a6-python3.log": {
       "bytes": 377,
-      "sha256": "42e22fc5e907ee5fa0fb55c908901782eeea416260a0be36ac39a01278c22f73"
+      "sha256": "769970f10135b036982299dd1f4162b582efa4a5634466a1b26ae9c61643e2cc"
     },
-    "artifacts/root-qa-6b7e3c/1798905457-qa-root-qa-6b7e3c-make.log": {
-      "bytes": 8167,
-      "sha256": "f9a32ac152c64bd1c861d2cfb07e1742ad6bd249e13fcb952e656bb064f98bff"
+    "artifacts/root-qa-02a831/1798907164-qa-root-qa-02a831-make.log": {
+      "bytes": 8287,
+      "sha256": "353d2a9968e18011c734c329ffeeff520feaee09d45613f78741dbc59cdb2102"
     },
-    "artifacts/root-qa-6b7e3c/1798905474-qa-root-qa-6b7e3c-make.log": {
-      "bytes": 1081,
-      "sha256": "b0bce55a7ee92bc817e18afd657ebebf8b1b4bc2a2a004bd9098f95afda1000b"
-    },
-    "artifacts/root-qa-6b7e3c/1798905475-qa-root-qa-6b7e3c-make.log": {
+    "artifacts/root-qa-02a831/1798907184-qa-root-qa-02a831-make.log": {
       "bytes": 400,
-      "sha256": "6296097326c9ad25c55e9f8e86f2ab275faf1711d0ab7539c468ca12e8af86bd"
+      "sha256": "83098fde0232991483921e2b1a3f54e82c68d9be0b9290367d5a2fa65ef647bf"
     },
-    "artifacts/root-qa-6b7e3c/1798905476-qa-root-qa-6b7e3c-make.log": {
+    "artifacts/root-qa-02a831/1798907186-qa-root-qa-02a831-make.log": {
       "bytes": 104,
-      "sha256": "3cd2b571426ff542f618c718f92d470fd5f65b53efdb873625ed4216270224bb"
-    },
-    "artifacts/root-qa-6b7e3c/1798905588-qa-root-qa-6b7e3c-make.log": {
-      "bytes": 113,
-      "sha256": "fe6dc3a1019b27aa808a009117619dbbcc30287ed4481c9eb47e6bb1ef6b832d"
-    },
-    "artifacts/root-qa-6b7e3c/1798905589-qa-root-qa-6b7e3c-make.log": {
-      "bytes": 8167,
-      "sha256": "4edace0e3c196b1167c2f3abece877cfac4c8243433d297517006dae4ea29e33"
-    },
-    "artifacts/root-qa-6b7e3c/1798905607-qa-root-qa-6b7e3c-make.log": {
-      "bytes": 1081,
-      "sha256": "b8d61d55580beee7fa17dc30dc3908533bd2e209530fac5b02f49ffa41dd68f5"
-    },
-    "artifacts/root-qa-6b7e3c/1798905608-qa-root-qa-6b7e3c-make.log": {
-      "bytes": 400,
-      "sha256": "bb9f5c802fc6ea5c7624f73b7b5eac3412f9f04785c9d89fe0c560f4a77dab5c"
-    },
-    "artifacts/root-qa-6b7e3c/1798905609-qa-root-qa-6b7e3c-make.log": {
-      "bytes": 104,
-      "sha256": "857c3a0325da69e700aebc8b94d51dfc01133a5df4e92ef8ebf37dc34b4c7837"
+      "sha256": "46df1ab1766c7431cfc7f27a94d6542df3920381f0cfc513d9b4c8dd1672f526"
     },
     "evidence.jsonl": {
-      "bytes": 65463,
-      "sha256": "858d3e162a5552cb8a86966be3aa4a7f3fdfe7f59e3a8a718630f485143e443d"
+      "bytes": 43411,
+      "sha256": "80a842cc03492c436772faaab54acf5000396fa1caf74b7eca982cdf9efe96b0"
     },
     "report.json": {
-      "bytes": 22479,
-      "sha256": "07e7d44bc512a603d44d05b3ce259886a3b8d13eaf06c322c8f5fa0864e3cf4f"
+      "bytes": 19710,
+      "sha256": "50deaad48db26ab6a9b9ae42b4c59e891ad1afab011609a71cd6195d42d0f5f4"
     },
     "report.md": {
-      "bytes": 2812,
-      "sha256": "8822193f32d96c0fa27bc1e713d2863f0a1f7eb8ce02d27432d872fc4db6c094"
+      "bytes": 2841,
+      "sha256": "c96bc14e7d01a9c0e046d250ed551c6fe822859973b72ffab4d953ddb7b597da"
     }
   },
-  "run_dir": "/root/projects/SAMCROS/agents/state/runs/demo-20270102T155733Z",
+  "run_dir": "/root/projects/SAMCROS/agents/state/runs/demo-20270102T162600Z",
   "schema": "samcros-agent-system/1"
 }

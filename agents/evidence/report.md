@@ -1,21 +1,21 @@
 # SAMCROS agent run report
 
-- Task: `task-20270102T155733Z-57095a5abe5e`
+- Task: `task-20270102T162600Z-0e47852edec1`
 - Status: **COMPLETED**
-- Branch: `feat/agent-system` @ `f58eb278f162`
-- Budget: 7/20 tasks, depth 2/3, retries 1/2 per task
+- Branch: `feat/agent-system` @ `d3c034912eff`
+- Budget: 7/20 tasks, depth 2/3, retries 0/2 per task
 
 ## Tasks
 
 | Task | Agent | Status | Attempts | Findings | Commands |
 |---|---|---|---|---|---|
 | `root` | coordinator | pending | 0/3 | 0 | 0 |
-| `root-kernel-3b0e8f` | kernel | succeeded | 1/3 | 10 | 2 |
-| `root-monc-6f4ef7` | monc | succeeded | 1/3 | 7 | 4 |
-| `root-crow-77151d` | crow | succeeded | 1/3 | 6 | 2 |
-| `root-builder-9b8944` | builder | succeeded | 1/3 | 7 | 0 |
-| `root-qa-6b7e3c` | qa | succeeded | 2/3 | 15 | 12 |
-| `root-qa-6b7e3c-integrator-a1c590` | integrator | succeeded | 1/3 | 0 | 0 |
+| `root-kernel-9ba6c3` | kernel | succeeded | 1/3 | 10 | 2 |
+| `root-monc-a0c5a6` | monc | succeeded | 1/3 | 7 | 4 |
+| `root-crow-08184e` | crow | succeeded | 1/3 | 6 | 2 |
+| `root-builder-44431c` | builder | succeeded | 1/3 | 8 | 0 |
+| `root-qa-02a831` | qa | succeeded | 1/3 | 1 | 6 |
+| `root-qa-02a831-integrator-ba90ee` | integrator | succeeded | 1/3 | 0 | 0 |
 
 ## QA review
 
@@ -30,7 +30,7 @@
 - PASS - CROW shell prompt: serial shell ready and prompt observed
 - PASS - GDT/IDT/interrupts: interrupts initialized
 - PASS - No FATAL: no FATAL in serial log
-- PASS - Timer ticks: ticks=[6, 249], delta=243
+- PASS - Timer ticks: ticks=[17, 266], delta=249
 - PASS - Breakpoint fault recovery: #BP handled and kernel still running
 - PASS - PMM headroom: PMM free frames=2048
 - PASS - Heap full reclaim: heap 258777088 bytes fully reclaimed
@@ -39,20 +39,29 @@
 
 ## Integrator review
 
-**PASS**: Integration review passed; No commit requested; 0 changed file(s) recorded.
+**PASS**: Integration review passed; Committed d3c034912eff on feat/agent-system.
+
+Commit: `d3c034912effd05a9ae13b4ee32648dd477c4b97` on `feat/agent-system`
+
+## Changed files
+
+- `.gitignore`
+- `agents`
+- `tests`
+- `README.md`
+- `CHANGELOG.md`
+- `docs/AGENT_SYSTEM.md`
+- `docs/AGENT_SYSTEM_STARTUP.md`
+- `docs/AGENT_SYSTEM_HANDOVER.md`
+- `docs/BUILD_STATUS.md`
+- `docs/AGENT_SYSTEM_HANDOVER.md`
 
 ## Warnings
 
 - crow: medium - Kernel-resident CROW VM is not implemented
 - builder: medium - GRUB default is DESKTOP, not the headless CROW profile
+- builder: medium - BUILD_STATUS appears to claim a CROW default
 - builder: medium - Graphical/desktop framebuffer profile is not headless-verified
-- qa: high - Boot check failed: CROW banner/profile/kernel entry
-- qa: high - Boot check failed: CROW shell prompt
-- qa: high - Boot check failed: Timer ticks
-- qa: high - Boot check failed: Breakpoint fault recovery
-- qa: high - Boot check failed: Heap full reclaim
-- qa: high - Boot check failed: Heap self-test 8/8
-- qa: medium - Retry 1/2
 
 ## Known limitations
 
