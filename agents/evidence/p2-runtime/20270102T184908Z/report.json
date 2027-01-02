@@ -1,0 +1,82 @@
+{
+  "bytes": 4584,
+  "checks": [
+    {
+      "detail": "required boot markers present",
+      "name": "CROW banner/profile/kernel entry",
+      "passed": true
+    },
+    {
+      "detail": "shell ready, prompt observed, no FATAL",
+      "name": "CROW shell/prompt/no FATAL",
+      "passed": true
+    },
+    {
+      "detail": "ticks=[16, 116], delta=100, #BP handled/returned",
+      "name": "Timer ticks/fault recovery",
+      "passed": true
+    },
+    {
+      "detail": "PMM=('65536', '2048'), heap=('258777088', '258777088')",
+      "name": "PMM/heap boundaries",
+      "passed": true
+    },
+    {
+      "detail": "allocated 8/8 and realloc 128: 1 ok",
+      "name": "Heap self-test 8/8",
+      "passed": true
+    },
+    {
+      "detail": "probe/selftest/full DONE; denied capability DENIED",
+      "name": "Native monC plans",
+      "passed": false
+    },
+    {
+      "detail": "granted ingest DONE; denied ingest DENIED",
+      "name": "Native monC ingest",
+      "passed": false
+    },
+    {
+      "detail": ">1 validated; <0 rejected; >9 unsupported/ambiguous",
+      "name": "Native monC check",
+      "passed": false
+    },
+    {
+      "detail": "no secret-shaped content",
+      "name": "No secrets in runtime log",
+      "passed": true
+    }
+  ],
+  "created_at": "2027-01-02T18:39:34Z",
+  "findings": [
+    "Native monC plans: probe/selftest/full DONE; denied capability DENIED",
+    "Native monC ingest: granted ingest DONE; denied ingest DENIED",
+    "Native monC check: >1 validated; <0 rejected; >9 unsupported/ambiguous"
+  ],
+  "iso": "/root/projects/SAMCROS/build/samcros-genesis-v0.5.iso",
+  "log": "/root/projects/SAMCROS/agents/state/p2-runtime/20270102T183636Z/p2-runtime-serial.log",
+  "markers": {
+    "heap": [
+      "258777088",
+      "258777088"
+    ],
+    "heaptest_8_8": true,
+    "monc_check_rejected": false,
+    "monc_check_unsupported": false,
+    "monc_check_validated": false,
+    "monc_denied": false,
+    "monc_done_count": 0,
+    "pmm": [
+      "65536",
+      "2048"
+    ],
+    "tick_delta": 100,
+    "ticks": [
+      16,
+      116
+    ]
+  },
+  "ok": false,
+  "schema": "samcros-p2-runtime-boundary/1",
+  "sha256": "5cb423676dedd87e861a716319772206521fbd72817619fc012b8854fc695999"
+}

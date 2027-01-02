@@ -1,0 +1,13 @@
+{
+  "files": {
+    "p2-runtime-serial.log": {
+      "bytes": 4621,
+      "sha256": "1bca7bb746587f85438fdfe2fa2bef22a74370a1bd19bd94ca083e47700644e1"
+    },
+    "report.json": {
+      "bytes": 2217,
+      "sha256": "36744ead9a675e56b840ab21b054a13a8dca84b1c33541b335970410c01cf9c6"
+    }
+  },
+  "schema": "samcros-p2-runtime-evidence/1"
+}
