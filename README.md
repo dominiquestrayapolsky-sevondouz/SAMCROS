@@ -74,16 +74,16 @@ SAMCROS is an experimental, local-first operating-system foundation exploring ho
 | 🔍 Hardware diagnostics | Basic CPUID and Multiboot2 memory-map reporting |
 | 🐦 CROW | Python assembler prototype and example program |
 | 🔣 monC | Python reference tooling, native structural checks, and command catalogue |
-| 🧪 Quality | 14 Python tests, 10 Rust tests, ABI smoke, kernel validation, version gate, and GitHub Actions (Python, kernel, Rust) |
-| 🤖 Agent services | Early design scaffolding; not a finished runtime |
+| 🧪 Quality | 53 Python tests (14 host + 39 agent-system), 10 Rust tests, ABI smoke, kernel validation, version gate, and GitHub Actions (Python, kernel, Rust) |
+| 🤖 Host-side agent system | Implemented MVP (`agents/`): 7 agents, budgets, redacted evidence, QA gate, and allow-listed commits; external to the OS |
 
 ### 🛠️ Current implementation boundaries
 
 Genesis v0.5.0 is a **kernel and language-tooling foundation**, not a daily-driver operating system. It does not yet provide a production desktop, general-purpose driver stack, complete memory management, process isolation, a hardened security model, or a finished agent runtime.
 
-Paging, heap allocation, interrupt handling, scheduling, storage, and broad device support remain future work. Hardware diagnostics are informational and do not imply broad hardware compatibility. A monC validation result is not authorization to execute a privileged operation.
+Paging, heap allocation, interrupt handling, scheduling, storage, and broad device support remain future work. Hardware diagnostics are informational and do not imply broad hardware compatibility. A monC validation result is not authorization to execute a privileged operation. A host-side MVP agent system (`agents/`) exists outside the OS; the kernel itself has no agent runtime and this system does not run inside the kernel.
 
-> 🧪 **Verified on 2026-12-30:** `make version-check` reports `0.5.0`, `make test` passes 14/14, `make monc-rust-test` passes 10/10, `make monc-abi-test` passes 5/5, and `make iso` produces `build/samcros-genesis-v0.5.iso` (10,379,264 bytes). QEMU boot has not been run yet, so booting is still unverified. The chosen next milestone is in [ADR-0002](docs/decisions/ADR-0002-kernel-memory-foundation.md).
+> 🧪 **Verified on 2027-01-02:** `make version-check` reports `0.5.0`, `make test` passes 53/53 (14 host + 39 agent-system), `make monc-rust-test` passes 10/10, `make monc-abi-test` passes 5/5, `make pmm-test` and `make heap-test` pass, and the prebuilt `build/samcros-genesis-v0.5.iso` is 10,416,128 bytes (SHA-256 `b36c001ce11c4f834d1e3018d9e3a0e0818a9dbb3c7654a7736128c1aecb3576`). A QEMU CROW boot (entry selected from the GRUB menu; the repo default is the desktop entry) reached `crow>`, showed ticks 1364→1566, handled `int3`, reported PMM 2048 free frames, full heap reclaim, `heaptest` 8/8/realloc 128 ok, and no `FATAL`. The host-side agent system also passes `python3 -m agents demo --no-commit` with QA/integrator pass. See [BUILD_STATUS](docs/BUILD_STATUS.md) and [AGENT_SYSTEM](docs/AGENT_SYSTEM.md). The chosen next milestone is in [ADR-0002](docs/decisions/ADR-0002-kernel-memory-foundation.md).
 
 ## ⚡ Quick start
 
@@ -144,6 +144,20 @@ qemu-system-i386 \
 
 💡 In `-nographic` mode, use the serial terminal; the VGA text display is not visible in that mode.
 
+### 6️⃣ Use the host-side agent system (MVP)
+
+The `agents/` package is host-side Python, external to the OS. It turns a repository-aware task into a bounded plan, runs specialized agents and independent QA, records redacted evidence, and commits only allow-listed paths on a feature branch.
+
+```bash
+python3 -m agents demo --no-commit --no-boot   # fast verification
+python3 -m agents demo --no-commit             # with CROW boot
+python3 -m agents demo --branch feat/agent-system \
+  --paths .gitignore agents tests README.md CHANGELOG.md \
+           docs/AGENT_SYSTEM.md docs/AGENT_SYSTEM_STARTUP.md docs/BUILD_STATUS.md
+```
+
+The last form requests a commit only after QA passes. See [AGENT_SYSTEM.md](docs/AGENT_SYSTEM.md) and [AGENT_SYSTEM_STARTUP.md](docs/AGENT_SYSTEM_STARTUP.md). The system never pushes, merges, deploys, or commits to protected branches.
+
 ## 📱 Build on Android / Termux
 
 SAMCROS can be developed on an Android ARM64 device using Termux and Debian proot. The host is ARM64; the kernel target remains 32-bit x86, so a cross-toolchain is required.
@@ -165,7 +179,8 @@ The guide covers the cross-compiler, GRUB BIOS module files, ISO utilities, copy
 | `services/` | Early service design |
 | `system/` | System profiles and configuration |
 | `examples/` | CROW and monC examples |
-| `tests/` | Regression tests |
+| `tests/` | Regression tests, including the 39 agent-system tests |
+| `agents/` | Host-side multi-agent planner/executor, evidence, and gated commits |
 | `docs/` | Architecture, build status, release notes, and roadmap |
 
 ## 📚 Documentation
@@ -173,6 +188,8 @@ The guide covers the cross-compiler, GRUB BIOS module files, ISO utilities, copy
 - 📰 [Release notes](docs/RELEASE_NOTES.md)
 - 🧭 [Development roadmap](docs/ROADMAP.md)
 - 🧪 [Current build status and limitations](docs/BUILD_STATUS.md)
+- 🤖 [Host-side multi-agent system](docs/AGENT_SYSTEM.md)
+- 🚀 [Agent system startup/operating guide](docs/AGENT_SYSTEM_STARTUP.md)
 - 📱 [Android / Termux build guide](docs/ANDROID_BUILD.md)
 - 🐦 [CROW ISA notes](docs/CROW_ISA.md)
 - 🔣 [monC language reference](docs/MONC_LANGUAGE_REFERENCE.md)

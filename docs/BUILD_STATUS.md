@@ -49,19 +49,32 @@
 | Check | Command | Observed result |
 |---|---|---|
 | Version gate | `make version-check` | `version ok: 0.5.0` |
-| Python suite | `make test` | 14 tests, OK |
+| Python suite | `make test` | 53 tests, OK (14 host + 39 agent-system) |
 | Rust suite | `make monc-rust-test` | 10 passed, 0 failed |
 | ABI smoke | `make monc-abi-test` | build and smoke exit 0 |
-| Kernel and ISO | `make iso CC=i686-linux-gnu-gcc AS=i686-linux-gnu-as LD=i686-linux-gnu-ld` | `build/samcros-genesis-v0.5.iso`, sha256 `1d8b2637b56934d5decd8f96fdd686320d0dc72d0166a6df095967c608d46cc2` |
-| QEMU boot (CROW) | headless QEMU with serial capture | banner, CROW profile, PMM 65536 total / 2048 free (8 MiB), `GDT ok`, `IDT ok`, `interrupts enabled`, `crow>` prompt, no FATAL |
-| Timer | interactive `ticks` twice | 766 then 1067 across a ~3 s gap (~100 Hz) |
+| Kernel and ISO | `make iso CC=i686-linux-gnu-gcc AS=i686-linux-gnu-as LD=i686-linux-gnu-ld` | Current prebuilt `build/samcros-genesis-v0.5.iso`: 10,416,128 bytes, sha256 `b36c001ce11c4f834d1e3018d9e3a0e0818a9dbb3c7654a7736128c1aecb3576`. A rebuild can change the hash (tooling/timestamps); this handover preserves the prebuilt image. |
+| QEMU boot (CROW) | headless QEMU with serial capture; CROW entry selected from the GRUB menu | banner, CROW profile, PMM 65536 total / 2048 free (8 MiB), `GDT ok`, `IDT ok`, `interrupts enabled`, `crow>` prompt, ticks 1364→1566, `EXCEPTION #BP` handled, full heap reclaim, `heaptest` 8/8/realloc 128 ok, no FATAL |
+| Timer | interactive `ticks` twice | 1364 then 1566 across a ~2 s gap (~100 Hz) |
 | Fault recovery | interactive `int3` | `EXCEPTION #BP (breakpoint): handled, returning.` then `int3 returned; kernel still running.` |
 | PMM + heap | interactive `pmm`, `heap`, `heaptest` | PMM 65536 total / 2048 free; HEAP 258,777,088 free / total; heaptest 8/8, full reclaim, realloc 128 ok |
 | FATAL scan | serial log grep | 0 matches |
+| Agent-system demo (no commit) | `python3 -m agents demo --no-commit` | `status: completed`, `qa: pass`, `integrator: pass`, 7/20 tasks, depth 2/3, QA 16/16; final commit-enabled demo verified separately |
 
 Boot was verified with QEMU on the CROW profile under TCG with 256 MiB of guest RAM. Physical hardware remains unverified.
 
 A successful compile or valid Multiboot2 header is not proof of successful boot. A boot profile named `desktop` is not a completed graphical desktop. The `headless` profile is not a completed agent runtime.
+
+## Host-side agent system (MVP)
+
+The `agents/` package is a host-side Python MVP, external to SAMCROS. It implements the architect/kernel/monC/CROW/builder/QA/integrator roles, repository-aware intake, depth-3/5-child/20-task/2-retry budgets, plan validation (including self-replication and loop guards), redacted append-only evidence with SHA-256 manifests, an independent QA review, and a git guard that commits only explicit allow-listed paths on a non-protected feature branch.
+
+- 39 agent-system tests; full `make test` is 53/53 (14 host + 39 agent-system).
+- `python3 -m agents demo --no-commit` completed with `qa: pass` and `integrator: pass`; the commit-enabled demo is the final handover step.
+- The QA boot selects the CROW GRUB entry after the menu settles and detects a future default=1; a first-attempt boot failure can still be retried within the 2-retry budget. The final verdict is authoritative, but single-attempt boot reliability remains a known limitation.
+- The current `boot/grub/grub.cfg` uses `set default=0` (Graphical Desktop); CROW is entry 1. The QA selects CROW explicitly. Changing the default would alter boot behavior and was not done.
+- The OS has no kernel-resident agent runtime; this system is host-side only. It does not push, merge, deploy, or commit to protected branches, and it does not auto-apply code patches.
+
+See [AGENT_SYSTEM.md](AGENT_SYSTEM.md) and [AGENT_SYSTEM_STARTUP.md](AGENT_SYSTEM_STARTUP.md) for architecture, usage, and the commit gate.
 
 ## Next verification improvements
 
