@@ -65,6 +65,7 @@ def _options_from_args(args: argparse.Namespace) -> dict[str, Any]:
         "paths": list(getattr(args, "paths", None) or []),
         "boot": bool(getattr(args, "boot", True)),
         "rebuild_iso": bool(getattr(args, "rebuild_iso", False)),
+        "boot_attempts": int(getattr(args, "boot_attempts", 2) or 2),
         "publish_evidence": not bool(getattr(args, "no_publish", False)),
     }
 
@@ -126,6 +127,8 @@ def _merge_options(spec: dict[str, Any], args: argparse.Namespace) -> dict[str, 
         options["boot"] = False
     if getattr(args, "rebuild_iso", False):
         options["rebuild_iso"] = True
+    if getattr(args, "boot_attempts", None) is not None:
+        options["boot_attempts"] = max(1, int(args.boot_attempts))
     if getattr(args, "no_publish", False):
         options["publish_evidence"] = False
     return options
@@ -194,6 +197,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                 paths=args.paths,
                 boot=not args.no_boot,
                 rebuild_iso=args.rebuild_iso,
+                boot_attempts=args.boot_attempts or 2,
                 publish_evidence=not args.no_publish,
             ).to_dict()
             _save_spec(repo, spec)
@@ -285,6 +289,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
             paths=paths,
             boot=not args.no_boot,
             rebuild_iso=args.rebuild_iso,
+            boot_attempts=args.boot_attempts or 2,
             publish_evidence=not args.no_publish,
         ).to_dict()
         run_id = f"demo-{utc_now().replace(':','').replace('-','')}"
@@ -327,6 +332,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_intake.add_argument("--apply-commit", action="store_true", help="record that a commit is requested")
     p_intake.add_argument("--no-boot", action="store_true", help="do not include a boot smoke test")
     p_intake.add_argument("--rebuild-iso", action="store_true", help="request an ISO rebuild")
+    p_intake.add_argument("--boot-attempts", type=int, default=None, help="CROW boot attempts before QA fails (default 2)")
     p_intake.add_argument("--no-publish", action="store_true", help="do not publish evidence to agents/evidence")
     p_intake.set_defaults(func=cmd_intake)
 
@@ -340,6 +346,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--no-apply-commit", action="store_true", help="do not commit even if the task recorded a commit request")
     p_run.add_argument("--no-boot", action="store_true", help="skip the QEMU CROW boot smoke test")
     p_run.add_argument("--rebuild-iso", action="store_true", help="rebuild the ISO before verification")
+    p_run.add_argument("--boot-attempts", type=int, default=None, help="CROW boot attempts before QA fails (default 2)")
     p_run.add_argument("--no-publish", action="store_true", help="do not publish evidence to agents/evidence")
     p_run.add_argument("--run-id", help="override the run directory name")
     p_run.set_defaults(func=cmd_run)
@@ -361,6 +368,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_demo.add_argument("--no-commit", action="store_true", help="verify without committing")
     p_demo.add_argument("--no-boot", action="store_true", help="skip the QEMU boot smoke test")
     p_demo.add_argument("--rebuild-iso", action="store_true", help="rebuild the ISO before verification")
+    p_demo.add_argument("--boot-attempts", type=int, default=None, help="CROW boot attempts before QA fails (default 2)")
     p_demo.add_argument("--no-publish", action="store_true", help="do not publish evidence")
     p_demo.set_defaults(func=cmd_demo)
 

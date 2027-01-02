@@ -17,6 +17,10 @@ from .util import run_command, safe_name, sanitize_env, secret_findings
 
 PROTECTED_BRANCHES = {"main", "master", "release", "stable"}
 BRANCH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
+# QEMU serial captures can contain trailing spaces from terminal rendering.
+# They are generated artifacts, not source; still refuse whitespace in source/docs.
+GENERATED_ARTIFACT_RE = re.compile(r"^agents/evidence/runs/.*/artifacts/.*\.log$")
+WHITESPACE_PROBLEM_RE = re.compile(r"^\S+:\d+:,? trailing whitespace\.?$")
 
 
 def normalize_repo_path(path: str) -> str:
@@ -233,7 +237,13 @@ class GitGuard:
         self._scan_text(cached_diff, "staged diff")
         check = self.git(["diff", "--cached", "--check"], check=False)
         if check.returncode != 0:
-            raise SafetyViolation(f"staged diff has whitespace problems: {check.stdout}{check.stderr}")
+            output = check.stdout + check.stderr
+            problems = [line for line in output.splitlines() if WHITESPACE_PROBLEM_RE.match(line)]
+            non_generated = [
+                line for line in problems if not GENERATED_ARTIFACT_RE.match(line.split(":", 1)[0])
+            ]
+            if non_generated or not problems:
+                raise SafetyViolation(f"staged diff has whitespace problems: {output}")
 
         commit_args = ["commit", "-m", message]
         if author:

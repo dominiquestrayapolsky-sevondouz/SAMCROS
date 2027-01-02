@@ -57,6 +57,10 @@ class Plan:
     def stats(self) -> dict:
         return plan_stats(self)
 
+    @property
+    def execution_order(self) -> list[str]:
+        return [node.id for node in execution_order(self)]
+
     def to_dict(self) -> dict:
         def node_dict(node: PlanNode) -> dict:
             return {
@@ -82,6 +86,51 @@ def _assign_ids(node: PlanNode, prefix: str = "n") -> None:
     node.id = f"{prefix}{abs(hash((node.agent, node.goal))) % 10**8:06x}"
     for index, child in enumerate(node.children, start=1):
         _assign_ids(child, f"{node.id}-{index}-")
+
+
+def execution_order(plan: Plan) -> list[PlanNode]:
+    """Return nodes in an order that respects tree edges and dependency edges.
+
+    Tree edges mean a parent must run before its children. Dependency edges add
+    extra constraints, including cross-branch dependencies. Kahn's algorithm with
+    a deterministic ready-set based on plan order makes the result stable.
+    """
+
+    nodes = plan.by_id()
+    parent: dict[str, str | None] = {}
+
+    def index(node: PlanNode, parent_id: str | None) -> None:
+        parent[node.id] = parent_id
+        for child in node.children:
+            index(child, node.id)
+
+    index(plan.root, None)
+    predecessors: dict[str, set[str]] = {}
+    dependents: dict[str, list[str]] = {node_id: [] for node_id in nodes}
+    for node in plan.nodes():
+        preds = set(node.depends_on)
+        if parent[node.id] is not None:
+            preds.add(parent[node.id])
+        predecessors[node.id] = preds
+        for dep in preds:
+            dependents[dep].append(node.id)
+
+    indegree = {node_id: len(preds) for node_id, preds in predecessors.items()}
+    ready = [node_id for node_id, degree in indegree.items() if degree == 0]
+    order: list[PlanNode] = []
+    while ready:
+        current = next(node for node in plan.nodes() if node.id in ready)
+        ready.remove(current.id)
+        order.append(current)
+        for dependent in dependents[current.id]:
+            indegree[dependent] -= 1
+            if indegree[dependent] == 0:
+                ready.append(dependent)
+
+    if len(order) != len(nodes):
+        remaining = [node.id for node in plan.nodes() if node.id not in {item.id for item in order}]
+        raise PlanValidationError(f"dependency cycle involving: {', '.join(remaining)}")
+    return order
 
 
 def validate_plan(
@@ -136,6 +185,12 @@ def validate_plan(
             walk(child, depth + 1, node.agent)
 
     walk(plan.root, 0, None)
+    # The tree plus dependencies must form a DAG; a cycle would make execution
+    # order impossible and could otherwise hide a cross-branch deadlock.
+    try:
+        execution_order(plan)
+    except PlanValidationError as exc:
+        raise PlanValidationError(f"dependency graph invalid: {exc}") from exc
 
 
 def plan_stats(plan: Plan) -> dict:
@@ -159,4 +214,6 @@ def plan_stats(plan: Plan) -> dict:
         "by_agent": by_agent,
         "by_depth": by_depth,
         "max_depth": max(depths.values(), default=0),
+        "dependencies": sum(len(node.depends_on) for node in nodes),
+        "execution_order": [node.id for node in execution_order(plan)],
     }

@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from ..models import Check, CommandResult, Review
+from ..models import Check, CommandResult, Finding, Review
 from ..util import secret_findings, sha256_file
 from .base import Agent
 
@@ -17,6 +17,7 @@ class QAAgent(Agent):
     name = "qa"
     role = "Runs the suite independently, boots the CROW profile headless, checks timers/faults/heap, and produces the review gate."
     allowed_commands = ("make", "python3", "qemu-system-i386", "sha256sum")
+    default_boot_attempts = 2
 
     def run(self, task: Any, context: Any) -> AgentResult:
         input_data = task.input or {}
@@ -37,19 +38,22 @@ class QAAgent(Agent):
             tests.append({"label": label, "argv": argv, "ok": result.ok, "returncode": result.returncode})
             checks.append(Check(label, result.ok, f"exit {result.returncode}" if result.ok else (result.stderr or result.stdout)[:1200]))
 
-        boot_info: dict[str, Any] = {"attempted": run_boot}
+        boot_info: dict[str, Any] = {"attempted": False, "checks": [], "attempts": []}
         if run_boot:
-            boot_info = self._boot_qemu(task)
+            attempts = max(1, int(input_data.get("boot_attempts", self.default_boot_attempts)))
+            boot_info = self._boot_attempts(task, attempts)
             checks.extend(boot_info.get("checks", []))
-            if boot_info.get("log"):
-                self.info(
-                    task,
-                    "CROW boot serial log captured",
-                    f"{boot_info['log']} ({boot_info.get('bytes', 0)} bytes, sha256 {(boot_info.get('sha256') or '')[:16]}...)",
-                )
-            for finding in boot_info.get("findings", []):
-                task.findings.append(finding)
-                self.log.finding(task.id, self.name, finding)
+            self.info(
+                task,
+                "CROW boot attempt summary",
+                f"attempts={boot_info.get('attempt_count')} passed_attempt={boot_info.get('passed_attempt')}",
+            )
+            for finding in boot_info.get("all_findings", []):
+                # The attempt helper records these; keeping this idempotent for
+                # direct callers of run() with a prebuilt boot_info.
+                if not any(item.title == finding.title and item.detail == finding.detail for item in task.findings):
+                    task.findings.append(finding)
+                    self.log.finding(task.id, self.name, finding)
 
         review = self._review(checks, boot_info, task)
         task.result = None
@@ -76,9 +80,73 @@ class QAAgent(Agent):
         match = re.search(r"^\s*set\s+default\s*=\s*(\d+)", text, re.MULTILINE)
         return bool(match and int(match.group(1)) == 1)
 
-    def _boot_qemu(self, task: Any) -> dict[str, Any]:
+    def _boot_attempts(self, task: Any, attempts: int) -> dict[str, Any]:
+        """Run up to ``attempts`` boot attempts and return the best result.
+
+        A pass on a later attempt is recorded as a recovery, not hidden: every
+        attempt gets its own log/sha256/command evidence, and the returned boot
+        info includes the full attempt list. If every attempt fails, the last
+        attempt is returned with ``passed_attempt`` set to None.
+        """
+
+        attempts_data: list[dict[str, Any]] = []
+        passed: dict[str, Any] | None = None
+        for attempt in range(1, max(1, attempts) + 1):
+            info = self._boot_qemu(task, attempt=attempt, total_attempts=attempts)
+            info["attempt"] = attempt
+            attempts_data.append(info)
+            if all(check.passed for check in info.get("checks", [])):
+                passed = info
+                break
+
+        if passed is None:
+            passed = attempts_data[-1] if attempts_data else {
+                "attempted": True,
+                "checks": [],
+                "findings": [],
+                "markers": {},
+                "log": None,
+                "bytes": 0,
+                "sha256": None,
+                "returncode": -1,
+            }
+
+        passed = dict(passed)
+        passed["attempts"] = attempts_data
+        passed["attempt_count"] = len(attempts_data)
+        passed["passed_attempt"] = next(
+            (
+                index
+                for index, info in enumerate(attempts_data, start=1)
+                if all(check.passed for check in info.get("checks", []))
+            ),
+            None,
+        )
+        passed["all_findings"] = [
+            finding for info in attempts_data for finding in info.get("findings", [])
+        ]
+        if passed["passed_attempt"] not in (None, 1):
+            finding = Finding(
+                self.name,
+                "medium",
+                "Boot recovered on retry",
+                f"Attempt {passed['passed_attempt']}/{passed['attempt_count']} passed after earlier failure(s)",
+            )
+            task.findings.append(finding)
+            self.log.finding(task.id, self.name, finding)
+            passed["recovery_finding"] = finding.to_dict()
+        elif passed["passed_attempt"] == 1 and attempts_data:
+            passed["recovery_finding"] = None
+        return passed
+
+    def _boot_qemu(self, task: Any, attempt: int = 1, total_attempts: int = 1) -> dict[str, Any]:
         iso = self.repo.iso_path()
-        log_path = self.run_dir / "artifacts" / "boot" / "qemu-crow-serial.log"
+        log_path = (
+            self.run_dir
+            / "artifacts"
+            / "boot"
+            / f"qemu-crow-serial-attempt-{attempt}.log"
+        )
         log_path.parent.mkdir(parents=True, exist_ok=True)
         if not iso.is_file():
             finding = self.fail(
@@ -177,7 +245,12 @@ class QAAgent(Agent):
             ok=False,
         )
         # Log the boot as a command evidence entry, but keep the parsed checks separate.
-        self.log.command(task.id, self.name, result, summary="QEMU CROW boot smoke test")
+        self.log.command(
+            task.id,
+            self.name,
+            result,
+            summary=f"QEMU CROW boot smoke test (attempt {attempt}/{total_attempts})",
+        )
 
         ticks = [int(value) for value in re.findall(r"ticks:\s*(\d+)\s*\(PIT 100 Hz\)", log)]
         tick_delta = (ticks[-1] - ticks[-2]) if len(ticks) >= 2 else 0
@@ -230,7 +303,9 @@ class QAAgent(Agent):
                         )
                     )
         return {
+            "attempt": attempt,
             "attempted": True,
+            "total_attempts": total_attempts,
             "log": str(log_path.relative_to(self.repo.root)) if log_path.exists() else None,
             "bytes": log_path.stat().st_size if log_path.exists() else 0,
             "sha256": sha256_file(log_path) if log_path.exists() else None,
@@ -248,6 +323,16 @@ class QAAgent(Agent):
             summary = f"{len(failed)} of {len(checks)} QA checks failed: " + "; ".join(c.name for c in failed)
         else:
             verdict = "pass"
-            summary = f"All {len(checks)} QA checks passed, including independent suite execution and CROW boot smoke test."
+            attempt_note = ""
+            passed_attempt = boot_info.get("passed_attempt")
+            attempt_count = boot_info.get("attempt_count") or 1
+            if passed_attempt and passed_attempt > 1:
+                attempt_note = f" CROW boot recovered on attempt {passed_attempt}/{attempt_count}."
+            elif passed_attempt:
+                attempt_note = f" CROW boot attempt {passed_attempt}/{attempt_count}."
+            summary = (
+                f"All {len(checks)} QA checks passed, including independent suite execution "
+                f"and CROW boot smoke test.{attempt_note}"
+            )
         # The evidence log entry for the review is added by the orchestrator/agent.
         return Review(verdict=verdict, checks=checks, summary=summary)

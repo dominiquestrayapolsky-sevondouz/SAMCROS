@@ -102,6 +102,55 @@ class EvidenceLogTests(unittest.TestCase):
             for name, meta in manifest["files"].items():
                 self.assertEqual(sha256_file(dest / name), meta["sha256"])
 
+    def test_publish_snapshot_preserves_previous(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "agents" / "evidence"
+            log1 = EvidenceLog(Path(tmp) / "run-1")
+            log1.command(
+                "task-1",
+                "qa",
+                CommandResult(
+                    argv=["make", "test"],
+                    returncode=0,
+                    duration_s=1.0,
+                    stdout="ok",
+                    stderr="",
+                    artifact=None,
+                    ok=True,
+                ),
+                summary="first snapshot",
+            )
+            log1.publish_snapshot(root, "run-1", {"status": "completed"})
+            old_files = {
+                str(path.relative_to(root)): sha256_file(path)
+                for path in (root / "runs" / "run-1").rglob("*")
+                if path.is_file()
+            }
+
+            log2 = EvidenceLog(Path(tmp) / "run-2")
+            log2.command(
+                "task-2",
+                "qa",
+                CommandResult(
+                    argv=["make", "test"],
+                    returncode=0,
+                    duration_s=1.0,
+                    stdout="ok",
+                    stderr="",
+                    artifact=None,
+                    ok=True,
+                ),
+                summary="second snapshot",
+            )
+            log2.publish_snapshot(root, "run-2", {"status": "completed"})
+
+            for relative, digest in old_files.items():
+                self.assertEqual(sha256_file(root / relative), digest)
+            self.assertTrue((root / "runs" / "run-1" / "report.json").is_file())
+            self.assertTrue((root / "runs" / "run-2" / "report.json").is_file())
+            index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(index["snapshots"]), 2)
+
     def test_sha256_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "f"

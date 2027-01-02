@@ -10,12 +10,12 @@
 - Repository-aware intake, hard budgets (depth 3, 5 children, 20 tasks, 2 retries), plan validation (self-replication, duplicate-goal loops, unknown agents, over-budget branches), retries with preserved commit side effects, findings, and status distinction (`completed`, `ready_for_integration`, `needs_changes`, `failed`).
 - Append-only, redacted evidence (`evidence.jsonl`), reports, artifacts, and a published snapshot (`agents/evidence/`) with SHA-256/byte manifests.
 - Git guard: feature branch only, protected branches refused, explicit allow-listed paths only, no unrelated staged/index changes, no push/merge/rebase/reset/clean/rm/mv/checkout-discard/amend/-a/--all/--force/--no-verify, secret scans of worktree/staged diff/message/logs, and no commit when any changed file is outside the allow-list.
-- 40 agent-system tests; full `make test` is 54 tests (14 pre-existing host tests + 40 agent-system tests).
+- 50 agent-system tests; full `make test` is 64 tests (14 pre-existing host tests + 50 agent-system tests).
 - `docs/AGENT_SYSTEM.md`, `docs/AGENT_SYSTEM_STARTUP.md`, updated `docs/BUILD_STATUS.md`, and this handover.
 
 ## Verification evidence (pre-demo)
 
-- `make test`: **54 tests, OK**.
+- `make test`: **64 tests, OK** (14 pre-existing + 50 agent-system).
 - `make version-check`: `version ok: 0.5.0`.
 - `make monc-rust-test`: **10 passed, 0 failed**.
 - `make monc-abi-test`: build and smoke exit 0.
@@ -33,8 +33,9 @@ Run from the repository root after the docs/state cleanup:
 ```bash
 python3 -m agents demo \
   --branch feat/agent-system \
-  --paths .gitignore agents tests README.md CHANGELOG.md \
-           docs/AGENT_SYSTEM.md docs/AGENT_SYSTEM_STARTUP.md docs/AGENT_SYSTEM_HANDOVER.md docs/BUILD_STATUS.md
+  --paths Makefile .gitignore agents tests README.md CHANGELOG.md \
+           docs/AGENT_SYSTEM.md docs/AGENT_SYSTEM_STARTUP.md docs/AGENT_SYSTEM_HANDOVER.md \
+           docs/AGENT_SYSTEM_NEXT_PLAN.md docs/AGENT_SYSTEM_PHASE_REPORT.md docs/BUILD_STATUS.md
 ```
 
 The demo runs the verification plan and asks the integrator to commit only the allow-listed paths after QA passes. Expected: `status: completed`, `qa: pass`, `integrator: pass`, a non-null commit object, and a clean worktree (modulo ignored run artifacts).
@@ -51,7 +52,7 @@ Then:
 
 1. Confirm the commit subject is `feat(agents): add SAMCROS multi-agent development system` and the paths are the intended handover files (not `agents/state/` run artifacts).
 2. Re-run a fresh secret scan over the committed/changed files.
-3. Re-run `make test` (expect 54/54 OK) and the individual Rust/ABI/PMM/heap targets.
+3. Re-run `make test` (expect 64/64 OK) and the individual Rust/ABI/PMM/heap targets.
 4. Boot the current prebuilt ISO in QEMU with the CROW entry selected; assert the CROW banner/profile/kernel entry, `crow>`, two tick readings, `int3` recovery, PMM free frames, full heap reclaim, `heaptest` 8/8/realloc, and no `FATAL`.
 5. Check `agents/evidence/manifest.json` hashes and the final report/evidence status.
 

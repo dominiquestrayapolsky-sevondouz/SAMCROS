@@ -193,18 +193,20 @@ The demo's default path list is `.gitignore`, `agents`, `tests`, `docs/AGENT_SYS
 
 ## 8. Tests and current results
 
-The agent system has 40 dedicated tests in `tests/test_agents_*.py`; the full `make test` suite is **54 tests** (14 pre-existing SAMCROS/host tests + 40 agent-system tests). Latest full run: **54 tests, OK** (2027-01-02).
+The agent system has 50 dedicated tests in `tests/test_agents_*.py`; the full `make test` suite is **64 tests** (14 pre-existing SAMCROS/host tests + 50 agent-system tests). Latest full run: **64 tests, OK** (2027-01-02).
 
 | Test file | Coverage |
 |---|---|
 | `tests/test_agents_budget.py` (11) | Documented limits; depth/child/total/retry/duplicate enforcement; plan validation for self-replication, too many children, duplicate-agent goal loops, unknown agents. |
 | `tests/test_agents_intake.py` (6) | Repo snapshot/Makefile targets; force-push refusal; prohibition-not-request; agent detection; allowed paths; empty task. |
-| `tests/test_agents_evidence.py` (6) | Redaction of token/Bearer/private-key shapes; findings do not leak values; valid redacted JSONL; findings/reviews; publish redaction and hashes; SHA-256. |
-| `tests/test_agents_gitguard.py` (7) | Refuses commits on main; allow-list/unrelated changes; secret worktree/commit message; no-op commit; destructive git commands; branch guard. |
+| `tests/test_agents_evidence.py` (7) | Redaction of token/Bearer/private-key shapes; findings do not leak values; valid redacted JSONL; findings/reviews; publish redaction and hashes; SHA-256; non-destructive snapshot preservation and index. |
+| `tests/test_agents_gitguard.py` (9) | Refuses commits on main; allow-list/unrelated changes; secret worktree/commit message; no-op commit; destructive git commands; branch guard; dotfile allow-listed path commits; generated boot-log whitespace allowed while source whitespace still refuses. |
+| `tests/test_agents_dependencies.py` (5) | Dependency DAG validation (cycles, missing deps), Kahn execution order, blocked descendants, retry/commit preservation, and verification-plan edges (verifiers -> QA -> integrator). |
+| `tests/test_agents_qa_retries.py` (3) | QA boot recovery on the second attempt, all-attempt failure recording, and no false recovery on a single successful attempt. |
 | `tests/test_agents_orchestrator.py` (5) | Retry-success and retry-exhaustion budgets; plan rejection before execution; real integrator allow-listed commit; real integrator secret refusal with no commit. |
 | `tests/test_agents_cli.py` (4) | CLI help; intake writes a read-only spec; run requires a task; status/report. |
 
-Related host suites (separate from the 54 Python tests): Rust monC 10/10, C ABI smoke 5/5, PMM host tests pass, heap host tests pass, version gate 0.5.0, kernel/ISO build and validator. The full `make test` also runs the version gate and the pre-existing Python regression suite.
+Related host suites (separate from the 64 Python tests): Rust monC 10/10, C ABI smoke 5/5, PMM host tests pass, heap host tests pass, version gate 0.5.0, kernel/ISO build and validator. The full `make test` also runs the version gate and the pre-existing Python regression suite.
 
 The real Integrator tests use temporary git repos and verify both the allow-listed commit and the secret refusal/no-commit paths. They do not modify the SAMCROS source or the prebuilt ISO.
 
@@ -237,7 +239,7 @@ New/modified files for this MVP (the final commit's `git show --stat` is authori
 
 - Core package: `agents/__init__.py`, `__main__.py`, `budget.py`, `cli.py`, `errors.py`, `evidence.py`, `gitguard.py`, `intake.py`, `models.py`, `orchestrator.py`, `plan.py`, `repo.py`, `util.py`.
 - Agents: `agents/agents/{__init__,base,architect,kernel,monc,crow,builder,qa,integrator}.py`.
-- Tests: `tests/agents_support.py`, `tests/test_agents_budget.py`, `test_agents_cli.py`, `test_agents_evidence.py`, `test_agents_gitguard.py`, `test_agents_intake.py`, `test_agents_orchestrator.py`.
+- Tests: `tests/agents_support.py`, `test_agents_budget.py`, `test_agents_cli.py`, `test_agents_dependencies.py`, `test_agents_evidence.py`, `test_agents_gitguard.py`, `test_agents_intake.py`, `test_agents_orchestrator.py`, `test_agents_qa_retries.py`.
 - Docs: `docs/AGENT_SYSTEM.md`, `docs/AGENT_SYSTEM_STARTUP.md`, updated `docs/BUILD_STATUS.md`, `README.md`, `CHANGELOG.md`.
 - Published evidence: `agents/evidence/` (latest run, manifest, artifacts), with `agents/state/` gitignored.
 - `.gitignore` keeps `agents/state/` out of commits.

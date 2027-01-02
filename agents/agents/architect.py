@@ -58,6 +58,23 @@ class ArchitectAgent(Agent):
         )
 
     # ------------------------------------------------------------ plans
+    def _link_dependencies(self, plan: Plan) -> Plan:
+        """Encode verifier -> QA -> integrator edges for the standard plans."""
+
+        nodes = plan.by_id()
+        qa = next((node for node in nodes.values() if node.agent == "qa"), None)
+        integrator = next((node for node in nodes.values() if node.agent == "integrator"), None)
+        verifiers = [
+            node
+            for node in nodes.values()
+            if node.agent in {"kernel", "monc", "crow", "builder"}
+        ]
+        if qa is not None:
+            qa.depends_on = [node.id for node in verifiers]
+        if integrator is not None and qa is not None:
+            integrator.depends_on = [qa.id]
+        return plan
+
     def _verification_plan(self, task: Any, budget: RunBudget, repo: Repository, opts: dict[str, Any] | None = None) -> Plan:
         opts = opts or {}
         boot = bool(opts.get("boot", True))
@@ -91,7 +108,11 @@ class ArchitectAgent(Agent):
                 PlanNode(
                     agent="qa",
                     goal="Run the independent full test suite and CROW boot smoke test",
-                    input={"boot": boot, "rebuild_iso": False},
+                    input={
+                        "boot": boot,
+                        "rebuild_iso": False,
+                        "boot_attempts": int(opts.get("boot_attempts", 2)),
+                    },
                     children=[
                         PlanNode(
                             agent="integrator",
@@ -106,7 +127,7 @@ class ArchitectAgent(Agent):
                 ),
             ],
         )
-        return Plan(
+        plan = Plan(
             root_goal=task.goal,
             root=root,
             acceptance=[
@@ -126,6 +147,7 @@ class ArchitectAgent(Agent):
             ],
             metadata={"mode": "verification", "repo_head": repo.head()},
         )
+        return self._link_dependencies(plan)
 
     def _implementation_plan(self, task: Any, budget: RunBudget, repo: Repository, opts: dict[str, Any] | None = None) -> Plan:
         opts = opts or {}
@@ -158,7 +180,11 @@ class ArchitectAgent(Agent):
                 PlanNode(
                     agent="qa",
                     goal="Run the independent full test suite and boot smoke test when requested",
-                    input={"boot": bool(task.input.get("boot", False)), "rebuild_iso": False},
+                    input={
+                        "boot": bool(task.input.get("boot", False)),
+                        "rebuild_iso": False,
+                        "boot_attempts": int(opts.get("boot_attempts", 2)),
+                    },
                     children=[
                         PlanNode(
                             agent="integrator",
@@ -173,7 +199,7 @@ class ArchitectAgent(Agent):
                 ),
             ],
         )
-        return Plan(
+        plan = Plan(
             root_goal=task.goal,
             root=root,
             acceptance=[
@@ -190,6 +216,7 @@ class ArchitectAgent(Agent):
             ],
             metadata={"mode": "implementation", "repo_head": repo.head()},
         )
+        return self._link_dependencies(plan)
 
     def _generic_plan(self, task: Any, budget: RunBudget, repo: Repository, opts: dict[str, Any] | None = None) -> Plan:
         opts = opts or {}
@@ -202,7 +229,11 @@ class ArchitectAgent(Agent):
                 PlanNode(
                     agent="qa",
                     goal="Run available checks and record an evidence-backed assessment",
-                    input={"boot": bool(task.input.get("boot", False)), "rebuild_iso": False},
+                    input={
+                        "boot": bool(task.input.get("boot", False)),
+                        "rebuild_iso": False,
+                        "boot_attempts": int(opts.get("boot_attempts", 2)),
+                    },
                     children=[
                         PlanNode(
                             agent="integrator",
@@ -217,7 +248,7 @@ class ArchitectAgent(Agent):
                 )
             ],
         )
-        return Plan(
+        plan = Plan(
             root_goal=task.goal,
             root=root,
             acceptance=[
@@ -229,3 +260,4 @@ class ArchitectAgent(Agent):
             risks=["The task may be outside the built-in agent capabilities; the result will say so rather than fabricate success"],
             metadata={"mode": "generic", "repo_head": repo.head()},
         )
+        return self._link_dependencies(plan)

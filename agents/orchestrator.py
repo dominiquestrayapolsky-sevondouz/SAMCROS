@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -13,7 +14,7 @@ from .budget import RunBudget
 from .errors import BudgetExceeded, PlanValidationError, SafetyViolation
 from .evidence import EvidenceLog
 from .models import AgentResult, Check, Evidence, Finding, Review, RunReport, Task
-from .plan import Plan, validate_plan
+from .plan import Plan, execution_order, validate_plan
 from .repo import Repository
 from .util import jsonable, utc_now, write_json
 
@@ -94,7 +95,7 @@ class Orchestrator:
 
         try:
             validate_plan(plan, self.budget, self.agents.keys())
-            self._execute_node(plan.root, root_task, 0, ctx)
+            self._execute_ordered(plan, root_task, ctx)
         except (BudgetExceeded, PlanValidationError) as exc:
             root_task.status = "failed"
             root_task.error = str(exc)
@@ -105,43 +106,126 @@ class Orchestrator:
 
         report = self._build_report(spec, plan, ctx)
         report_path = self.run_dir / "report.json"
-        write_json(report_path, report.to_dict())
-        markdown = self._report_markdown(report)
-        (self.run_dir / "report.md").write_text(markdown, encoding="utf-8")
+
+        def write_report() -> None:
+            write_json(report_path, report.to_dict())
+            markdown = self._report_markdown(report)
+            (self.run_dir / "report.md").write_text(markdown, encoding="utf-8")
+
+        write_report()
         if publish and (self.run_dir / "evidence.jsonl").exists():
             try:
-                self.log.publish(self.repo.root / "agents" / "evidence", report.to_dict())
+                snapshot_root = self.repo.root / "agents" / "evidence"
+                base_snapshot = snapshot_root / "runs" / self.run_dir.name
+                snapshot = base_snapshot
+                if snapshot.exists():
+                    snapshot = snapshot_root / "runs" / f"{self.run_dir.name}-{uuid.uuid4().hex[:8]}"
+                report.published_snapshot = str(snapshot)
+                if report.published_snapshot not in report.evidence_files:
+                    report.evidence_files.append(report.published_snapshot)
+                write_report()
+                published = self.log.publish_snapshot(
+                    snapshot_root,
+                    self.run_dir.name,
+                    report.to_dict(),
+                    snapshot_path=snapshot,
+                )
+                report.published_snapshot = published["snapshot"]
+                write_report()
             except Exception as exc:  # publication must not hide the run result
                 root_task.findings.append(
                     Finding(agent="coordinator", severity="medium", title="Evidence publication failed", detail=str(exc))
                 )
-                write_json(report_path, report.to_dict())
+                write_report()
         return report
 
     # ---------------------------------------------------------- execution
-    def _execute_node(self, node: Any, parent_task: Task, depth: int, ctx: RunContext) -> None:
-        if node.agent == "coordinator":
+    def _execute_ordered(self, plan: Plan, root_task: Task, ctx: RunContext) -> None:
+        """Execute the plan in dependency order, gating dependents on success.
+
+        Tree edges imply parent-before-child; ``depends_on`` adds cross-branch
+        constraints. A failed or blocked node blocks its descendants without
+        executing them, while independent branches can still complete.
+        """
+
+        parent_by_id: dict[str, str | None] = {}
+        depth_by_id: dict[str, int] = {}
+        tasks_by_node: dict[str, Task] = {plan.root.id: root_task}
+        blocked_nodes: set[str] = set()
+
+        def index(node: Any, parent_id: str | None, depth: int) -> None:
+            parent_by_id[node.id] = parent_id
+            depth_by_id[node.id] = depth
             for child in node.children:
-                self._execute_child(child, parent_task, depth + 1, ctx)
-            return
+                index(child, node.id, depth + 1)
 
-        task = self._make_task(node, parent_task, depth, ctx)
-        ctx.tasks.append(task)
-        self._run_task(task, node, ctx)
-        # Children run after the node, which is what QA -> Integrator needs.
-        for child in node.children:
-            self._execute_child(child, task, depth + 1, ctx)
+        index(plan.root, None, 0)
 
-    def _execute_child(self, node: Any, parent_task: Task, depth: int, ctx: RunContext) -> None:
-        try:
-            self._execute_node(node, parent_task, depth, ctx)
-        except BudgetExceeded as exc:
-            parent_task.status = "failed"
-            parent_task.error = str(exc)
-            parent_task.findings.append(
-                Finding(agent="coordinator", severity="critical", title="Budget limit exceeded", detail=str(exc))
-            )
-            self.log.finding(parent_task.id, "coordinator", parent_task.findings[-1])
+        def subtree(node_id: str) -> list[str]:
+            node = plan.by_id()[node_id]
+            result = [node_id]
+            for child in node.children:
+                result.extend(subtree(child.id))
+            return result
+
+        def make_task(node: Any) -> Task:
+            parent_id = parent_by_id[node.id]
+            parent_task = tasks_by_node[parent_id] if parent_id is not None else root_task
+            task = self._make_task(node, parent_task, depth_by_id[node.id], ctx)
+            tasks_by_node[node.id] = task
+            ctx.tasks.append(task)
+            return task
+
+        def block_subtree(node_id: str, reason: str) -> None:
+            blocked_nodes.update(subtree(node_id))
+            task = tasks_by_node.get(node_id)
+            if task is not None and task.status in {"pending", "running"}:
+                task.status = "blocked"
+                task.error = reason
+                task.findings.append(
+                    Finding(agent="coordinator", severity="high", title="Blocked", detail=reason)
+                )
+                self.log.finding(task.id, "coordinator", task.findings[-1])
+
+        for node in execution_order(plan):
+            if node is plan.root:
+                continue
+            if node.id in blocked_nodes:
+                task = make_task(node)
+                task.status = "blocked"
+                task.error = "Blocked by an earlier dependency or failure."
+                task.findings.append(
+                    Finding(agent="coordinator", severity="high", title="Blocked", detail=task.error)
+                )
+                self.log.finding(task.id, "coordinator", task.findings[-1])
+                continue
+
+            task = make_task(node)
+            unmet = [
+                dependency
+                for dependency in node.depends_on
+                if tasks_by_node.get(dependency) is None
+                or tasks_by_node[dependency].status != "succeeded"
+            ]
+            if unmet:
+                block_subtree(node.id, "Unmet dependencies: " + ", ".join(unmet))
+                continue
+
+            self._run_task(task, node, ctx)
+            if task.status == "failed":
+                detail = task.error or (task.result.summary if task.result else "unknown error")
+                block_subtree(node.id, f"Task failed: {detail}")
+
+        failed = [task for task in ctx.tasks if task.status == "failed"]
+        blocked = [task for task in ctx.tasks if task.status == "blocked"]
+        if failed:
+            root_task.status = "failed"
+            root_task.error = f"{len(failed)} task(s) failed"
+        elif blocked:
+            root_task.status = "blocked"
+            root_task.error = f"{len(blocked)} task(s) blocked"
+        else:
+            root_task.status = "succeeded"
 
     def _make_task(self, node: Any, parent_task: Task, depth: int, ctx: RunContext) -> Task:
         base = f"{parent_task.id}-{node.agent}-{node.id[-6:]}"
@@ -188,6 +272,7 @@ class Orchestrator:
                 self.log.note(task.id, task.agent, "agent exception", error=str(exc))
             task.result = result
             ctx.results[task.id] = result
+            self._record_attempt(task, result)
             self._store_review(task, result, ctx)
             if result.status != "fail":
                 task.status = "succeeded"
@@ -211,6 +296,21 @@ class Orchestrator:
                 time.sleep(0.25)
                 continue
             return
+
+    def _record_attempt(self, task: Task, result: AgentResult) -> None:
+        data = result.data or {}
+        review = data.get("review")
+        task.attempt_history.append(
+            {
+                "attempt": task.attempts,
+                "status": result.status,
+                "summary": result.summary,
+                "commit": data.get("commit"),
+                "commit_input": (task.input or {}).get("_commit_info"),
+                "changed_files": data.get("changed_files"),
+                "review_verdict": review.get("verdict") if isinstance(review, dict) else None,
+            }
+        )
 
     def _store_review(self, task: Task, result: AgentResult, ctx: RunContext) -> None:
         review_data = result.data.get("review")
@@ -242,6 +342,8 @@ class Orchestrator:
                     "status": task.status,
                     "attempts": task.attempts,
                     "max_attempts": task.max_attempts,
+                    "attempt_history": task.attempt_history,
+                    "blocked": task.status == "blocked",
                     "error": task.error,
                     "finding_count": len(task.findings),
                     "findings": [f.to_dict() for f in task.findings],
@@ -252,6 +354,7 @@ class Orchestrator:
         qa = self.context_reviews.get("qa")
         integrator = self.context_reviews.get("integrator")
         failed = [t for t in ctx.tasks if t.status == "failed"]
+        blocked = [t for t in ctx.tasks if t.status == "blocked"]
         commit = None
         integrator_task = next((t for t in ctx.tasks if t.agent == "integrator" and t.result), None)
         if integrator_task and integrator_task.result:
@@ -260,6 +363,8 @@ class Orchestrator:
         tests = qa_task.result.data.get("tests", []) if qa_task and qa_task.result else []
         if failed:
             status = "failed"
+        elif blocked:
+            status = "blocked"
         elif qa is None or qa.verdict != "pass":
             status = "failed"
         elif integrator is not None and integrator.verdict != "pass":
@@ -350,6 +455,8 @@ class Orchestrator:
             lines.append("No integrator review was recorded.")
         if report.commit:
             lines.extend(["", f"Commit: `{report.commit.get('commit')}` on `{report.commit.get('branch')}`"])
+        if report.published_snapshot:
+            lines.extend(["", "## Published snapshot", "", f"`{report.published_snapshot}`"])
         if report.changed_files:
             lines.extend(["", "## Changed files", ""])
             lines.extend(f"- `{path}`" for path in report.changed_files[:200])

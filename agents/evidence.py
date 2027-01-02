@@ -122,6 +122,64 @@ class EvidenceLog:
             }
         )
 
+    def publish_snapshot(
+        self,
+        destination_root: str | Path,
+        run_id: str,
+        report: dict[str, Any] | None = None,
+        *,
+        snapshot_path: str | Path | None = None,
+    ) -> dict[str, Any]:
+        """Publish a new immutable snapshot and update a non-evidence index.
+
+        Existing snapshots are never modified. The index is a pointer file, not
+        evidence, so adding a new run does not rewrite prior reports/manifests.
+        """
+
+        root = Path(destination_root).resolve()
+        if snapshot_path is not None:
+            snapshot = Path(snapshot_path).resolve()
+            if snapshot.exists():
+                raise FileExistsError(f"evidence snapshot already exists: {snapshot}")
+        else:
+            snapshot = root / "runs" / str(run_id)
+            if snapshot.exists():
+                snapshot = root / "runs" / f"{run_id}-{uuid.uuid4().hex[:8]}"
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+
+        payload = dict(report) if isinstance(report, dict) else report
+        if isinstance(payload, dict):
+            payload["published_snapshot"] = str(snapshot)
+        manifest = self.publish(snapshot, payload)
+
+        index_path = root / "index.json"
+        index: dict[str, Any] = {"schema": SCHEMA, "snapshots": []}
+        if index_path.is_file():
+            try:
+                loaded = json.loads(index_path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    index = loaded
+            except (OSError, ValueError):
+                index = {"schema": SCHEMA, "snapshots": []}
+        index.setdefault("schema", SCHEMA)
+        index.setdefault("snapshots", [])
+        manifest_sha = sha256_file(snapshot / "manifest.json") if (snapshot / "manifest.json").is_file() else None
+        entry = {
+            "run_id": str(run_id),
+            "path": str(snapshot.relative_to(root)),
+            "report_status": (payload or {}).get("status") if isinstance(payload, dict) else None,
+            "created_at": utc_now(),
+            "manifest_sha256": manifest_sha,
+        }
+        index["snapshots"] = [
+            item for item in index["snapshots"] if item.get("path") != entry["path"]
+        ]
+        index["snapshots"].append(entry)
+        index_path.write_text(
+            json.dumps(index, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        return {"snapshot": str(snapshot), "manifest": manifest, "index": str(index_path), "index": index}
+
     def publish(self, destination: str | Path, report: dict[str, Any] | None = None) -> dict[str, Any]:
         """Copy redacted evidence, artifacts, and report into a committed directory."""
 

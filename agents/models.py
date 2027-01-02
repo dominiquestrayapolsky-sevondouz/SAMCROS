@@ -108,6 +108,7 @@ class Task:
     error: str | None = None
     started_at: str | None = None
     finished_at: str | None = None
+    attempt_history: list[dict[str, Any]] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
@@ -131,6 +132,7 @@ class Task:
             "error": self.error,
             "started_at": self.started_at,
             "finished_at": self.finished_at,
+            "attempt_history": self.attempt_history,
         }
 
 
@@ -178,6 +180,7 @@ class RunReport:
     evidence_files: list[str]
     limitations: list[str]
     warnings: list[str]
+    published_snapshot: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -200,4 +203,5 @@ class RunReport:
             "evidence_files": self.evidence_files,
             "limitations": self.limitations,
             "warnings": self.warnings,
+            "published_snapshot": self.published_snapshot,
         }

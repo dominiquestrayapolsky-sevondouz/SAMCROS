@@ -164,6 +164,7 @@ def intake_task(text: str, repo: Repository, **options: Any) -> TaskSpec:
             "paths": commit_paths,
             "boot": bool(options.get("boot", True)),
             "rebuild_iso": bool(options.get("rebuild_iso", False)),
+            "boot_attempts": max(1, int(options.get("boot_attempts", 2))),
             "publish_evidence": bool(options.get("publish_evidence", True)),
         },
         "repo_snapshot": {

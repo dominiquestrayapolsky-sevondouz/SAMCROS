@@ -6,7 +6,7 @@
 - Kept 8 MiB of PMM frames outside the heap and fixed the serial readline timeout/retry loop.
 - Updated build status and verification records.
 - Added the host-side multi-agent development system (`agents/`): architect/kernel/monC/CROW/builder/QA/integrator agents, bounded planning, redacted evidence, QA gating, and allow-listed feature-branch commits.
-- Added 40 agent-system tests (54 total), startup/operating docs, and a commit-enabled end-to-end demo.
+- Added 50 agent-system tests (64 total), startup/operating docs, and a commit-enabled end-to-end demo.
 - Hardened CROW boot entry selection (menu settling/default-aware) and removed literal secret-shaped strings from test fixtures by constructing them at runtime.
 
 ## v0.5.0

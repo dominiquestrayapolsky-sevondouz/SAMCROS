@@ -70,6 +70,31 @@ class GitGuardTests(unittest.TestCase):
         self.assertIsNotNone(info)
         self.assertIn(".gitignore", run_git(self.root, "show", "--name-only", "--pretty=format:", "HEAD"))
 
+    def test_allows_generated_boot_log_whitespace_but_refuses_source(self):
+        make_feature_branch(self.root, "feat/logs")
+        # Track the evidence directory so git status reports the log file, not `agents/`.
+        (self.root / "agents" / "evidence").mkdir(parents=True)
+        (self.root / "agents" / "evidence" / ".keep").write_text("", encoding="utf-8")
+        self.guard.commit_paths(
+            ["agents/evidence/.keep"],
+            "add evidence directory",
+            allowed=["agents"],
+        )
+        log = self.root / "agents" / "evidence" / "runs" / "demo-test" / "artifacts" / "boot" / "qemu-crow-serial.log"
+        log.parent.mkdir(parents=True)
+        log.write_text("line with trailing   \nclean\n", encoding="utf-8")
+        info = self.guard.commit_paths(
+            [str(log.relative_to(self.root))],
+            "add generated boot log",
+            allowed=["agents"],
+        )
+        self.assertIsNotNone(info)
+        (self.root / "bad.txt").write_text("bad   \n", encoding="utf-8")
+        before = self.guard.head()
+        with self.assertRaises(SafetyViolation):
+            self.guard.commit_paths(["bad.txt"], "add bad whitespace", allowed=["bad.txt"])
+        self.assertEqual(self.guard.head(), before)
+
     def test_destructive_git_is_blocked(self):
         for args in (
             ["push", "--force", "origin", "main"],

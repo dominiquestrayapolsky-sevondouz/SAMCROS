@@ -8,13 +8,15 @@ AS ?= as
 LD ?= ld
 PYTHON ?= python3
 
+DEMO_PATHS := Makefile .gitignore agents tests README.md CHANGELOG.md docs/AGENT_SYSTEM.md docs/AGENT_SYSTEM_STARTUP.md docs/AGENT_SYSTEM_HANDOVER.md docs/AGENT_SYSTEM_NEXT_PLAN.md docs/AGENT_SYSTEM_PHASE_REPORT.md docs/BUILD_STATUS.md
+
 CFLAGS := -m32 -std=gnu11 -ffreestanding -fno-pie -fno-stack-protector \
           -fno-builtin -fno-asynchronous-unwind-tables -fno-unwind-tables \
           -Wall -Wextra -Werror -O2 -Ikernel/include
 ASFLAGS := --32
 LDFLAGS := -m elf_i386 -T kernel/linker.ld -nostdlib
 
-.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check pmm-test heap-test
+.PHONY: all kernel iso clean validate crow-test monc-test native-monc-test test check-tools version-check pmm-test heap-test demo-e2e
 all: iso
 
 $(BUILD):
@@ -87,6 +89,11 @@ native-monc-test:
 
 test: version-check pmm-test heap-test
 	$(PYTHON) -m unittest discover -s tests -v
+
+.PHONY: demo-e2e
+
+demo-e2e:
+	$(PYTHON) -m agents demo --branch feat/agent-system --paths $(DEMO_PATHS)
 
 version-check:
 	$(PYTHON) scripts/check_version.py
