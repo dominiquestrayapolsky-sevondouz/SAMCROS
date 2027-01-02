@@ -26,8 +26,8 @@ vga_set_mode:
     movw %ax, %ss
     movl $0x9F000, %esp
 
-    movl $0x4F02, %ax
-    movl l_mode_save, %bx
+    movl $0x4F02, %eax
+    movl l_mode_save, %ebx
     xorl %ecx, %ecx
     xorl %edx, %edx
     int $0x10
