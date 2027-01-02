@@ -58,11 +58,12 @@ class ArchitectAgent(Agent):
         )
 
     # ------------------------------------------------------------ plans
-    def _verification_plan(self, task: Any, budget: RunBudget, repo: Repository) -> Plan:
-        boot = bool(task.input.get("boot", True))
-        rebuild_iso = bool(task.input.get("rebuild_iso", False))
-        apply_commit = bool(task.input.get("apply_commit", False))
-        paths = list(task.input.get("paths") or [])
+    def _verification_plan(self, task: Any, budget: RunBudget, repo: Repository, opts: dict[str, Any] | None = None) -> Plan:
+        opts = opts or {}
+        boot = bool(opts.get("boot", True))
+        rebuild_iso = bool(opts.get("rebuild_iso", False))
+        apply_commit = bool(opts.get("apply_commit", False))
+        paths = list(opts.get("paths") or [])
         root = PlanNode(
             agent="coordinator",
             goal="Coordinate independent verification and integration",
@@ -126,9 +127,10 @@ class ArchitectAgent(Agent):
             metadata={"mode": "verification", "repo_head": repo.head()},
         )
 
-    def _implementation_plan(self, task: Any, budget: RunBudget, repo: Repository) -> Plan:
-        apply_commit = bool(task.input.get("apply_commit", False))
-        paths = list(task.input.get("paths") or [])
+    def _implementation_plan(self, task: Any, budget: RunBudget, repo: Repository, opts: dict[str, Any] | None = None) -> Plan:
+        opts = opts or {}
+        apply_commit = bool(opts.get("apply_commit", False))
+        paths = list(opts.get("paths") or [])
         root = PlanNode(
             agent="coordinator",
             goal="Coordinate inspection, verification, and integration of the requested change",
@@ -189,9 +191,10 @@ class ArchitectAgent(Agent):
             metadata={"mode": "implementation", "repo_head": repo.head()},
         )
 
-    def _generic_plan(self, task: Any, budget: RunBudget, repo: Repository) -> Plan:
-        apply_commit = bool(task.input.get("apply_commit", False))
-        paths = list(task.input.get("paths") or [])
+    def _generic_plan(self, task: Any, budget: RunBudget, repo: Repository, opts: dict[str, Any] | None = None) -> Plan:
+        opts = opts or {}
+        apply_commit = bool(opts.get("apply_commit", False))
+        paths = list(opts.get("paths") or [])
         root = PlanNode(
             agent="coordinator",
             goal="Coordinate inspection, verification, and integration",

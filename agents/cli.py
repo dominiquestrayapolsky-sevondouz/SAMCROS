@@ -13,7 +13,7 @@ from .budget import RunBudget
 from .errors import AgentSystemError, BudgetExceeded, PlanValidationError, SafetyViolation
 from .intake import intake_task
 from .models import Task
-from .orchestrator import Orchestrator, run_spec
+from .orchestrator import Orchestrator
 from .plan import validate_plan
 from .repo import Repository
 from .util import read_json, utc_now, write_json
@@ -90,8 +90,6 @@ def _ensure_branch(repo: Repository, branch: str, apply_commit: bool) -> None:
 
 def _make_plan(repo: Repository, spec: dict[str, Any], run_dir: Path) -> tuple[Plan, Orchestrator]:
     from .agents.architect import ArchitectAgent
-
-    log_path = run_dir / "evidence.jsonl"
     from .evidence import EvidenceLog
 
     log = EvidenceLog(run_dir)
@@ -103,13 +101,32 @@ def _make_plan(repo: Repository, spec: dict[str, Any], run_dir: Path) -> tuple[P
         agent="coordinator",
         depth=0,
         parent_id=None,
-        input={"spec": spec},
+        input={"spec": spec, **spec.get("input", {}).get("options", {})},
         max_attempts=3,
     )
     budget = RunBudget()
     plan = architect.plan(root_task, budget, repo)
     validate_plan(plan, budget, AGENT_NAMES)
     return plan, Orchestrator(repo, run_dir, budget=budget, agents=agents, log=log)
+
+
+def _merge_options(spec: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:
+    """Merge only explicitly supplied CLI flags into a saved task spec."""
+
+    options = spec.setdefault("input", {}).setdefault("options", {})
+    if getattr(args, "paths", None) is not None:
+        options["paths"] = list(args.paths)
+    if getattr(args, "apply_commit", False):
+        options["apply_commit"] = True
+    if getattr(args, "no_apply_commit", False):
+        options["apply_commit"] = False
+    if getattr(args, "no_boot", False):
+        options["boot"] = False
+    if getattr(args, "rebuild_iso", False):
+        options["rebuild_iso"] = True
+    if getattr(args, "no_publish", False):
+        options["publish_evidence"] = False
+    return options
 
 
 def _print_summary(report: dict[str, Any], *, json_mode: bool = False) -> None:
@@ -178,18 +195,9 @@ def cmd_run(args: argparse.Namespace) -> int:
                 publish_evidence=not args.no_publish,
             ).to_dict()
             _save_spec(repo, spec)
-        # Merge CLI options into the spec so a saved task can be updated safely.
-        options = spec.setdefault("input", {}).setdefault("options", {})
-        options.update(_options_from_args(args))
+        # Merge only explicitly supplied CLI flags into the saved task.
+        _merge_options(spec, args)
         spec["goal"] = spec.get("goal") or spec.get("source_text")
-        if args.paths:
-            options["paths"] = list(args.paths)
-        if args.no_boot:
-            options["boot"] = False
-        if args.rebuild_iso:
-            options["rebuild_iso"] = True
-        if args.no_publish:
-            options["publish_evidence"] = False
 
         run_id = args.run_id or f"run-{utc_now().replace(':','').replace('-','')}"
         run_dir = repo.root / "agents" / "state" / "runs" / run_id
@@ -254,7 +262,8 @@ def cmd_report(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps(read_json(path, default={}), indent=2, sort_keys=True, ensure_ascii=False))
     else:
-        print(path.with_suffix("").joinpath("report.md").read_text(encoding="utf-8") if path.with_suffix("").joinpath("report.md").is_file() else path.read_text(encoding="utf-8"))
+        report_md = path.parent / "report.md"
+        print(report_md.read_text(encoding="utf-8") if report_md.is_file() else path.read_text(encoding="utf-8"))
     return 0
 
 
@@ -325,6 +334,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--branch", default=DEFAULT_BRANCH, help=f"feature branch for commits (default: {DEFAULT_BRANCH})")
     p_run.add_argument("--paths", nargs="*", default=None, help="explicit commit paths")
     p_run.add_argument("--apply-commit", action="store_true", help="commit allow-listed paths after QA passes")
+    p_run.add_argument("--no-apply-commit", action="store_true", help="do not commit even if the task recorded a commit request")
     p_run.add_argument("--no-boot", action="store_true", help="skip the QEMU CROW boot smoke test")
     p_run.add_argument("--rebuild-iso", action="store_true", help="rebuild the ISO before verification")
     p_run.add_argument("--no-publish", action="store_true", help="do not publish evidence to agents/evidence")
