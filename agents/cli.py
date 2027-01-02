@@ -202,6 +202,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         run_id = args.run_id or f"run-{utc_now().replace(':','').replace('-','')}"
         run_dir = repo.root / "agents" / "state" / "runs" / run_id
         plan, orchestrator = _make_plan(repo, spec, run_dir)
+        options = spec["input"]["options"]
         _ensure_branch(repo, args.branch, bool(options.get("apply_commit", False)))
         report = orchestrator.execute(spec, plan, apply_commit=bool(options.get("apply_commit", False)), publish=bool(options.get("publish_evidence", True)))
         report_dict = report.to_dict()
