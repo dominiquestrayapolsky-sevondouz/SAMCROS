@@ -53,6 +53,26 @@ class Plan:
     def by_id(self) -> dict[str, PlanNode]:
         return {node.id: node for node in self.nodes()}
 
+    def to_dict(self) -> dict:
+        def node_dict(node: PlanNode) -> dict:
+            return {
+                "id": node.id,
+                "agent": node.agent,
+                "goal": node.goal,
+                "input": node.input,
+                "depends_on": node.depends_on,
+                "children": [node_dict(child) for child in node.children],
+            }
+
+        return {
+            "root_goal": self.root_goal,
+            "root": node_dict(self.root),
+            "acceptance": self.acceptance,
+            "risks": self.risks,
+            "metadata": self.metadata,
+            "stats": plan_stats(self),
+        }
+
 
 def _assign_ids(node: PlanNode, prefix: str = "n") -> None:
     node.id = f"{prefix}{abs(hash((node.agent, node.goal))) % 10**8:06x}"
