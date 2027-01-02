@@ -17,7 +17,7 @@
 - CROW shell `ticks` and `int3` commands that expose the timer and exercise fault recovery through the IDT.
 - CROW serial shell bootstrap and Python host assembler prototype.
 - monC A–Z root catalogue, reference tooling, examples, and limited native structural checker.
-- Python regression tests (14) and kernel ELF/Multiboot2 validation script.
+- Python regression suite (14) plus 39 agent-system tests (53 total), and kernel ELF/Multiboot2 validation script.
 - Rust monC core unit tests (10) and a C ABI smoke test (5 assertions).
 - Version consistency check across `profiles.json`, `CHANGELOG.md`, and the README badge.
 - GitHub Actions workflow: Python tests, version check, i686 kernel build/validation, and Rust tests/ABI smoke.
@@ -28,7 +28,7 @@
 - Framebuffer mode setting, GPU acceleration, compositor, window manager, and graphical terminal.
 - Kernel-resident verified CROW VM, native assembler, process model, and sandboxing.
 - Full monC v2 runtime, capability broker, platform adapters, and privileged operation backends.
-- Production agent runtime, ONE networking, and AI inference.
+- Production/kernel-resident agent runtime, ONE networking, and AI inference. A host-side MVP agent system (`agents/`) is implemented and tested, but it is external to the OS and does not run in the kernel.
 - UEFI boot and broad physical-hardware support.
 - Interactive Linux distribution Builder and Debian/Ubuntu or Arch adapters.
 
@@ -37,11 +37,11 @@
 | Level | Meaning | Current status |
 |---|---|---|
 | Source present | Code or documentation exists in repository | Yes, for items listed above |
-| Host tests | Python regression suite | Verified: 14/14 pass (2026-12-30) |
+| Host tests | Python regression suite + agent-system tests | Verified: 53/53 pass (14 pre-existing + 39 agent-system; 2027-01-02) |
 | Kernel compile | Freestanding ELF32 kernel compiles | Verified: builds with i686 cross-toolchain (2026-12-30, re-verified 2027-01-02) |
 | ELF/Multiboot2 validation | Kernel image passes repository validator | Verified: validator passes (2026-12-30) |
-| ISO assembly | GRUB rescue tooling creates ISO | Verified: ISO created, 10,409,984 bytes, boots in QEMU (2026-12-30, 2027-01-02) |
-| QEMU boot | Actual boot observed in emulator with captured output | Verified: boots to CROW shell with GDT/IDT/PIT initialized and prompt (2027-01-02) |
+| ISO assembly | GRUB rescue tooling creates ISO | Verified: prebuilt v0.5.0 ISO is 10,416,128 bytes, sha256 `b36c001ce11c4f834d1e3018d9e3a0e0818a9dbb3c7654a7736128c1aecb3576`; the CROW GRUB entry boots headless when selected (current `grub.cfg` defaults to entry 0, Graphical Desktop). |
+| QEMU boot | Actual boot observed in emulator with captured output | Verified: CROW entry selected from the GRUB menu; banner/profile/kernel entry, `crow>`, GDT/IDT/PIT, no FATAL (2027-01-02). The current `grub.cfg` default=0 is the desktop entry; the CROW entry is index 1. |
 | Physical hardware | Boot and feature tests on declared hardware | Not established |
 
 ## Verification run — 2027-01-02
