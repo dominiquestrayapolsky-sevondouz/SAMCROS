@@ -83,7 +83,15 @@ The final commit-enabled demo completed successfully.
 - Intermediate no-commit evidence is in chore `02c8a73` ("chore: publish phase-2 no-commit evidence"). The final evidence commit adds the final snapshot/index and updates this report/plan; the old root `agents/evidence/` files remain byte-identical (SHA-256 values recorded above).
 - Final verification: `make test` 64/64 (14 pre-existing + 50 agent-system); final QA 16/16 with the recorded boot retry; old root evidence hashes unchanged; ISO SHA-256 and protected files untouched; no push, merge, reset, deploy, amend, or destructive Git operation; no secrets. This final evidence commit is the final HEAD and contains the final snapshot/index and this updated report/plan.
 
-## Limitations
+## P1 stability — final results
+
+- Root cause: brittle raw-log GRUB markers split by cursor positioning; baseline first-attempt stress 18/20; intermediate 27/30 and 19/20; final 30/30 with a stable phrase and ANSI-normalized matching.
+- Fix: stable phrase + `_strip_ansi`, separate Down/wait-for-CROW-highlight/Enter, default CROW waits for the shell prompt.
+- Final commit-enabled demo: `8dd5aad76a1ca3d18b0a5751adaad0b5d65c0d8e` on `p1-stability`; QA 16/16 with first attempt 1/1; integrator pass; 7/20 tasks; depth 2/3; snapshot `agents/evidence/runs/demo-20270102T182125Z/`; index manifest SHA-256 `54e95d68a40980a34d968855bb728aa9127ffc702efb927ea9c085a79e2eed97`; `make verify-evidence` 88 files/0 errors.
+- Evidence hashes: boot-stress evidence/manifest `agents/evidence/boot-stress-manifest.json` (204 files) plus the final snapshot/index; old root evidence unchanged; tampering test fails; `make test` 65/65.
+- CI: `stability` job added to `.github/workflows/ci.yml` (tests, 5-run boot stress, commit-enabled demo-e2e with smoke, verify evidence, upload artifacts; requires the prebuilt ISO, no rebuild). The actual GitHub run was not performed (no push approval/ISO artifact); local equivalents pass.
+- Final evidence commit: this commit (hash recorded in the final response); P1 acceptance criteria met locally; P2 not started.
+- Limitations/next steps: actual CI needs push/ISO artifact; 30/30 is a finite stress result; warnings: kernel-resident CROW VM not implemented, GRUB default remains desktop entry 0, desktop/framebuffer not headless-verified. P2 after approval; optionally a 100/200-run stress and CI run.
 
 - The agent system is a host-side MVP external to SAMCROS; it does not run inside the kernel. No in-kernel agent runtime is claimed.
 - The QA boot defaults to 2 attempts; the final commit-enabled demo's first boot attempt failed and the second passed, so the final QA verdict is pass with a recorded recovery. Single-attempt boot reliability remains a known limitation.

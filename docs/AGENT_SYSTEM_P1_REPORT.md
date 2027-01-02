@@ -3,7 +3,7 @@
 **Branch:** `p1-stability`
 **Base:** `31a6c29` (final phase-2 evidence, includes feature `8c0019e`)
 **Report date:** 2027-01-02
-**Status:** P1 implementation and local verification complete. The final commit-enabled demo and final evidence commit are recorded in the final evidence commit; this report is updated there with the final commit/snapshot/index/evidence hashes.
+**Status:** P1 implementation and local verification complete. Final commit-enabled demo: `8dd5aad76a1ca3d18b0a5751adaad0b5d65c0d8e` on `p1-stability`; QA 16/16 with first attempt 1/1; integrator pass; snapshot `agents/evidence/runs/demo-20270102T182125Z/` (index manifest SHA-256 `54e95d68a40980a34d968855bb728aa9127ffc702efb927ea9c085a79e2eed97`); `make verify-evidence` checked 88 files with 0 errors. Final evidence commit: this commit (hash recorded in the final response).
 
 ## P1 scope
 
@@ -38,11 +38,11 @@ When the marker was split, QA waited out the 8-second GRUB auto-boot and the men
 | ANSI-normalized stable phrase | 19/20 | run 18 failed (phrase split); log preserved |
 | Final | **30/30** | run `20270102T181256Z`; report/logs preserved |
 
-The final P1 evidence commit includes the baseline/intermediate/final reports/logs and `boot-stress-manifest.json`; old evidence is never overwritten.
+The final P1 evidence commit includes the baseline/intermediate/final reports/logs and `boot-stress-manifest.json` (204 files); old evidence is never overwritten.
 
 ## Demo-e2e / CI / evidence hashes
 
-- Final commit-enabled demo after the P1 changes: completed; QA 16/16 with first attempt 1/1; integrator pass; commit and snapshot recorded in the final evidence commit.
+- Final commit-enabled demo after the P1 changes: `8dd5aad76a1ca3d18b0a5751adaad0b5d65c0d8e` on `p1-stability`; completed; QA 16/16 with first attempt 1/1; integrator pass; 7/20 tasks; depth 2/3; snapshot `agents/evidence/runs/demo-20270102T182125Z/` (index manifest SHA-256 `54e95d68a40980a34d968855bb728aa9127ffc702efb927ea9c085a79e2eed97`); `make verify-evidence` checked 88 files with 0 errors. Final evidence commit: this commit (hash recorded in the final response).
 - `make verify-evidence` passes on the final evidence root; the new tampering test fails when a snapshot file changes. Old root evidence hashes remain unchanged; the final P1 snapshot/index and boot-stress manifest are added without overwriting prior evidence.
 - CI `stability` job is added to `.github/workflows/ci.yml`: Python tests, boot stress 5, commit-enabled demo-e2e on `ci/p1-stability` with a smoke file, evidence verification, and artifact upload. It requires the prebuilt ISO; no ISO rebuild. The actual GitHub run was not performed (no push approval/ISO artifact); the local equivalents pass.
 - Final `make test`: **65/51** (14 host + 51 agent-system) after the verifier/tampering test. The final demo QA/integrator pass; protected files/ISO untouched; no push, merge, reset, deploy, amend, or destructive Git; clean tree; no secrets.
@@ -60,7 +60,7 @@ The final P1 evidence commit includes the baseline/intermediate/final reports/lo
 - The actual GitHub Actions run was not performed; it requires pushing the branch and the prebuilt ISO artifact (no ISO rebuild).
 - The CI job requires the prebuilt ISO artifact; the repository ISO is ignored (`build/`, `*.iso`).
 - 30/30 is a finite stress result, not a mathematical guarantee; first-attempt reliability is strongly improved but not absolute.
-- The final evidence commit is the final HEAD and contains the final demo snapshot/index and this updated report/plan; the final response records its hash.
+- Final evidence commit: this commit (hash recorded in the final response); it contains the final demo snapshot/index, the boot-stress evidence/manifest, and this updated report/plan.
 - P2 (kernel C/Rust/Python/monC interfaces, ABI, syscalls, runtime boundaries) has not started.
 
 ## Next steps

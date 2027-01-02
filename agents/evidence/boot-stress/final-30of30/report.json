@@ -1,0 +1,1838 @@
+{
+  "created_at": "2027-01-02T18:18:32Z",
+  "first_attempt_passes": 30,
+  "repo": "/root/projects/SAMCROS",
+  "results": [
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[6, 255], delta=249",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-01/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 1,
+      "sha256": "e737ded0129456fc41d560b31228eebe585108e67d2edd2749d5c874b9d9f428"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[2, 252], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-02/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 2,
+      "sha256": "1b4276286bacf82b9c465f16c62fbf8955d099845b418e0283a72576f5e2ac19"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[3, 254], delta=251",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-03/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 3,
+      "sha256": "d2282dcbfe50860814670595b1ba4f3d2ee3a9c65d296fed4c7071cbcb497b07"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[3, 253], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-04/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 4,
+      "sha256": "95eb4a08ffd7ba09221bdaa0050a16641eff724e4ffd7b63ae3ce983e05aa0a3"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[8, 258], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-05/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 5,
+      "sha256": "3ff0b90c15b5e08f0c0c54a8bdf9fc5c3daf0fb8ce972f6a0b66a46c6169ac9e"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[14, 264], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-06/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 6,
+      "sha256": "a3c78c3a839c9be03a67c895f45f4dc04f30c5ba233561f0242031b98bf06de5"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[10, 259], delta=249",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-07/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 7,
+      "sha256": "aa6000b85367a762ee8c9f255b3ae5f397119c7eb4fe6505d3d5ef52e292ff22"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[10, 259], delta=249",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-08/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 8,
+      "sha256": "49ba13b21317f614f961608939f6161f815601dda4e97d9b9d88ae471e3ac084"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[12, 262], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-09/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 9,
+      "sha256": "a7af2597b6c5dd6df7999cccf72a97486acebdf9512af21c14995c6ff7fde3cb"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[11, 261], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-10/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 10,
+      "sha256": "0c4d99a0fcbf05140d76ccbafcf0ed50ba45efd5d3dfbd5d02a380f93dc8c72b"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[10, 260], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-11/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 11,
+      "sha256": "1ae72b1aa95d9cf6b69a5d09f68cc7bf18d52339992e3003950d3c98e522018d"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[11, 261], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-12/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 12,
+      "sha256": "28715bd469f75716d8b452978b00c4c7cefd4f7beeb2a4527ba914a2e1562a9d"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[2, 252], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-13/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 13,
+      "sha256": "4319a4eee79a5f6a5270726f145a20fecf7115b21c4854db0e21cbc679fbbbf6"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[19, 239], delta=220",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-14/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 14,
+      "sha256": "4f64b48e47000b82b29178f70e7a6e7b73076ac9de97090b4aff5faa6147254d"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[12, 262], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-15/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 15,
+      "sha256": "0ff1b2a0dd42a45e703ccdd27ba3559e5697791fb888faf363f7e4c1ef6da6be"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[10, 260], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-16/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 16,
+      "sha256": "abda271a0e142f8951764c9fa7f5263501fd02f101d0a027cbf7d363b85738f8"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[15, 265], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-17/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 17,
+      "sha256": "c9e54b29e46d4b526ae3e7b51d05aeafb29fae1bb907924bcce2ad7e99582504"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[12, 262], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-18/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 18,
+      "sha256": "415835b131562a4c7a07800c012b42caea36eeb9bf9fdacf0fa1f100b9899a40"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[6, 256], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-19/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 19,
+      "sha256": "0d15b4f9d71ebcfd33fab78db02a1a9646dc16892331bdaadd2e8495c2ddbdda"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[13, 263], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-20/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 20,
+      "sha256": "2e0b0517e85f69a656a32cb5cef09506e6869507afae880ba0e7dcce7f012ac6"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[14, 264], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-21/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 21,
+      "sha256": "f9bd9efa3e4a48bd42e0ffdbfba6cf52422ff6e1ec6f08042abf47df9b1d6b02"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[7, 257], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-22/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 22,
+      "sha256": "73952ce2f3fb57582689703dffe64b6ebec396834d64f1b148151d3ad8ad4b4f"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[10, 241], delta=231",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-23/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 23,
+      "sha256": "d7decc2923d3f5cd4de26bb7049fc2288e5bde065087551ce9c21148f9f91c63"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[21, 271], delta=250",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-24/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 24,
+      "sha256": "53ab9c0904ba3aa5434a7ace72eea75d8fd9a7f550db00accee7145d25dbfc55"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[5, 229], delta=224",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-25/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 25,
+      "sha256": "01871c9368c545bd714eced0295ff6f699d28d1654c3e15683e4e892ba9af467"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[8, 246], delta=238",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-26/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 26,
+      "sha256": "715a7d15719452d3c79406f937fde484b1d5dcbb1b154008f2b2f180aaedc2e7"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[7, 246], delta=239",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-27/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 27,
+      "sha256": "0ebabd14f9f5bd538c534da282b2a6d6011bf27c3a2d3bc5f4d88c99d2ffd34d"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[4, 234], delta=230",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-28/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 28,
+      "sha256": "f2946ea52610e2016db11a54defab25ebeb53cf9adfd23ecb9c399494071f350"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[9, 260], delta=251",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-29/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 29,
+      "sha256": "98ad96416a699082c0b5e92ab039f13b51435996be3d3ec3f890b4344a55a4cf"
+    },
+    {
+      "attempt_count": 1,
+      "checks": [
+        {
+          "detail": "required boot markers present",
+          "name": "CROW banner/profile/kernel entry",
+          "passed": true
+        },
+        {
+          "detail": "serial shell ready and prompt observed",
+          "name": "CROW shell prompt",
+          "passed": true
+        },
+        {
+          "detail": "interrupts initialized",
+          "name": "GDT/IDT/interrupts",
+          "passed": true
+        },
+        {
+          "detail": "no FATAL in serial log",
+          "name": "No FATAL",
+          "passed": true
+        },
+        {
+          "detail": "ticks=[14, 254], delta=240",
+          "name": "Timer ticks",
+          "passed": true
+        },
+        {
+          "detail": "#BP handled and kernel still running",
+          "name": "Breakpoint fault recovery",
+          "passed": true
+        },
+        {
+          "detail": "PMM free frames=2048",
+          "name": "PMM headroom",
+          "passed": true
+        },
+        {
+          "detail": "heap 258777088 bytes fully reclaimed",
+          "name": "Heap full reclaim",
+          "passed": true
+        },
+        {
+          "detail": "8/8 allocations and realloc 128 ok",
+          "name": "Heap self-test 8/8",
+          "passed": true
+        },
+        {
+          "detail": "no secret patterns detected",
+          "name": "No secrets in boot log",
+          "passed": true
+        }
+      ],
+      "findings": [],
+      "log": "agents/state/boot-stress/20270102T181256Z/run-30/artifacts/boot/qemu-crow-serial-attempt-1.log",
+      "passed": true,
+      "passed_attempt": 1,
+      "run": 30,
+      "sha256": "f19f61ca2266734be1e02880c3809ec5b6dab47847e2e0731b389c02b44bda6d"
+    }
+  ],
+  "runs": 30
+}

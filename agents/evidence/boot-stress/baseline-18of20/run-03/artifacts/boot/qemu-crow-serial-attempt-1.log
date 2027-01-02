@@ -1,0 +1,124 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+0EFC6F60+0EF06F60 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from DVD/CD...
+[0;30;47mWelcome to GRUB!
+
+[01;01H[0m[2J[02;25HGNU GRUB  version 2.12-9+deb13u4[04;02H[0;1m┌──────────────────────────────────────────────────[04;52H[04;53H──────────────────────────┐[05;02H│[05;79H│[06;02H│[06;79H│[07;02H│[07;79H│[08;02H│[08;79H│[09;02H│[09;79H│[10;02H│[10;79H│[11;02H│[11;79H│[12;02H│[12;79H│[13;02H│[13;79H│[14;02H│[14;79H│[15;02H│[15;79H│[16;02H│[16;79H│[17;02H│[17;79H│[18;02H└────────────────────────────────────────────────────────────────────────────┘[20;02H[0m   [20;04H[20;05H  Use the ↑ and ↓ keys to select which entry is highlighted.          
+      Press enter to boot the selected OS, `e' to edit the commands       
+      before booting or `c' for a command-line.                           [05;80H [05;03H[0;30;47m*SAMCROS ? Graphical Desktop                                                [06;03H[0;1m SAMCROS ? CROW Environment                                                 [07;03H SAMCROS ? Headless Agent OS                                                [08;03H                                                                            [09;03H                                                                            [10;03H   [10;05H[10;06H                                                                         [11;03H         [11;11H[11;12H                                                                   [12;03H                      [12;24H[12;25H                                                      [13;03H                                                                            [14;03H                                                                            [15;03H                                                                            [16;03H                                                                  [16;68H[16;69H          [17;03H                                                                            [17;80H[0m 
+
+
+
+
+
+   The highlighted entry will be executed automatically in 8s.                 [05;78H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   The highlighted entry will be executed automatically in 7s.                 [05;78H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   The highlighted entry will be[23;32H[23;33H executed automatically in 6s.                 [05;78H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                               
+                                                                               [05;03H[0;1m SAMCROS [05;11H[05;12H? Graphical Desktop                                                [06;03H[0;30;47m*SAMCROS ? CROW Envir[06;23H[06;24Honment                                                 [01;01H[0m[2J[2J
+========================================
+ SAMCROS GENESIS v0.5.0
+========================================
+Multiboot2 magic: 0x36D76289
+Boot profile: CROW ENVIRONMENT
+Kernel entry: PASS
+SAMCROS GENESIS v0.5.0
+Foundation release / BIOS + Multiboot2
+
+Boot profile: CROW ENVIRONMENT
+CPU vendor: GenuineIntel
+CPUID signature: 0x00000663
+Usable memory regions: 2
+Total usable memory (MiB): 255
+PMM frames: 65536 total, 2048 free (8 MiB)
+GDT init...
+GDT ok
+IDT init...
+IDT ok
+interrupts enabled
+
+CROW serial shell ready. Connect to COM1.
+
+CROW native shell bootstrap
+Type 'help' for commands. Input: COM1 serial console.
+crow> 
+ticks
+ticks: 12 (PIT 100 Hz)
+crow> 
+ticks
+ticks: 262 (PIT 100 Hz)
+crow> 
+int3
+triggering breakpoint (#BP)...
+EXCEPTION #BP (breakpoint): handled, returning.
+int3 returned; kernel still running.
+crow> 
+pmm
+PMM frames: 65536 total, 2048 free (8 MiB)
+crow> 
+heap
+HEAP: 258777088 free / 258777088 bytes
+crow> 
+heaptest
+HEAP TEST:
+  allocated 8/8
+  after free all: 258777088 free / 258777088 bytes
+  realloc 128: 1 ok
+  after realloc free: 258777088 free / 258777088 bytes
+crow> qemu-system-i386: terminating on signal 15 from pid 13198 (python3)
