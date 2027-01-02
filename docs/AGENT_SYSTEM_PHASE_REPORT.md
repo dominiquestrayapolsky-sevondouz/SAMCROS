@@ -71,23 +71,31 @@ No-commit demo run: `demo-20270102T165409Z`
 - `make test`: 64/64 OK (14 pre-existing + 50 agent-system), including the new dependency/QA/evidence/gitguard-log tests.
 - Fresh secret scan over the new/changed files: no secret-shaped hits (the final commit-enabled run also scans the staged diff/message and evidence).
 
-## Final commit-enabled verification (pending final update)
+## Final commit-enabled verification
 
-The final commit-enabled demo is the last end-to-end check: it runs the same QA/boot, commits only the allow-listed feature files, and publishes a new snapshot. The final commit hash, changed-file list, and snapshot path are recorded in `agents/evidence/report.json`, the run report, and the final evidence commit. This section is updated after that run. No push, merge, reset, deploy, amend, or destructive Git operation was performed.
+The final commit-enabled demo completed successfully.
+
+- Final feature commit: `8c0019e2eddfe4016a6d42ae7bb774424350167a` on `feat/agent-system` (21 files, 1033 insertions/71 deletions). It includes the dependency/retry/QA/evidence implementation, the generated-log gitguard fix and regression test, the 64/50 test counts, the Makefile `demo-e2e` target, the phase report/plan, and the updated docs. It contains no kernel/Rust/CROW/GRUB/ISO changes and does not include the final snapshot (published after the commit).
+- Final demo run: `demo-20270102T171223Z`; `status: completed`, `qa: pass` (QA review 16/16), `integrator: pass`, 7/20 tasks, depth 2/3, commit `8c0019e2eddfe4016a6d42ae7bb774424350167a`.
+- Final QA boot: the first attempt failed (high banner/prompt/ticks/fault/heap findings), and the second attempt passed; the report records `Boot recovered on retry` (2/2), `attempts=2`, `passed_attempt=2`, and the attempt summary. The final QA verdict is pass; the first-attempt failure is preserved as a known limitation (single-attempt boot reliability is not guaranteed).
+- Final published snapshot: `agents/evidence/runs/demo-20270102T171223Z/` with `report.json`, `report.md`, `evidence.jsonl`, `manifest.json`, and artifacts. The root index lists it with `report_status: completed` and manifest SHA-256 `b534f9dde29dae263f8a5dd4c1f2fb12d94dfbaed463656dbd6b27f2dd8423c8`.
+- Failed final-demo attempts `demo-20270102T170147Z` and `demo-20270102T170317Z` are preserved in evidence chore `25396c6` ("chore: publish failed final-demo attempts"); their QEMU logs had terminal trailing whitespace. The commit gate now allows trailing whitespace in generated QEMU serial logs under `agents/evidence/runs/**/artifacts/**/*.log` while still refusing source/docs whitespace (new gitguard test); the final commit-enabled demo passed.
+- Intermediate no-commit evidence is in chore `02c8a73` ("chore: publish phase-2 no-commit evidence"). The final evidence commit adds the final snapshot/index and updates this report/plan; the old root `agents/evidence/` files remain byte-identical (SHA-256 values recorded above).
+- Final verification: `make test` 64/64 (14 pre-existing + 50 agent-system); final QA 16/16 with the recorded boot retry; old root evidence hashes unchanged; ISO SHA-256 and protected files untouched; no push, merge, reset, deploy, amend, or destructive Git operation; no secrets. This final evidence commit is the final HEAD and contains the final snapshot/index and this updated report/plan.
 
 ## Limitations
 
 - The agent system is a host-side MVP external to SAMCROS; it does not run inside the kernel. No in-kernel agent runtime is claimed.
-- The QA boot defaults to 2 attempts; the final code records retries, but first-attempt boot reliability is still a known limitation (the no-commit demo passed on attempt 1, not a guarantee).
+- The QA boot defaults to 2 attempts; the final commit-enabled demo's first boot attempt failed and the second passed, so the final QA verdict is pass with a recorded recovery. Single-attempt boot reliability remains a known limitation.
 - The headless desktop/framebuffer profile is not boot-verified under `-nographic`; CROW is the verified headless profile. The current GRUB default remains entry 0 (Graphical Desktop); this repo’s `grub.cfg` was not modified.
 - Automated code generation/rewriting is out of scope for this MVP; the system reports findings/patches and commits only allow-listed paths after QA.
-- The final feature commit may include the intermediate no-commit snapshot; the final evidence commit adds the final snapshot. Existing evidence is never overwritten.
+- The final feature commit contains the implementation/tests/docs; the final snapshot/index and this updated report/plan are in the final evidence commit. Failed final-demo attempts are preserved in chore `25396c6`; existing evidence is never overwritten.
 - A release/CI integration for the new tests/evidence manifest is a next step, not yet wired.
 
 ## Next steps
 
-1. Run the final commit-enabled demo (`make demo-e2e` or the explicit command in the handover) with the full allow-list; confirm `status: completed`, QA/integrator pass, a real commit, and a new snapshot.
-2. Update this report with the final commit hash/snapshot; commit the report/snapshot in a final evidence commit (additive, no old-evidence changes).
-3. Re-run `make test` and a QA boot on the committed tree; verify `git show --stat`, clean tree, protected files untouched, ISO SHA unchanged, and a fresh secret scan.
+1. Final commit-enabled demo completed: `make demo-e2e` produced commit `8c0019e2eddfe4016a6d42ae7bb774424350167a`, QA/integrator pass, and snapshot `agents/evidence/runs/demo-20270102T171223Z/` (QA boot recovered on attempt 2/2).
+2. This report/plan and the final snapshot/index are committed in the final evidence commit (this commit); the old root evidence and failed attempts remain preserved.
+3. Final verification: `make test` 64/64, final QA 16/16 with the recorded boot retry, `git show --stat`, clean tree, protected files untouched, ISO SHA unchanged, and a fresh secret scan.
 4. Wire `demo-e2e`/evidence snapshots into CI with recorded digests; optionally add a kernel runtime/scheduler/desktop harness next.
 5. Continue with the existing roadmap (scheduler/paging, desktop framebuffer harness) only with explicit approval for OS/build changes.

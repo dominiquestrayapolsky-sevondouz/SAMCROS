@@ -2,7 +2,7 @@
 
 **Base:** `d3c034912eff` (feature commit) on `feat/agent-system`; current HEAD `ad7a905` adds the final evidence snapshot.
 **Phase:** Next implementation phase — recursive orchestration, dependencies, retries, QA reliability, evidence, reproducible demo.
-**Status:** Implemented in this phase; the final commit-enabled demo and evidence commit are the final verification. See `docs/AGENT_SYSTEM_PHASE_REPORT.md` and `agents/evidence/runs/`.
+**Status:** Phase 2 complete. Final feature commit `8c0019e2eddfe4016a6d42ae7bb774424350167a`; final evidence commit is the commit containing the final snapshot/index and this updated plan/report. See `docs/AGENT_SYSTEM_PHASE_REPORT.md` and `agents/evidence/runs/`.
 
 ## Baseline (verified)
 
@@ -24,7 +24,7 @@ All five priority areas were implemented and tested; the final commit-enabled de
 4. **Non-destructive evidence snapshots — closed.** `EvidenceLog.publish_snapshot` writes `agents/evidence/runs/<run_id>/` plus a root `index.json`; existing snapshot files/manifests are never modified. The orchestrator records `published_snapshot` in the report. The final evidence commit adds the new snapshot while preserving the old root snapshot.
 5. **Explicit dependencies/reproducible demo — closed.** The architect links verifiers -> QA -> integrator in verification/implementation plans; the generic plan links integrator -> QA. The no-commit demo passed with QA 16/16, integrator pass, 7/20 tasks, depth 2/3, boot attempt 1, and a new published snapshot. The old root evidence hashes were unchanged.
 
-Test totals: **64 tests** (14 pre-existing host + 50 agent-system), including 5 dependency tests, 3 QA-retry tests, the extra evidence snapshot test, and the generated-log gitguard test. `make test` passes 64/64. The final commit-enabled demo and final evidence commit are the last verification; the final report names the commit, snapshot, changed files, and any warning/limitation.
+Test totals: **64 tests** (14 pre-existing host + 50 agent-system), including 5 dependency tests, 3 QA-retry tests, the extra evidence snapshot test, and the generated-log gitguard test. `make test` passes 64/64. The final commit-enabled demo completed with commit `8c0019e2eddfe4016a6d42ae7bb774424350167a`, QA 16/16 (boot recovered on attempt 2/2), integrator pass, and final snapshot `agents/evidence/runs/demo-20270102T171223Z/`; the final evidence commit adds that snapshot/index and this updated plan/report. Failed final-demo attempts are preserved in chore `25396c6`; old evidence is preserved.
 
 ## Gaps to close
 

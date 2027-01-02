@@ -21,6 +21,13 @@
       "path": "runs/demo-20270102T170317Z",
       "report_status": "needs_changes",
       "run_id": "demo-20270102T170317Z"
+    },
+    {
+      "created_at": "2027-01-02T17:14:54Z",
+      "manifest_sha256": "b534f9dde29dae263f8a5dd4c1f2fb12d94dfbaed463656dbd6b27f2dd8423c8",
+      "path": "runs/demo-20270102T171223Z",
+      "report_status": "completed",
+      "run_id": "demo-20270102T171223Z"
     }
   ]
 }

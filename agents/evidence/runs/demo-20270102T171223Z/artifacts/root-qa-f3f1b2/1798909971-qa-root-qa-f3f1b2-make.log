@@ -1,0 +1,8 @@
+$ make heap-test
+[exit=0 duration=0.016s]
+make[1]: Entering directory '/root/projects/SAMCROS'
+build/test_heap
+heap tests: all checks passed
+make[1]: Leaving directory '/root/projects/SAMCROS'
+
+--- stderr ---

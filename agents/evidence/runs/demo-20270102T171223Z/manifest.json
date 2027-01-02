@@ -1,0 +1,70 @@
+{
+  "files": {
+    "artifacts/boot/qemu-crow-serial-attempt-1.log": {
+      "bytes": 4754,
+      "sha256": "59b7a3211237eb070298eb924753d1a5a3728b3e7708898e1375881677e6f790"
+    },
+    "artifacts/boot/qemu-crow-serial-attempt-2.log": {
+      "bytes": 4387,
+      "sha256": "9d3ad7d0a00fef103b0aa02f0636e03a40737775bba46c568db4a03e828620c5"
+    },
+    "artifacts/root-crow-c5f3f2/1798909947-crow-root-crow-c5f3f2-make.log": {
+      "bytes": 570,
+      "sha256": "3dbf995e9da90c64b54f348a9dd4e464c60cfd136bf6b7016b47abf50199fba9"
+    },
+    "artifacts/root-crow-c5f3f2/1798909948-crow-root-crow-c5f3f2-python3.log": {
+      "bytes": 160,
+      "sha256": "b91ab6bc0c0c2d1cf4f8cc8cf5da985a6715bffaab8160d0913cb10e3cd928f5"
+    },
+    "artifacts/root-kernel-9120a1/1798909943-kernel-root-kernel-9120a1-make.log": {
+      "bytes": 369,
+      "sha256": "433f353e839110eee56fa50d97910d22815dd6a0a4e22011c829b121bdd44163"
+    },
+    "artifacts/root-monc-2b414a/1798909943-monc-root-monc-2b414a-make.log": {
+      "bytes": 622,
+      "sha256": "40c45b52c85b45703755916624f2358a6ce248129408b758614ba85380c50415"
+    },
+    "artifacts/root-monc-2b414a/1798909944-monc-root-monc-2b414a-make.log": {
+      "bytes": 1186,
+      "sha256": "094253c4321ffe26f86b736ae5dd26cd14832c3f429152c0835c2a97da5b6841"
+    },
+    "artifacts/root-monc-2b414a/1798909945-monc-root-monc-2b414a-make.log": {
+      "bytes": 505,
+      "sha256": "cef5c920434ab2977dee94ee929ff72073a1c4033ce893aa1f2cb120db00edc7"
+    },
+    "artifacts/root-monc-2b414a/1798909947-monc-root-monc-2b414a-python3.log": {
+      "bytes": 377,
+      "sha256": "6d59cac789c5d1709ace6c162afaf41a29e3c3c1162ea69cc9bf48654657dbf2"
+    },
+    "artifacts/root-qa-f3f1b2/1798909948-qa-root-qa-f3f1b2-make.log": {
+      "bytes": 9808,
+      "sha256": "711933b7f57752a1ef4240600eb14e761eb630d745b1e52eb25c059cd433fd5e"
+    },
+    "artifacts/root-qa-f3f1b2/1798909968-qa-root-qa-f3f1b2-make.log": {
+      "bytes": 1186,
+      "sha256": "a0900f64023d72ae728a945122dcddc06895f59b838827cbb8db71cfaf34fefc"
+    },
+    "artifacts/root-qa-f3f1b2/1798909970-qa-root-qa-f3f1b2-make.log": {
+      "bytes": 505,
+      "sha256": "50595fb1f7998b1a3b211c45c69b84fbac3918cd2f4bae22507ce0b693b2969e"
+    },
+    "artifacts/root-qa-f3f1b2/1798909971-qa-root-qa-f3f1b2-make.log": {
+      "bytes": 209,
+      "sha256": "15950fc5cb203fe00ddeda823de318b756126fc71c2d8e368c1e2f85e7143490"
+    },
+    "evidence.jsonl": {
+      "bytes": 55218,
+      "sha256": "0f568a82eb1b2874dded0b9f53963f18bb70b3e7f6382da882040984f458b021"
+    },
+    "report.json": {
+      "bytes": 27633,
+      "sha256": "b1eaa75b44cfcc33ac00928cacde8764ac107a4d264535e289d4f873a0204045"
+    },
+    "report.md": {
+      "bytes": 3414,
+      "sha256": "f6ef6239eba03baf5708b6d73b88de407fe00b36ab0a04042e7c7e6b9bc61c2f"
+    }
+  },
+  "run_dir": "/root/projects/SAMCROS/agents/state/runs/demo-20270102T171223Z",
+  "schema": "samcros-agent-system/1"
+}

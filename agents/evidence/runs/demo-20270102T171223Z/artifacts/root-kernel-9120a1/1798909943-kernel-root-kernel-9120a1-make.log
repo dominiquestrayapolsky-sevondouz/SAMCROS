@@ -1,0 +1,8 @@
+$ make validate CC=i686-linux-gnu-gcc AS=i686-linux-gnu-as LD=i686-linux-gnu-ld
+[exit=0 duration=0.155s]
+make[1]: Entering directory '/root/projects/SAMCROS'
+python3 scripts/validate-kernel.py build/samcros-kernel.elf
+PASS: ELF32 little-endian i386; Multiboot2 header at file offset 0x1000; length 24
+make[1]: Leaving directory '/root/projects/SAMCROS'
+
+--- stderr ---
